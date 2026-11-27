@@ -1,5 +1,8 @@
 using System.Linq;
+using Content.Server._FarHorizons.AlertLevelAccess;
+using Content.Server.AlertLevel;
 using Content.Server.Popups;
+using Content.Shared._FarHorizons.AlertLevelAccess;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -29,6 +32,7 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
     [Dependency] private SharedAudioSystem _audioSystem = default!;
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!; // Starlight-edit
+    [Dependency] private AlertLevelAccessSystem _alertLevelAccessSystem = default!; //FH
 
     public override void Initialize()
     {
@@ -247,6 +251,19 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
         }
         var groupsArray = availableGroups.ToArray();
         // Starlight edit End
+
+        //FH start
+        var hasalertcomp = false;
+        List<string>? alertlevels = [];
+        var stationalertlevels = _prototypeManager.Index<AlertLevelPrototype>(AlertLevelSystem.DefaultAlertLevelSet).Levels.Keys.ToList();
+
+        if (TryComp<AlertLevelAccessComponent>(component.TargetAccessReaderId, out var alertcomp))
+        {
+            hasalertcomp = true;
+            _alertLevelAccessSystem.GetAlertLevelsProvider(component.TargetAccessReaderId, alertcomp, out alertlevels);
+        }
+        //FH end
+
         var newState = new AccessOverriderBoundUserInterfaceState(
             component.PrivilegedIdSlot.HasItem,
             PrivilegedIdIsAuthorized(uid, component),
@@ -260,6 +277,11 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
             targetLabelColor,
             groupsArray,
             component.CurrentAccessGroup, // Starlight
+            //FH start
+            hasalertcomp,
+            alertlevels,
+            stationalertlevels,
+            //FH end
             component.ShowPrivilegedId);
 
         _userInterface.SetUiState(uid, AccessOverriderUiKey.Key, newState);

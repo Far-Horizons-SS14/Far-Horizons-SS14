@@ -12,7 +12,7 @@ public sealed partial class AlertLevelAccessComponent : Component
     /// A list of alert levels that this airlock should be EAed during, if null this component does nothing
     /// </summary>
     [DataField]
-    public List<string>? AlertLevels;
+    public List<string> AlertLevels = [];
 
     /// <summary>
     /// If specified, then this will instead pull AlertLevels from entities contained in the given container.

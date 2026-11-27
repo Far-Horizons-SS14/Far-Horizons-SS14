@@ -1,3 +1,4 @@
+using Content.Shared._FarHorizons.AlertLevelAccess;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -72,7 +73,13 @@ namespace Content.Client.Access.UI
                 _accessOverriderSystem.Log.Error($"No AccessOverrider component found for {EntMan.ToPrettyString(Owner)}!");
             }
 
-            _window?.SetAccess(_prototypeManager, accessGroups, currentGroup, accessLevels); // Starlight-edit
+            var alertlevels = new List<string>
+            {
+                "Red",
+                "Delta"
+            };
+
+            _window?.SetAccess(_prototypeManager, accessGroups, currentGroup, accessLevels, alertlevels); // Starlight-edit
         }
 
         protected override void UpdateState(BoundUserInterfaceState state)

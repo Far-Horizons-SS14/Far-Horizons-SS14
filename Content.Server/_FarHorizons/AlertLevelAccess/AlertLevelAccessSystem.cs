@@ -8,7 +8,7 @@ using Robust.Shared.Containers;
 
 namespace Content.Server._FarHorizons.AlertLevelAccess;
 
-public sealed partial class AlertLebelAccessSystem : EntitySystem
+public sealed partial class AlertLevelAccessSystem : EntitySystem
 {
     [Dependency] private SharedAirlockSystem _airlocks = default!;
     [Dependency] private SharedContainerSystem _containerSystem = default!;
