@@ -268,11 +268,7 @@ namespace Content.Server.Communications
                 return;
             }
             
-            // Starlight BEGIN
-            var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(uid, mob);
-            RaiseLocalEvent(tryGetIdentityShortInfoEvent);
-            var author = tryGetIdentityShortInfoEvent.Title;
-            // Starlight END
+            var author = _identity.GetIdentityShortInfo(mob, uid); // Far Horizons
 
             var stationUid = _stationSystem.GetOwningStation(uid);
             if (stationUid != null)

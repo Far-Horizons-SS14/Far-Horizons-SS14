@@ -42,13 +42,12 @@ public sealed partial class FHResearchSystem
         
         if (!_emag.CheckFlag(ent, EmagType.Interaction))
         {
-            var getIdentityEvent = new TryGetIdentityShortInfoEvent(ent, args.Actor);
-            RaiseLocalEvent(getIdentityEvent);
+            var approverName = _identity.GetIdentityShortInfo(args.Actor, ent);
 
             var message = Loc.GetString(
                 "research-tree-console-remove-queue-radio-broadcast",
                 ("technology", Loc.GetString(_protoMan.Index(args.Node).Name)),
-                ("approver", getIdentityEvent.Title ?? string.Empty)
+                ("approver", approverName ?? string.Empty)
             );
 
             foreach (var channel in server.Value.Comp.AnnounceTo)
@@ -56,6 +55,7 @@ public sealed partial class FHResearchSystem
                     _radio.SendRadioMessage(ent, message, channelProto, ent, escapeMarkup: false);
         }
     }
+
     private void OnResearchRequest(Entity<FHResearchConsoleComponent> ent, ref FHResearchConsoleResearchRequest args)
     {
         if (!this.IsPowered(ent, EntityManager))
@@ -75,13 +75,12 @@ public sealed partial class FHResearchSystem
         
         if (!_emag.CheckFlag(ent, EmagType.Interaction))
         {
-            var getIdentityEvent = new TryGetIdentityShortInfoEvent(ent, args.Actor);
-            RaiseLocalEvent(getIdentityEvent);
+            var approverName = _identity.GetIdentityShortInfo(args.Actor, ent);
 
             var message = Loc.GetString(
                 "research-tree-console-add-queue-radio-broadcast",
                 ("technology", Loc.GetString(_protoMan.Index(args.Node).Name)),
-                ("approver", getIdentityEvent.Title ?? string.Empty)
+                ("approver", approverName ?? string.Empty)
             );
 
             foreach (var channel in server.Value.Comp.AnnounceTo)

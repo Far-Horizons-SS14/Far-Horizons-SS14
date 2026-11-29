@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Chat.Systems;
+using Content.Shared.IdentityManagement;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Research.Systems;
 using Content.Shared._FarHorizons.Research;
@@ -26,6 +27,7 @@ public sealed partial class FHResearchSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private EmagSystem _emag = default!;
+    [Dependency] private IdentitySystem _identity = default!;
 
     public override void Initialize()
     {
