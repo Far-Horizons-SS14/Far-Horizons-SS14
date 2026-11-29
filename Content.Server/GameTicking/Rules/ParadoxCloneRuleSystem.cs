@@ -79,8 +79,13 @@ public sealed partial class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxClone
             if (allAliveHumanoids.Count == 0)
             {
                 Log.Warning("Could not find any alive players to create a paradox clone from!");
-                _chatManager.DispatchServerMessage(args.Session, Loc.GetString("alerts-error-failed-to-spawn-ghost-role")); // SL edit
-                _chatManager.SendAdminAnnouncement($"Player {args.Session} tried to claim Paradox Clone ghost role and it failed to spawn."); // SL edit
+                // SL edits with added guard by FH - start
+                if (args.Session != null)
+                {
+                    _chatManager.DispatchServerMessage(args.Session, Loc.GetString("alerts-error-failed-to-spawn-ghost-role"));
+                    _chatManager.SendAdminAnnouncement($"Player {args.Session} tried to claim Paradox Clone ghost role and it failed to spawn.");
+                }
+                // SL edits with added guard by FH - end
                 return;
             }
 
@@ -90,8 +95,11 @@ public sealed partial class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxClone
             if (randomHumanoidMind is null)
             {
                 Log.Warning("Exhausted all alive players while searching for a valid target. Failed to create paradox clone.");
-                _chatManager.DispatchServerMessage(args.Session, Loc.GetString("alerts-error-failed-to-spawn-ghost-role"));
-                _chatManager.SendAdminAnnouncement($"Player {args.Session} tried to claim Paradox Clone ghost role and it failed to spawn.");
+                if (args.Session != null)
+                {
+                    _chatManager.DispatchServerMessage(args.Session, Loc.GetString("alerts-error-failed-to-spawn-ghost-role"));
+                    _chatManager.SendAdminAnnouncement($"Player {args.Session} tried to claim Paradox Clone ghost role and it failed to spawn.");
+                }
                 return;
             }
             ent.Comp.OriginalMind = randomHumanoidMind;
