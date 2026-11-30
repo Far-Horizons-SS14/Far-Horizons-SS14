@@ -26,9 +26,9 @@ public sealed partial class TemperatureSystem
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private LimbDamageSystem _limbDamage = default!; // Far Horizons
 
-    private EntityQuery<TemperatureDamageComponent> _tempDamageQuery;
-    private EntityQuery<ContainerTemperatureComponent> _containerTemperatureQuery;
-    private EntityQuery<ThermalRegulatorComponent> _thermalRegulatorQuery;
+    [Dependency] private EntityQuery<TemperatureDamageComponent> _tempDamageQuery = default!;
+    [Dependency] private EntityQuery<ContainerTemperatureComponent> _containerTemperatureQuery = default!;
+    [Dependency] private EntityQuery<ThermalRegulatorComponent> _thermalRegulatorQuery = default!;
 
     /// <summary>
     ///     All the components that will have their damage updated at the end of the tick.
@@ -65,10 +65,6 @@ public sealed partial class TemperatureSystem
         SubscribeLocalEvent<TemperatureDamageComponent, EntParentChangedMessage>(OnParentChange);
         SubscribeLocalEvent<ContainerTemperatureComponent, ComponentStartup>(OnParentThresholdStartup);
         SubscribeLocalEvent<ContainerTemperatureComponent, ComponentShutdown>(OnParentThresholdShutdown);
-
-        _tempDamageQuery = GetEntityQuery<TemperatureDamageComponent>();
-        _containerTemperatureQuery = GetEntityQuery<ContainerTemperatureComponent>();
-        _thermalRegulatorQuery = GetEntityQuery<ThermalRegulatorComponent>();
     }
 
     private void UpdateDamage()
