@@ -6,7 +6,7 @@ namespace Content.Client._Starfall.Particles;
 /// Spawns a particle effect on this client when an entity with
 /// <see cref="ParticleEmitterComponent"/> is initialized (including on PVS re-entry).
 /// </summary>
-public sealed class ParticleEmitterSystem : EntitySystem
+public sealed partial class ParticleEmitterSystem : EntitySystem
 {
     [Dependency] private ParticleSystem _particles = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
