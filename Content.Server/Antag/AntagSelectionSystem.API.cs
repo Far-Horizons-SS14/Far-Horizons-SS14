@@ -97,7 +97,6 @@ public sealed partial class AntagSelectionSystem
                 continue;
 
             count += GetTargetAntagCount(antag, playerCount, ref runningCount);
-            runningCount += count * antag.PlayerRatio;
         }
 
         return count;
