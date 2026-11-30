@@ -7,6 +7,9 @@
     # Far Horizons start
     - tasks:
         - !type:HTNCompoundTask
+          task: CleanNearbyFootprintsCompound
+    - tasks:
+        - !type:HTNCompoundTask
           task: DisposePulledTrashCompound
     - tasks:
         - !type:HTNCompoundTask

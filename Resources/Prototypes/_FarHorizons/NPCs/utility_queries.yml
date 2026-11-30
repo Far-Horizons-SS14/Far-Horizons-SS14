@@ -136,3 +136,18 @@
         slope: 0.5
         exponent: 0.5
         yOffset: 0
+
+- type: utilityQuery
+  id: NearbyFootprints
+  query:
+    - !type:ComponentQuery
+      components:
+        - type: FluidFootprintContainer
+  considerations:
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
+    - !type:TargetAccessibleCon
+      curve: !type:BoolCurve
+    - !type:TargetInLOSOrCurrentCon
+      curve: !type:BoolCurve
