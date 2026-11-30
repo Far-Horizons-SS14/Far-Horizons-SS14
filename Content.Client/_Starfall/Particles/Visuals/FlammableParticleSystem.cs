@@ -11,7 +11,7 @@ namespace Content.Client._Starfall.Particles;
 /// </summary>
 public sealed class FlammableParticleSystem : EntitySystem
 {
-    [Dependency] private ParticleSystem _particles = default!;
+    [Dependency] private partial ParticleSystem _particles = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
