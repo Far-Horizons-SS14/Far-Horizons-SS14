@@ -47,9 +47,15 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         if (TryComp(ent, out BorgChassisComponent? chassis))
         {
             var chassisEnt = (ent.Owner, chassis);
-            _borgSystem.SetMaxModules(
-                chassisEnt,
-                prototype.ExtraModuleCount + prototype.DefaultModules.Length);
+            var moduleCount = prototype.ExtraModuleCount + prototype.DefaultModules.Length;
+            foreach (var module in prototype.DefaultModules)
+            {
+                if (HasComp<PassiveBorgModuleComponent>(module))
+                {
+                    moduleCount--;
+                }
+            }
+            _borgSystem.SetMaxModules(chassisEnt, moduleCount);
 
             _borgSystem.SetModuleWhitelist(chassisEnt, prototype.ModuleWhitelist);
 

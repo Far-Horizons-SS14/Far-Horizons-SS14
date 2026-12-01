@@ -54,6 +54,17 @@
                 </BoxContainer>
             </PanelContainer>
             <!--- Far Horizons Start -->
+            <Label Text="{Loc 'borg-ui-passive-modules-label'}" Margin="0 0 0 5"/>
+            <PanelContainer VerticalExpand="True">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#1B1B1E"/>
+                </PanelContainer.PanelOverride>
+                <BoxContainer VerticalExpand="True" Orientation="Vertical">
+                    <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Name="PassiveModuleContainer" RectClipContent="True"/>
+                    </ScrollContainer>
+                </BoxContainer>
+            </PanelContainer>
             <Label Text="{Loc 'borg-ui-access-module-label'}" Margin="0 0 0 5"/>
             <PanelContainer SetHeight="50">
                 <PanelContainer.PanelOverride>
