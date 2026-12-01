@@ -636,11 +636,6 @@
     passiveType: Armor
   - type: ArmorBorgModule
     damageModifierSet: BorgArmorSyndicate
-  - type: ComponentBorgModule
-    components:
-    - type: BodySpeedModifier
-      walkModifier: 0.8
-      sprintModifier: 0.8
 
 - type: entity
   id: BorgModuleArmorConsortium
@@ -652,11 +647,6 @@
     passiveType: Armor
   - type: ArmorBorgModule
     damageModifierSet: BorgArmorConsortium
-  - type: ComponentBorgModule
-    components:
-    - type: BodySpeedModifier
-      walkModifier: 0.8
-      sprintModifier: 0.8
 
 #region Speed Modules
 
