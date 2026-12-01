@@ -47,6 +47,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         if (TryComp(ent, out BorgChassisComponent? chassis))
         {
             var chassisEnt = (ent.Owner, chassis);
+            // Far Horizons Start
             var moduleCount = prototype.ExtraModuleCount + prototype.DefaultModules.Length;
             foreach (var module in prototype.DefaultModules)
             {
@@ -56,7 +57,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
                 }
             }
             _borgSystem.SetMaxModules(chassisEnt, moduleCount);
-
+            // Far Horizons End
             _borgSystem.SetModuleWhitelist(chassisEnt, prototype.ModuleWhitelist);
 
             foreach (var module in prototype.DefaultModules)
