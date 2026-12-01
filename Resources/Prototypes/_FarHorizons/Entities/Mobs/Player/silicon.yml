@@ -39,11 +39,15 @@
       borg_brain:
         - PositronicBrain
       borg_module:
+        - BorgModulePrying
         - BorgModuleAdvancedTool
         - CentcommAccessBreakerModule
         - CentcommLaserModule
         - CentcommBulwarkModule
         - CentcommModuleSpaceMovement
+        - BorgModuleAccessCC
+        - BorgModuleSpeedBasic
+        - BorgModuleArmorConsortium
   - type: ItemSlots
     slots:
       cell_slot:
@@ -60,11 +64,15 @@
       borg_brain:
         - PositronicBrain
       borg_module:
+        - BorgModulePrying
         - BorgModuleAdvancedTool
         - CentcommAccessBreakerModule
         - CentcommLaserModule
         - CentcommModuleChameleonProjector
         - CentcommModuleCloakDevice
+        - BorgModuleAccessCC
+        - BorgModuleSpeedBasic
+        - BorgModuleArmorConsortium
   - type: ItemSlots
     slots:
       cell_slot:

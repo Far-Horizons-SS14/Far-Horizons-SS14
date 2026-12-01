@@ -383,7 +383,25 @@
     - type: Tag
       tags:
       - BorgModuleGeneric
-      - BorgModuleIPCIncompatible 
+      - BorgModuleIPCIncompatible
+
+#region Passive Xenoborg Modules
+- type: entity
+  id: XenoborgModulePrying
+  parent: [ BaseXenoborgModuleGeneric ]
+  name: prying module
+  description: A universal xenoborg module which allows the unit to pry open doors.
+  components:
+  - type: Sprite
+    layers:
+    - state: xenoborg_generic
+    - state: icon-tools
+  - type: ComponentBorgModule
+    components:
+    - type: Prying
+      speedModifier: 1.5
+      useSound:
+        path: /Audio/Items/jaws_pry.ogg
 
 
 #region Access Modules
@@ -616,6 +634,22 @@
     passiveType: Armor
   - type: ArmorBorgModule
     damageModifierSet: BorgArmorSyndicate
+  - type: ComponentBorgModule
+    components:
+    - type: BodySpeedModifier
+      walkModifier: 0.8
+      sprintModifier: 0.8
+
+- type: entity
+  id: BorgModuleArmorConsortium
+  parent: [ BasePassiveBorgModule ]
+  name: Syndicate Armor Module
+  description: A passive module that control the cyborg's armor.
+  components:
+  - type: PassiveBorgModule
+    passiveType: Armor
+  - type: ArmorBorgModule
+    damageModifierSet: BorgArmorConsortium
   - type: ComponentBorgModule
     components:
     - type: BodySpeedModifier

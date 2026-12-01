@@ -619,6 +619,7 @@
       borg_brain:
         - PositronicBrain
       borg_module:
+        - BorgModulePrying # Far Horizons
         - BorgModuleTool
         - BorgModuleOperative
         - BorgModuleL6C
@@ -626,7 +627,7 @@
         #Far Horizons Start
         - BorgModuleAccessSyndicate
         - BorgModuleSpeedBasic
-        - BorgModuleArmorBasic
+        - BorgModuleArmorSyndicate
         #Far Horizons End
   - type: ItemSlots
     slots:
@@ -659,11 +660,17 @@
       borg_brain:
         - PositronicBrain
       borg_module:
+        - BorgModulePrying # Far Horizons
         - BorgModuleSyndicateAdvancedTool # Starlight
         - BorgModuleConstruction
         - BorgModuleRCD
         - BorgModuleOperative
         - BorgModuleSyndicateWeapon
+        #Far Horizons Start
+        - BorgModuleAccessSyndicate
+        - BorgModuleSpeedBasic
+        - BorgModuleArmorBasic
+        #Far Horizons End
   - type: ItemSlots
     slots:
       cell_slot:
@@ -695,6 +702,7 @@
       borg_brain:
         - PositronicBrain
       borg_module:
+        - BorgModulePrying # Far Horizons
         - BorgModuleTool
         - BorgModuleSyndicateAdvancedChemical # starlight
         - BorgModuleTopicals
