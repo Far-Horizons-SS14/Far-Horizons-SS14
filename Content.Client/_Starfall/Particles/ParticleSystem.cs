@@ -322,12 +322,25 @@ public sealed partial class ParticleSystem : EntitySystem
         {
             var emitter = _emitters[i];
 
-            // Check if attached entity was deleted even when off-screen.
-            if (emitter.AttachedEntity is { } attachedEnt && Deleted(attachedEnt))
+            //FH-Edit Start: If attached entity position isn't resolved before view check it 
+            // causes emitters to not wake back up when their parent re-enters view.
+
+            if (emitter.AttachedEntity is { } attachedEnt)
             {
-                emitter.Exhausted = true;
-                emitter.AttachedEntity = null;
+                if (Deleted(attachedEnt))
+                {
+                    emitter.Exhausted = true;
+                    emitter.AttachedEntity = null;
+                }
+                else
+                {
+                    {
+                        var attachedCoords = _transform.GetMapCoordinates(attachedEnt);
+                        emitter.MapCoords = attachedCoords; // update both position AND MapId
+                    }
+                }
             }
+            //FH-Edit End
 
             var inView = emitter.MapCoords.MapId == currentMapId
                 && viewBounds.Contains(emitter.MapCoords.Position);
@@ -335,7 +348,10 @@ public sealed partial class ParticleSystem : EntitySystem
             if (inView)
                 TickEmitter(emitter, frameTime, eyeAngle);
             else
+            {
+                emitter.VelocityInitialized = false; // FH-Edit: Avoid a huge EmitterVelocity spike when the emitter jumps on re-entry.
                 AgeOffScreenParticles(emitter, frameTime);
+            }
 
             if (emitter.Exhausted && !emitter.HasLiveParticles())
                 _emitters.RemoveAt(i);
@@ -419,22 +435,8 @@ public sealed partial class ParticleSystem : EntitySystem
     {
         var proto = emitter.Proto;
 
-        // Update attached entity position and track emitter velocity
+        // Update attached entity position
         var newPos = emitter.MapCoords.Position;
-        if (emitter.AttachedEntity is { } attachedEnt)
-        {
-            if (Deleted(attachedEnt))
-            {
-                emitter.Exhausted = true;
-                emitter.AttachedEntity = null;
-            }
-            else
-            {
-                var attachedCoords = _transform.GetMapCoordinates(attachedEnt);
-                newPos = attachedCoords.Position;
-                emitter.MapCoords = attachedCoords; // update both position AND MapId
-            }
-        }
 
         if (!emitter.VelocityInitialized)
         {
