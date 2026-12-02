@@ -96,6 +96,18 @@ public sealed partial class ParticleOverlay : Overlay
             foreach (var particle in emitter.Particles)
             {
                 if (!particle.Alive) continue;
+                
+                //FH-Edit Start: Moved the local offset and position calculation early
+                // Convert screen-space LocalOffset to world offset
+                var local = particle.LocalOffset;
+                var worldOffset = new Vector2(local.X * cosR - local.Y * sinR,
+                                              local.X * sinR + local.Y * cosR);
+
+                var origin = proto.WorldSpace ? particle.SpawnOrigin : screenOrigin;
+                var worldPos = origin + worldOffset;
+
+                if(!renderZone.Contains(worldPos)) continue;
+                //FH-Edit End
 
                 var t = particle.AgeRatio;
 
@@ -126,14 +138,6 @@ public sealed partial class ParticleOverlay : Overlay
                 var halfSize = baseHalfSize * particle.SpawnIntensity * particle.SizeMultiplier;
                 if (proto.SizeOverLifetime.Count > 0)
                     halfSize *= ParticleSystem.SampleCurve(proto.SizeOverLifetime, t);
-
-                // Convert screen-space LocalOffset to world offset
-                var local = particle.LocalOffset;
-                var worldOffset = new Vector2(local.X * cosR - local.Y * sinR,
-                                              local.X * sinR + local.Y * cosR);
-
-                var origin = proto.WorldSpace ? particle.SpawnOrigin : screenOrigin;
-                var worldPos = origin + worldOffset;
 
                 // StretchFactor: elongate along velocity direction proportional to speed.
                 // Rotation is derived from the velocity unit vector +precomputed eye cos/sin
