@@ -37,7 +37,7 @@ public sealed class DoAfterOverlay : Overlay
     private const float StartX = 2;
     private const float EndX = 22f;
 
-    // Time after which the doafter will lerp to max alpha.Add a comment on  line R40Add diff commentMarkdown input:  edit mode selected.WritePreviewAdd a suggestionHeadingBoldItalicQuoteCodeLinkUnordered listNumbered listTask listMentionReferenceMore itemsSaved repliesAdd FilesPaste, drop, or click to add filesCancelCommentStart a review
+    // Time after which the doafter will lerp to max alpha.
     private static readonly TimeSpan MaxAlphaTime = TimeSpan.FromSeconds(0.3f);
 
     // After finishing, how long it takes to fade out to 0 alpha
