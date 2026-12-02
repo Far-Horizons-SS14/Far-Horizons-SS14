@@ -2,12 +2,16 @@ using Content.Server._FarHorizons.Banking;
 using Content.Server._Starlight.Cargo.TamperSeal.Components;
 using Content.Server.Cargo.Components;
 using Content.Server.CartridgeLoader;
+using Content.Server.Station.Components;
 using Content.Shared._FarHorizons.Banking;
 using Content.Shared._Starlight.Cargo.TamperSeal.Components;
 using Content.Shared.Cargo;
+using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Inventory;
+using Content.Shared.Station.Components;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Cargo.Systems;
@@ -101,5 +105,27 @@ public sealed partial class CargoSystem
         integrity.StationId = GetEntity(order.StationId);
 
         DirtyEntity(item);
+    }
+
+    private MapId GetStationMap(Entity<StationDataComponent> station)
+    {
+        foreach (var grid in station.Comp.Grids)
+        {
+            if (HasComp<BecomesStationComponent>(grid))
+                return Transform(grid).MapID;
+        }
+        return default;
+    }
+
+    private void GetTradeStations(MapId map, ref List<EntityUid> ents)
+    {
+        var enumerator = AllEntityQuery<TradeStationComponent, TransformComponent>();
+        while (enumerator.MoveNext(out var uid, out _, out var xform))
+        {
+            if (xform.MapID != map)
+                continue;
+            
+            ents.Add(uid);
+        }
     }
 }

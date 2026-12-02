@@ -304,7 +304,8 @@ namespace Content.Server.Cargo.Systems
         {
             // No slots at the trade station
             _listEnts.Clear();
-            GetTradeStations(stationData, ref _listEnts);
+            var map = GetStationMap(stationData); // Far Horizons map wide orders
+            GetTradeStations(map, ref _listEnts); // Far Horizons map wide orders
             EntityUid? tradeDestination = null;
 
             // Try to fulfill from any station where possible, if the pad is not occupied.
@@ -337,16 +338,19 @@ namespace Content.Server.Cargo.Systems
             return tradeDestination;
         }
 
-        private void GetTradeStations(StationDataComponent data, ref List<EntityUid> ents)
-        {
-            foreach (var gridUid in data.Grids)
-            {
-                if (!_tradeQuery.HasComponent(gridUid))
-                    continue;
+        // Far Horizons start
+        // kept upstream code commented, new function is in .FarHorizons file
+        // private void GetTradeStations(StationDataComponent data, ref List<EntityUid> ents)
+        // {
+        //     foreach (var gridUid in data.Grids)
+        //     {
+        //         if (!_tradeQuery.HasComponent(gridUid))
+        //             continue;
 
-                ents.Add(gridUid);
-            }
-        }
+        //         ents.Add(gridUid);
+        //     }
+        // }
+        // Far Horizons end
 
         private void OnRemoveOrderMessage(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleRemoveOrderMessage args)
         {
