@@ -38,13 +38,14 @@ public sealed partial class ParticleOverlay : Overlay
         var cosR = MathF.Cos(-eyeAngle);
         var sinR = MathF.Sin(-eyeAngle);
 
+        var renderZone = args.WorldAABB.Enlarged(EmitterCullMargin); //FH-Edit
         // Sort emitters, lowest layers render first
         _sortBuffer.Clear();
         foreach (var emitter in _system.GetEmitters())
         {
             if (emitter.MapCoords.MapId != mapId)
                 continue;
-            if (!args.WorldBounds.Enlarged(EmitterCullMargin).Contains(emitter.MapCoords.Position)) // Starlight, things slightly off screen can be rendered since some of their particles might be on screen
+            if (!renderZone.Contains(emitter.MapCoords.Position))  //FH-Edit // Starlight, things slightly off screen can be rendered since some of their particles might be on screen
                 continue;
             if (emitter.Frames.Length == 0)
                 continue;
