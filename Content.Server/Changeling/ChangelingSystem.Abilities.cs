@@ -33,6 +33,7 @@ using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Body;
 // Starlight edit end
+using Content.Shared.Flash; //FH
 
 namespace Content.Server.Changeling;
 
@@ -41,6 +42,7 @@ public sealed partial class ChangelingSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _statusEffect = default!;
     [Dependency] private ChangelingIdentitySystem _changelingIdentitySystem = default!;
     [Dependency] private BodySystem _body = default!; //FarHorizons
+    [Dependency] private SharedFlashSystem _flashSystem = default!; //FH
 
     private const string PolytrinicAcidReagent = "PolytrinicAcid";
 
@@ -419,7 +421,8 @@ public sealed partial class ChangelingSystem : EntitySystem
             return;
         }
 
-        EnsureComp<FlashImmunityComponent>(uid);
+        var flashImmunityComp = EnsureComp<FlashImmunityComponent>(uid);
+        _flashSystem.SetFlashImmunityExamine((uid, flashImmunityComp), false);
         _popup.PopupEntity(Loc.GetString("changeling-passive-activate"), uid, uid);
     }
 
