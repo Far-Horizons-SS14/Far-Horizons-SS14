@@ -42,7 +42,7 @@ public sealed partial class ChangelingSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _statusEffect = default!;
     [Dependency] private ChangelingIdentitySystem _changelingIdentitySystem = default!;
     [Dependency] private BodySystem _body = default!; //FarHorizons
-    [Dependency] private readonly SharedFlashSystem _flashSystem = default!; //FH
+    [Dependency] private SharedFlashSystem _flashSystem = default!; //FH
 
     private const string PolytrinicAcidReagent = "PolytrinicAcid";
 
