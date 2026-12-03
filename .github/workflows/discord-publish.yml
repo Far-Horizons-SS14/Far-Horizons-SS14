@@ -20,7 +20,7 @@ jobs:
       with:
         fetch-depth: 2
     - name: Publish changelog (Discord)
-      run: Tools/actions_live_changelog.py
+      run: Tools/_FarHorizons/live_changelog.py
       env:
         DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_PATCHNOTES_WEBHOOK }}
         CHANGELOG_FILE: Resources/Changelog/ChangelogFarHorizons.yml

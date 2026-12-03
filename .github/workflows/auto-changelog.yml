@@ -1,52 +1,102 @@
 name: Update Changelog
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [Far-Horizons]
-      
+    paths-ignore:
+      - 'Resources/Changelog/ChangelogFarHorizons.yml'
+
 permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: update-changelog
+  cancel-in-progress: false
+
+env:
+  CHANGELOG_FILE_PATH: 'Resources/Changelog/ChangelogFarHorizons.yml'
+  BASE_BRANCH: Far-Horizons
+  LOOKBACK: 100
+
 jobs:
   update-changelog:
-    if: github.event.pull_request.merged == true && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: Far-Horizons
-          
+          fetch-depth: 0
+
+      - name: Find merged PRs missing from the changelog
+        id: prs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          numbers=""
+
+          for commit in $(git rev-list --first-parent --max-count="$LOOKBACK" --reverse HEAD); do
+            n=$(gh api "repos/$REPO/commits/$commit/pulls" \
+              | jq -r --arg c "$commit" --arg b "$BASE_BRANCH" \
+                  '[.[] | select(.merged_at != null
+                                 and .merge_commit_sha == $c
+                                 and .base.ref == $b
+                                 and (.head.ref | startswith("ci/") | not))][0].number // empty')
+            [ -z "$n" ] && continue
+
+            if [ -f "$CHANGELOG_FILE_PATH" ] && grep -qE "/pull/${n}['\"]?\$" "$CHANGELOG_FILE_PATH"; then
+              continue
+            fi
+            numbers="$numbers $n"
+          done
+
+          numbers="${numbers# }"
+          label=$(echo "$numbers" | sed -E 's/([0-9]+)/#\1/g; s/ /, /g')
+          echo "numbers=$numbers" >> "$GITHUB_OUTPUT"
+          echo "label=$label" >> "$GITHUB_OUTPUT"
+          echo "Pending PRs: ${numbers:-none}"
+
       - name: Set up Python
+        if: steps.prs.outputs.numbers != ''
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
 
       - name: Install Dependencies
+        if: steps.prs.outputs.numbers != ''
         run: pip install pyyaml PyGithub
-    
-      - name: Parse PR and Update Changelog
+
+      - name: Parse PRs and Update Changelog
+        if: steps.prs.outputs.numbers != ''
         env:
-          CHANGELOG_FILE_PATH: 'Resources/Changelog/ChangelogFarHorizons.yml'
           GITHUB_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBERS: ${{ steps.prs.outputs.numbers }}
         run: |
-          python ./Tools/_FarHorizons/update_changelog.py
-      
-      - name: Create Pull Request
+          for pr in $PR_NUMBERS; do
+            PR_NUMBER="$pr" python ./Tools/_FarHorizons/update_changelog.py
+          done
+
+      - name: Create or update changelog PR
+        if: steps.prs.outputs.numbers != ''
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ github.token }}
-          commit-message: "Update changelog for PR #${{ github.event.pull_request.number }} [skip ci]"
+          commit-message: "Update changelog for ${{ steps.prs.outputs.label }} [skip ci]"
           committer: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
           author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-          branch: ci/patch-changelog-${{ github.event.pull_request.number }}
+          branch: ci/update-changelog
+          base: Far-Horizons
           delete-branch: true
-          title: '[CI] Update patchnotes for #${{ github.event.pull_request.number }}'
+          title: '[CI] Update patchnotes'
           body: |
-            Automated update to `ChangelogFarHorizons.yml` after merging PR #${{ github.event.pull_request.number }}.
+            Automated update to `ChangelogFarHorizons.yml`.
+
+            Includes: ${{ steps.prs.outputs.label }}
+
+            This PR is updated automatically as more PRs are merged. Merge it whenever you want to publish the pending entries; the next merge will open a fresh one.
           labels: |
             automated pr
