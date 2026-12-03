@@ -18,9 +18,25 @@ public sealed partial class ParticleOverlay : Overlay
     private readonly Dictionary<string, ShaderInstance?> _shaderCache = new();
 
     private readonly List<ActiveEmitter> _sortBuffer = new();
-    private static readonly Comparison<ActiveEmitter> RenderLayerComparison =
-        (a, b) => (a.Overrides?.RenderLayer ?? a.Proto.RenderLayer)
+    
+    //FH-Edit Start
+    private static string? ResolveShader(ActiveEmitter emitter)
+        => emitter.Overrides?.Shader ?? (string.IsNullOrEmpty(emitter.Proto.Shader) ? null : emitter.Proto.Shader);
+
+    private static readonly Comparison<ActiveEmitter> _renderLayerComparison = (a, b) =>
+    {
+        var cmp = (a.Overrides?.RenderLayer ?? a.Proto.RenderLayer)
             .CompareTo(b.Overrides?.RenderLayer ?? b.Proto.RenderLayer);
+        if (cmp != 0)
+            return cmp;
+
+        cmp = string.CompareOrdinal(ResolveShader(a), ResolveShader(b));
+        if (cmp != 0)
+            return cmp;
+
+        return a.Handle.CompareTo(b.Handle);
+    };
+    //FH-Edit End
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
@@ -57,7 +73,7 @@ public sealed partial class ParticleOverlay : Overlay
         if (_sortBuffer.Count == 0)
             return;
 
-        _sortBuffer.Sort(RenderLayerComparison);
+        _sortBuffer.Sort(_renderLayerComparison); //FH-Edit
 
         string? activeShader = null; // track to avoid redundant calls
 
@@ -70,7 +86,7 @@ public sealed partial class ParticleOverlay : Overlay
             var baseHalfSize = (ovr?.ParticleSize ?? proto.ParticleSize) * 0.5f;
 
             // Resolve shader override takes precedence, then prototype, then null
-            string? wantedShader = ovr?.Shader ?? (string.IsNullOrEmpty(proto.Shader) ? null : proto.Shader);
+            string? wantedShader = ResolveShader(emitter); //FH-Edit
 
             if (wantedShader != activeShader)
             {
