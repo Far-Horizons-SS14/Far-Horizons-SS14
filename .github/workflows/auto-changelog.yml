@@ -54,9 +54,7 @@ jobs:
           done
 
           numbers="${numbers# }"
-          label=$(echo "$numbers" | sed -E 's/([0-9]+)/#\1/g; s/ /, /g')
           echo "numbers=$numbers" >> "$GITHUB_OUTPUT"
-          echo "label=$label" >> "$GITHUB_OUTPUT"
           echo "Pending PRs: ${numbers:-none}"
 
       - name: Set up Python
@@ -80,12 +78,30 @@ jobs:
             PR_NUMBER="$pr" python ./Tools/_FarHorizons/update_changelog.py
           done
 
+      - name: Collect PRs that added changelog entries
+        id: included
+        if: steps.prs.outputs.numbers != ''
+        env:
+          PR_NUMBERS: ${{ steps.prs.outputs.numbers }}
+        run: |
+          set -euo pipefail
+          label=""
+
+          for n in $PR_NUMBERS; do
+            if [ -f "$CHANGELOG_FILE_PATH" ] && grep -qE "/pull/${n}['\"]?\$" "$CHANGELOG_FILE_PATH"; then
+              label="${label:+$label, }#$n"
+            fi
+          done
+
+          echo "label=$label" >> "$GITHUB_OUTPUT"
+          echo "Included PRs: ${label:-none}"
+
       - name: Create or update changelog PR
         if: steps.prs.outputs.numbers != ''
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ github.token }}
-          commit-message: "Update changelog for ${{ steps.prs.outputs.label }} [skip ci]"
+          commit-message: "Update changelog for ${{ steps.included.outputs.label }} [skip ci]"
           committer: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
           author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
           branch: ci/update-changelog
@@ -95,7 +111,7 @@ jobs:
           body: |
             Automated update to `ChangelogFarHorizons.yml`.
 
-            Includes: ${{ steps.prs.outputs.label }}
+            Includes: ${{ steps.included.outputs.label }}
 
             This PR is updated automatically as more PRs are merged. Merge it whenever you want to publish the pending entries; the next merge will open a fresh one.
           labels: |
