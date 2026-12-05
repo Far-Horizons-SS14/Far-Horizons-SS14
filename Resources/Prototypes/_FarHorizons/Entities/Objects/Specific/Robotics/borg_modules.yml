@@ -237,7 +237,7 @@
   parent: [ BaseBorgModuleCentcomm, BaseProviderBorgModule, BaseCentcommContraband ]
   id: CentcommAccessBreakerModule
   name: CentComm Breacher Module
-  description: Module with an ERT-modified Access Configurator designed to quickly allow access into an area.
+  description: Module with an EMAG and ERT-modified Access Configurator designed to quickly allow access into an area.
   components:
   - type: Sprite
     layers:
@@ -250,7 +250,7 @@
     - item: AccessOveriderRecharging
     - item: PinpointerSyndicateNuclear
   - type: BorgModuleIcon
-    icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-access-breaker-module }
+      icon: { sprite: Interface/Actions/actions_borg.rsi, state: syndicate-operative-module }
 
 - type: entity
   id: CentcommBulwarkModule
