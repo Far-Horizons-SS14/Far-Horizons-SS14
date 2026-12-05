@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Content.Client.Message;
 using Content.Client.UserInterface.Controls;
+using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.CCVar;
@@ -21,12 +22,14 @@ public sealed partial class FundingAllocationMenu : FancyWindow
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-
+    
+    private readonly SharedCargoSystem _cargo; // Far Horizons
     private readonly EntityQuery<StationBankAccountComponent> _bankQuery;
 
     public event Action<Dictionary<ProtoId<CargoAccountPrototype>, int>, double, double>? OnSavePressed;
 
-    private EntityUid? _station;
+    // private EntityUid? _station; // Far Horizons - unused
+    private EntityUid? _map; // Far Horizons
     private bool _allowPrimaryAccountAllocation;
     private bool _allowPrimaryCutAdjustment;
     private bool _lockboxCutEnabled;
@@ -42,6 +45,8 @@ public sealed partial class FundingAllocationMenu : FancyWindow
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
+
+        _cargo = _entityManager.System<SharedCargoSystem>(); // Far Horizons
 
         _bankQuery = _entityManager.GetEntityQuery<StationBankAccountComponent>();
 
@@ -59,7 +64,7 @@ public sealed partial class FundingAllocationMenu : FancyWindow
 
         SaveButton.OnPressed += _ =>
         {
-            if (!_entityManager.TryGetComponent<StationBankAccountComponent>(_station, out var bank))
+            if (!_entityManager.TryGetComponent<StationBankAccountComponent>(_map, out var bank)) // Far Horizons
                 return;
             var accounts = EditableAccounts(bank).OrderBy(p => p.Key).Select(p => p.Key).ToList();
             var dicts = new Dictionary<ProtoId<CargoAccountPrototype>, int>();
@@ -92,7 +97,7 @@ public sealed partial class FundingAllocationMenu : FancyWindow
 
     private void BuildEntries()
     {
-        if (!_entityManager.TryGetComponent<StationBankAccountComponent>(_station, out var bank))
+        if (!_entityManager.TryGetComponent<StationBankAccountComponent>(_map, out var bank)) // Far Horizons
             return;
 
         if (_allowPrimaryCutAdjustment)
@@ -179,7 +184,7 @@ public sealed partial class FundingAllocationMenu : FancyWindow
 
     private void UpdateButtonDisabled()
     {
-        if (!_entityManager.TryGetComponent<StationBankAccountComponent>(_station, out var bank))
+        if (!_entityManager.TryGetComponent<StationBankAccountComponent>(_map, out var bank)) // Far Horizons
             return;
 
         var sum = _spinBoxes.Sum(s => s.Value);
@@ -209,7 +214,8 @@ public sealed partial class FundingAllocationMenu : FancyWindow
 
     public void Update(FundingAllocationConsoleBuiState state)
     {
-        _station = _entityManager.GetEntity(state.Station);
+        // _station = _entityManager.GetEntity(state.Station); // Far Horizons - unused
+        _map = _cargo.GetStationMapEnt(_entityManager.GetEntity(state.Station)); // Far Horizons
         BuildEntries();
         UpdateButtonDisabled();
     }
@@ -218,7 +224,7 @@ public sealed partial class FundingAllocationMenu : FancyWindow
     {
         base.FrameUpdate(args);
 
-        if (!_bankQuery.TryComp(_station, out var bank))
+        if (!_bankQuery.TryComp(_map, out var bank))
             return;
 
         foreach (var (account, label) in _balanceLabels)

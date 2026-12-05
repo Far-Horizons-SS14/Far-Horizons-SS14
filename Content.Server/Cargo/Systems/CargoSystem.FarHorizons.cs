@@ -107,16 +107,6 @@ public sealed partial class CargoSystem
         DirtyEntity(item);
     }
 
-    private MapId GetStationMap(Entity<StationDataComponent> station)
-    {
-        foreach (var grid in station.Comp.Grids)
-        {
-            if (HasComp<BecomesStationComponent>(grid))
-                return Transform(grid).MapID;
-        }
-        return default;
-    }
-
     private void GetTradeStations(MapId map, ref List<EntityUid> ents)
     {
         var enumerator = AllEntityQuery<TradeStationComponent, TransformComponent>();
