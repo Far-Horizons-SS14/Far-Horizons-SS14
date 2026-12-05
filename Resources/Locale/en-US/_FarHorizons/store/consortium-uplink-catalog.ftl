@@ -173,8 +173,8 @@ uplink-consortium-reinforcement-radio-traitor-desc =  Radio in a reinforcement a
 uplink-consortium-reinforcement-radio-nukeops-name = Nuclear Operative Teleporter
 uplink-consortium-reinforcement-radio-nukeops-desc =  Radio in a nuclear operative of extremely questionable quality. No off button, buy this if you're ready to party. They have basic nuclear operative gear.
 
-uplink-consortium-reinforcement-radio-assault-cyborg-name = Syndicate Assault Cyborg Teleporter
-uplink-consortium-reinforcement-radio-assault-cyborg-desc = Radio in a syndicate assault cyborg, equipped with a modified L6, a double esword and basic hacking tools.
+uplink-consortium-reinforcement-radio-assault-cyborg-name = Lambda Assault Cyborg Teleporter
+uplink-consortium-reinforcement-radio-assault-cyborg-desc = Radio in a lambda assault cyborg, equipped with a modified L6, energy chainsword, energy shield and basic hacking tools.
 
 uplink-consortium-mech-teleporter-heavy-name = Heavy Mech teleporter
 uplink-consortium-mech-teleporter-heavy-desc = Contains Cybersan heavy armored mech with integrated chainsword, Ultra AC-2, LBX AC 10 "Scattershot", BRM-6 Missile Rack and P-X Tesla Cannon.
