@@ -128,100 +128,52 @@
   - type: ShowMindShieldIcons
   - type: ShowCriminalRecordIcons
 
-- type: entity
-  parent: BaseNTNCChassis
-  id: NTNCBorgChassisHAW
-  name: NT-NC H.A.W
-  description: A special chassis produced by Nanotrasen to aid Centcom forces in their duties. The H.A.W (Hazardous Assault Walker) features heavy armaments and a specialised access configurator designed to grant immediate entry.
-  components:
-  - type: TextToSpeech
-  - type: Sprite
-    layers:
-      - state: borg
-      - state: borg_e
-        map: ["enum.BorgVisualLayers.Light"]
-        shader: unshaded
-        visible: false
-      - state: borg_l
-        shader: unshaded
-        map: ["light"]
-        visible: false
-  - type: BorgChassis
-    maxModules: 5
-    moduleWhitelist:
-      tags:
-        - BorgModuleGeneric
-        - BorgModuleCentcomm
-        - BorgModuleEngineering
-    hasMindState: borg_e
-    noMindState: borg_e_r
-  - type: InteractionPopup
-    interactSuccessString: petting-success-syndicate-cyborg
-    interactFailureString: petting-failure-syndicate-cyborg
-    interactSuccessSound:
-      path: /Audio/Ambience/Objects/periodic_beep.ogg
+# region ## Lambda ##
 
 - type: entity
-  parent: BaseNTNCChassis
-  id: NTNCBorgChassisSOSU
-  name: NT-NC S.O.S.U
-  description: A special chassis produced by Nanotrasen to aid Centcom forces in their duties. The S.O.S.U (Special Operations Sentry Unit) specializes in covert operations and sabotaged and is equipped with several modules to aid it in this task.
+  id: BaseBorgChassisLambda
+  parent: BaseBorgChassisNotIonStormable
+  abstract: true
   components:
   - type: TextToSpeech
-  - type: Sprite
-    sprite: _FarHorizons/Mobs/Silicon/Chassis/ntnc_sosu.rsi
-    layers:
-      - state: borg
-        map: ["body"]
-      - state: borg_e
-        map: ["enum.BorgVisualLayers.Light", "activeLight"]
-        shader: unshaded
-        visible: false
-      - state: borg_l
-        shader: unshaded
-        map: ["light"]
-        visible: false
-  - type: BorgChassis
-    maxModules: 5
-    moduleWhitelist:
-      tags:
-        - BorgModuleGeneric
-        - BorgModuleCentcomm
-        - BorgModuleEngineering
-    hasMindState: borg_e
-    noMindState: borg_e_r
-  - type: InteractionPopup
-    interactSuccessString: petting-success-syndicate-cyborg
-    interactFailureString: petting-failure-syndicate-cyborg
-    interactSuccessSound:
-      path: /Audio/Ambience/Objects/periodic_beep.ogg
-  - type: NightVision
-  - type: OptionsVisualizer
-    visuals:
-      body:
-      - options: Default
-        data: {state: borg}
-      - options: ReducedMotion
-        data: {state: borg_static}
-      light:
-      - options: Default
-        data: {state: borg_l}
-      - options: ReducedMotion
-        data: {state: borg_l_static}
-      activeLight:
-      - options: Default
-        data: {state: borg_e}
-      - options: ReducedMotion
-        data: {state: borg_e_static}
-      noMindState:
-      - options: Default
-        data: {state: borg_e_r}
-      - options: ReducedMotion
-        data: {state: borg_e_r_static}
-  - type: MovementAlwaysTouching # it flies in space with tiny thrusters
-  - type: FootstepModifier # it flies instead of walking
-    footstepSoundCollection:
-      collection: FootstepHoverXenoborg
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasenSilicon # Maybe make a Lambda one eventually? idk.
+  - type: Access
+    tags:
+    - LambdaOperative
+    - LambdaAgent
+  - type: AccessReader
+    access: [["LambdaAgent"], ["LambdaOperative"]]
+  - type: SiliconLawProvider
+    laws: LambdaStatic
+    subverted: true
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - Binary
+    - Lambda
+  - type: ActiveRadio
+    channels:
+    - Binary
+    - Lambda
+  - type: ShowSyndicateIcons
+  - type: MovementAlwaysTouching
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Xenoborg
+    allowedEmotes:
+    - Laugh
+  - type: Vocal
+    sounds:
+      Unsexed: UnisexSiliconXenoborg
+  - type: PointLight
+    color: "#dd200b" # Maybe make this blue... eventually...
+    radius: 9
+    energy: 6
+  - type: BypassLock
+    bypassDelay: 15 # We don't want people to easily be able to remove syndieborg brains.
+  - type: Loadout # We'll probably need one for the syndicate eventually...
+    prototypes: [ SyndicateBorgDeathTie ]
 
 #region ## NeoSol ##
 
@@ -330,54 +282,3 @@
     - securityNS
   - type: SiliconLawProvider
     laws: Robocop
-
-- type: entity
-  id: BorgChassisSecurityNS
-  parent: BorgChassisSelectableNS
-  name: Security Cyborg
-  suffix: NS
-  components:
-  - type: BorgSwitchableType
-    selectedBorgType: securityNS
-
-- type: entity
-  id: BorgChassisSelectableNS
-  parent: BaseBorgChassisNS
-  components:
-  - type: Sprite
-    layers:
-    - state: borg
-      map: [ "movement", "enum.BorgVisualLayers.Body" ]
-    - state: borg_e_r
-      map: [ "enum.BorgVisualLayers.Light" ]
-      shader: unshaded
-      visible: false
-    - state: borg_l
-      shader: unshaded
-      map: [ "light","enum.BorgVisualLayers.LightStatus" ]
-      visible: false
-  - type: BorgChassis
-    maxModules: 0
-    hasMindState: borg_e
-    noMindState: borg_e_r
-  - type: BorgTransponder
-    sprite:
-      sprite: Mobs/Silicon/Chassis/generic.rsi
-      state: borg
-    name: cyborg
-  - type: InteractionPopup
-    interactSuccessString: petting-success-generic-cyborg
-    interactFailureString: petting-failure-generic-cyborg
-  - type: BorgSwitchableType
-    inherentRadioChannels:
-    - SyndiCommon
-    - Binary
-    availableTypes:
-    - engineeringNS
-    - genericNS
-    - janitorNS
-    - medicalNS
-    - purrfusNS
-    - serviceNS
-    - cargo
-    - mining

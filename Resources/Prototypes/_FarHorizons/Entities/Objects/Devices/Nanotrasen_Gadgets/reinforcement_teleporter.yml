@@ -1,0 +1,18 @@
+- type: entity
+  parent: ReinforcementRadio
+  id: ReinforcementRadioLambdaCyborgAssault # Reinforcement radio exclusive to nukeops uplink
+  name: Lambda Assault Cyborg Reinforcement Radio
+  description: Call in a well armed assault cyborg, instantly!
+  suffix: NukeOps
+  components:
+    - type: GhostRole
+      name: ghost-role-information-lambda-cyborg-assault-name
+      description: ghost-role-information-syndicate-cyborg-description
+      rules: ghost-role-information-silicon-rules
+      mindRoles:
+      - MindRoleGhostRoleSilicon
+      raffle:
+        settings: default
+      job: Borg
+    - type: GhostRoleMobSpawner
+      prototype: PlayerBorgLambdaAssaultBattery

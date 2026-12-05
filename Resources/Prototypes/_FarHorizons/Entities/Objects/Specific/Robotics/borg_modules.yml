@@ -245,8 +245,10 @@
     - state: icon-centcomm
   - type: ItemBorgModule
     hands:
+    - item: Crowbar
     - item: EmagConsortium
     - item: AccessOveriderRecharging
+    - item: PinpointerSyndicateNuclear
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-access-breaker-module }
 
@@ -264,6 +266,7 @@
       hands:
       - item: EnergyShieldCyber
       - item: CyberEnergyChainsword
+      - item: PinpointerSyndicateNuclear
     - type: BorgModuleIcon
       icon: { sprite: Interface/Actions/actions_borg.rsi, state: syndicate-esword-module }
 
@@ -541,6 +544,25 @@
   - type: AccessReader
     access: [["Quartermaster"], ["SalvageLead"]] 
 
+#Lambda
+- type: entity
+  id: BorgModuleAccessLambda
+  parent: [ BorgModuleAccessBase ]
+  name: Lambda Access Module
+  description: A passive module that control the cyborg's access.
+  suffix: Lambda
+  components:
+  - type: Sprite
+    layers:
+    - state: centcomm
+    - state: icon-centcomm
+  - type: Access
+    tags:
+    - LambdaOperative
+    - LambdaAgent
+  - type: AccessReader
+    access: [["LambdaAgent"], ["LambdaOperative"]]
+
 #Syndicate
 - type: entity
   id: BorgModuleAccessSyndicate
@@ -643,6 +665,10 @@
   name: Consortium Armor Module
   description: A passive module that control the cyborg's armor.
   components:
+  - type: Sprite
+    layers:
+    - state: centcomm
+    - state: icon-centcomm
   - type: PassiveBorgModule
     passiveType: Armor
   - type: ArmorBorgModule
