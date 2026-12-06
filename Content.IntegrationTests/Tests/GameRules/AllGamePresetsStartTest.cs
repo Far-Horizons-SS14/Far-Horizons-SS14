@@ -104,23 +104,29 @@ public sealed class AllGamePresetsStartTest : AntagTest
 
         // Far Horizons start
         // For the purpose of testing, if the preset requires a faction, we set the faction for the server and all players to that faction
+        var preferences = Server.ResolveDependency<IServerPreferencesManager>();
         if (preset.Faction is { } faction)
         {
             var factions = Server.ResolveDependency<IServerFactionManager>();
-            var preferences = Server.ResolveDependency<IServerPreferencesManager>();
-            var factionJob = (faction, SharedGameTicker.FallbackOverflowJob);
             await Server.WaitAssertion(() => Assert.That(factions.SetCurrentFaction(faction), Is.True));
+        }
 
-            foreach (var session in players)
+        foreach (var session in players)
+        {
+            if (preset.Faction is { } sessionFaction)
             {
+                var factionJob = (sessionFaction, SharedGameTicker.FallbackOverflowJob);
                 await Pair.SetJobPriorities(session, new() { { factionJob, JobPriority.High } });
-                await Server.WaitPost(() =>
-                {
-                    var profile = preferences.GetPreferences(session.UserId).Characters[0];
-                    preferences.SetProfile(session.UserId, 0,
-                        profile.WithJobPreferences([factionJob]).AsEnabled()).Wait();
-                });
             }
+
+            await Server.WaitPost(() =>
+            {
+                // This fixture tests ideal spawning conditions, not species blacklists.
+                var profile = preferences.GetPreferences(session.UserId).Characters[0].WithSpecies("Human").AsEnabled();
+                if (preset.Faction is { } profileFaction)
+                    profile = profile.WithJobPreferences([(profileFaction, SharedGameTicker.FallbackOverflowJob)]);
+                preferences.SetProfile(session.UserId, 0, profile).Wait();
+            });
         }
         // Far Horizons end
 
