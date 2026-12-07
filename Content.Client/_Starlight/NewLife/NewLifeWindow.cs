@@ -28,7 +28,7 @@ public sealed partial class NewLifeWindow : DefaultWindow
     {
         _preferencesManager = preferencesManager;
 
-        SetSize = new Vector2(685, 560);
+        //SetSize = new Vector2(685, 560); // Far Horizons - undid resize to let latejoin UI take over
         MinSize = new Vector2(685, 560);
         LateJoinGui = new LateJoinGui();
         IoCManager.InjectDependencies(this);
@@ -38,6 +38,7 @@ public sealed partial class NewLifeWindow : DefaultWindow
         LateJoinGui.Contents.Margin = new Thickness(0, 25, 0, 0);
         LateJoinGui.SelectedId += (_) => Close();
         AddChild(LateJoinGui.Contents);
+        SetSize = LateJoinGui.SetSize; // Far Horizons
         _jobRequirements.Updated += RemoveUsedCharacters;
     }
 

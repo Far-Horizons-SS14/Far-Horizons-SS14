@@ -23,7 +23,7 @@ public sealed partial class GameMapPrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     [DataField]
-    public float MaxRandomOffset = 1000f;
+    public float MaxRandomOffset = 0f; // Far Horizons - position is determined by planets
 
     /// <summary>
     /// Turns out some of the map files are actually secretly grids. Excellent. I love map loading code.
@@ -53,6 +53,8 @@ public sealed partial class GameMapPrototype : IPrototype
     /// </summary>
     [DataField]
     public ProtoId<FactionPrototype>? Faction = null;  // Far Horizons
+
+    [DataField] public bool MultiStationSupport = false; // Far Horizons - only stations big enough will have GSL station spawn alongside it
 
     /// <summary>
     /// The stations this map contains. The names should match with the BecomesStation components.

@@ -59,7 +59,7 @@
   parent:
     - BaseStation
     - BaseStationNews
-    - BaseStationCargoNS
+    # - BaseStationCargoNS # map wide orders
     - BaseStationJobsSpawning
     - BaseStationRecords
     - BaseStationArrivals
@@ -70,7 +70,34 @@
     - BaseStationAlertLevels
     - BaseStationMagnet
     - BaseStationExpeditions
-    - BaseStationSalvageJobs
+    # - BaseStationSalvageJobs
+    - BaseStationSiliconLawCrewsimov
+    - BaseStationAllEventsEligible
+    - BaseStationNeoSol
+    - BaseStationDeliveries
+    - BaseStationCryoTeleportation #Starlight
+    - BaseStationAlertArmories #Starlight
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Transform
+
+- type: entity
+  id: StandardNeosolStationMultistation
+  parent:
+    - BaseStation
+    - BaseStationNews
+    # - BaseStationCargoNS # map wide orders
+    - BaseStationJobsSpawning
+    - BaseStationRecords
+    - BaseStationArrivals
+    - BaseStationGateway
+    - BaseStationNoGSLShuttles # no vgroid, no cargo, salv mining shuttle - those spawn at GSL
+    - BaseNeosolHighCommand
+    - BaseStationEvacuation
+    - BaseStationAlertLevels
+    - BaseStationMagnet
+    - BaseStationExpeditions
+    # - BaseStationSalvageJobs
     - BaseStationSiliconLawCrewsimov
     - BaseStationAllEventsEligible
     - BaseStationNeoSol

@@ -4,9 +4,10 @@
   mapPath: /Maps/_FarHorizons/Stations/Cog.yml
   minPlayers: 40
   maxPlayers: 100 #big map
+  multiStationSupport: true
   stations:
     StarlightCog:
-      stationProto: StandardNanotrasenStation
+      stationProto: StandardNanotrasenStationMultistation
       components:
         - type: StationNameSetup
           mapNameTemplate: '{0} Cog {1}'
@@ -15,8 +16,6 @@
             prefixCreator: 'R4' # R4407/Goon. GS isn't as cool sounding.
         - type: StationEmergencyShuttle
           emergencyShuttlePath: /Maps/Shuttles/emergency_wode.yml
-        - type: StationCargoShuttle
-          path: /Maps/_FarHorizons/Shuttles/KillerTamashi-Cargo-Shuttle.yml
         - type: StationJobs
           availableJobs:
             #service

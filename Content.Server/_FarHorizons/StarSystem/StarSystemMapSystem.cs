@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Numerics;
 using Content.Server.GameTicking;
 using Content.Server.Station.Components;
 using Content.Shared._FarHorizons.StarSystem;
@@ -13,45 +14,48 @@ namespace Content.Server._FarHorizons.StarSystem;
 public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
 {
 
-    [Dependency] private GameTicker _ticker = default!;
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private IRobustRandom _rand = default!;
     [Dependency] private MapSystem _map = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
-    [Dependency] private TransformSystem _transform = default!;
 
-
-    [SubscribeLocalEvent]
-    private void OnPostMapLoad(PostGameMapLoad ev)
+    public Entity<StarSystemMapComponent>? InitStarSystem(MapId mapId, int seed)
     {
-        if (!_map.TryGetMap(ev.Map, out var mapUid)) return;
+        if (!_map.TryGetMap(mapId, out var mapUid)) return null;
         var comp = EnsureComp<StarSystemMapComponent>(mapUid.Value);
-        SetSeed((mapUid.Value, comp), _ticker.RoundId, false);
-
-        EntityUid? station = null;
-        foreach (var grid in ev.Grids)
-        {
-            if (!HasComp<BecomesStationComponent>(grid))
-                continue;
-            
-            station = grid;
-            break;
-        }
-
-        if (station == null) return;
+        SetSeed((mapUid.Value, comp), seed, false);
 
         var prettyPlanets = GetPrettyPlanets((mapUid.Value, comp));
 
-        if (!prettyPlanets.Any()) return;
+        if (!prettyPlanets.Any()) return null;
 
         var orbitPos = prettyPlanets.First().GetPointOnOrbit(_rand);
-        var stationPos = _transform.GetMapCoordinates(station.Value).Position;
-        var delta = stationPos - orbitPos;
 
-        comp.StarOffset = delta;
+        comp.StarOffset = -orbitPos;
         Dirty<StarSystemMapComponent>((mapUid.Value, comp));
 
         SpawnEntities((mapUid.Value, comp));
+        return (mapUid.Value, comp);
+    }
+
+    public List<Vector2> GetSecondaryLocations(Entity<StarSystemMapComponent> mapUid)
+    {
+        var res = new List<Vector2>(); // to be used for spawning GSL and other PoI
+
+        foreach (var planet in GetPrettyPlanets(mapUid.AsNullable()).Skip(1)) // First one is for main station
+        {
+            var pos = planet.GetPointOnOrbit(_rand) + mapUid.Comp.StarOffset;
+            res.Add(pos);
+        }
+
+        if (mapUid.Comp.StarSystem?.AsteroidBelt != null)
+        {
+            var pos = mapUid.Comp.StarSystem.AsteroidBelt.GetPointInBelt(_rand, mapUid.Comp.StarOffset);
+            res.Add(pos);
+        }
+
+        res.Sort((a, b) => a.LengthSquared().CompareTo(b.LengthSquared()));
+        return res;
     }
 
     public void SetSeed(Entity<StarSystemMapComponent> ent, int seed, bool sync = true)

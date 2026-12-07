@@ -1,0 +1,21 @@
+- type: entity
+  id: StandardGSLStation
+  parent:
+    - BaseStation
+    # - BaseStationCargoNS # map wide orders
+    - BaseStationJobsSpawning
+    - BaseStationRecords
+    - BaseStationGateway
+    - BaseGSLStationShuttles
+    - BaseStationAlertLevels
+    - BaseStationMagnet
+    - BaseStationExpeditions
+    # - BaseStationSalvageJobs
+    - BaseStationSiliconLawCrewsimov
+    - BaseStationAllEventsEligible
+    - BaseStationNeoSol
+    - BaseStationDeliveries
+    - BaseStationCryoTeleportation
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Transform
