@@ -29,6 +29,7 @@ public enum SlotFlags
     SUITSTORAGE = 1 << 16,
     SUITSTORAGE2 = 1 << 17, // FarHorizons
     PIN = 1 << 18, // FarHorizons
+    OUTERCLOTHING2 = 1 << 19, // Starlight
     All = ~NONE,
 
     WITHOUT_POCKET = All & ~POCKET
