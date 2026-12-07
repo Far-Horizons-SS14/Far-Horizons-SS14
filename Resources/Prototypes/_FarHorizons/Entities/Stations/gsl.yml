@@ -2,7 +2,6 @@
   id: StandardGSLStation
   parent:
     - BaseStation
-    # - BaseStationCargoNS # map wide orders
     - BaseStationJobsSpawning
     - BaseStationRecords
     - BaseStationGateway
@@ -10,10 +9,8 @@
     - BaseStationAlertLevels
     - BaseStationMagnet
     - BaseStationExpeditions
-    # - BaseStationSalvageJobs
     - BaseStationSiliconLawCrewsimov
     - BaseStationAllEventsEligible
-    - BaseStationNeoSol
     - BaseStationDeliveries
     - BaseStationCryoTeleportation
   categories: [ HideSpawnMenu ]
