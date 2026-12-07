@@ -13,6 +13,7 @@ using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Verbs;
 using Robust.Shared.Containers;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
@@ -59,7 +60,7 @@ public abstract partial class SharedStainSystem : EntitySystem
     // Moff start - we basically rewrote this whole function
     private void OnSpilledOn(Entity<StainableComponent> ent, ref SpilledOnEvent args)
     {
-        if (IsStainBlocked(ent))
+        if (IsStainBlocked(ent) || !_timing.IsFirstTimePredicted) //FH-Edit: Fixes Misprediction
             return;
 
         if (!_solution.TryGetSolution(ent.Owner, ent.Comp.SolutionName, out var stainSolution))
