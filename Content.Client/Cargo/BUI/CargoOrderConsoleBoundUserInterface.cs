@@ -136,7 +136,7 @@ namespace Content.Client.Cargo.BUI
 
             OrderCapacity = cState.Capacity;
             OrderCount = cState.Count;
-            BankBalance = _cargoSystem.GetBalanceFromAccount(map.Value, orderConsole.Account);
+            BankBalance = _cargoSystem.GetBalanceFromAccount(map.Value, orderConsole.Account); // Far Horizons
 
             AccountName = cState.Name;
 

@@ -368,7 +368,7 @@ namespace Content.Server.Cargo.Systems
                 !TryGetOrderDatabase(map, out var orderDatabase)) // Far Horizons
                 return;
 
-            RemoveOrder(map, component.Account, args.OrderId, orderDatabase);
+            RemoveOrder(map, component.Account, args.OrderId, orderDatabase); // Far Horizons
         }
 
         private void OnAddOrderMessageSlipPrinter(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleAddOrderMessage args, CargoProductPrototype product)
@@ -418,7 +418,7 @@ namespace Content.Server.Cargo.Systems
                 !TryGetOrderDatabase(map, out var orderDatabase)) // Far Horizons
                 return;
 
-            if (!TryComp<StationBankAccountComponent>(map, out var bank))
+            if (!TryComp<StationBankAccountComponent>(map, out var bank)) // Far Horizons
                 return;
 
             if (!_protoMan.TryIndex<CargoProductPrototype>(args.CargoProductId, out var product))

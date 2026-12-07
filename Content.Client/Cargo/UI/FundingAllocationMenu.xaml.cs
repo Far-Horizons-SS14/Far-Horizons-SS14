@@ -224,7 +224,7 @@ public sealed partial class FundingAllocationMenu : FancyWindow
     {
         base.FrameUpdate(args);
 
-        if (!_bankQuery.TryComp(_map, out var bank))
+        if (!_bankQuery.TryComp(_map, out var bank)) // Far Horizons
             return;
 
         foreach (var (account, label) in _balanceLabels)
