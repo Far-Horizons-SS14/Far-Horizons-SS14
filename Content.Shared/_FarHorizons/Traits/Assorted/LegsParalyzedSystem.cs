@@ -30,13 +30,16 @@ public sealed partial class LegsParalyzedSystem : EntitySystem
         if(TerminatingOrDeleted(ent))
             return;
 
-        RemCompDeferred<WormComponent>(ent); 
-        RemCompDeferred<KnockedDownComponent>(ent);
+        RemComp<WormComponent>(ent);
+        RemComp<KnockedDownComponent>(ent);
     }
 
     private void AddComponents(EntityUid ent)
     {
         if(TerminatingOrDeleted(ent))
+            return;
+
+        if (TryComp<BuckleComponent>(ent, out var buckle) && buckle.Buckled)
             return;
             
         EnsureComp<WormComponent>(ent); 

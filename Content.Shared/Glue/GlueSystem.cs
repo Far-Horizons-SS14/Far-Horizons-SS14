@@ -2,6 +2,7 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Database;
 using Content.Shared.Hands;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Item;
@@ -23,6 +24,7 @@ public sealed partial class GlueSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private IdentitySystem _identity = default!;
 
     public override void Initialize()
     {
@@ -56,7 +58,10 @@ public sealed partial class GlueSystem : EntitySystem
     {
         RemComp<UnremoveableComponent>(uid);
         if (RemComp<GluedComponent>(uid))
+        {
             _nameMod.RefreshNameModifiers(uid);
+            _identity.QueueIdentityUpdate(uid); //FH-Edit: Still says glued if they have their identity hidden.
+        }
     }
     // Starlight End
 

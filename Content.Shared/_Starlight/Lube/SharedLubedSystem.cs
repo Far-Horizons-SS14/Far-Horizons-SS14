@@ -1,3 +1,4 @@
+using Content.Shared.IdentityManagement;
 using Content.Shared.Lube;
 using Content.Shared.NameModifier.EntitySystems;
 
@@ -6,6 +7,7 @@ namespace Content.Shared._Starlight.Lube;
 public abstract partial class SharedLubedSystem : EntitySystem
 {
     [Dependency] protected NameModifierSystem _nameMod = default!;
+    [Dependency] private IdentitySystem _identity = default!;
 
     public override void Initialize()
     {
@@ -21,7 +23,11 @@ public abstract partial class SharedLubedSystem : EntitySystem
     public void RemoveLubed(EntityUid uid)
     {
         if (RemComp<LubedComponent>(uid))
+        {
             _nameMod.RefreshNameModifiers(uid);
+            _identity.QueueIdentityUpdate(uid); //FH-Edit: Still says lubed if they have their identity hidden.
+        }
+
     }
 
     private void OnInit(EntityUid uid, LubedComponent component, ComponentInit args) => _nameMod.RefreshNameModifiers(uid);
