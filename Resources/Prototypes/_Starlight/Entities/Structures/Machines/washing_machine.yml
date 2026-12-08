@@ -1,7 +1,7 @@
 - type: entity
   id: WashingMachineSecurity
   parent: [WashingMachine, BaseSecurityContraband]
-  name: NanoTrasen Commercial Model-S washing machine
+  name: Commercial Model-S Washing Machine #FH-Edit
   suffix: Security
   components:
   - type: AccessReader
@@ -10,7 +10,7 @@
 - type: entity
   id: WashingMachineCommand
   parent: [WashingMachine, BaseCommandContraband]
-  name: NanoTrasen Commercial Model-A washing machine
+  name: Commercial Model-A Washing Machine #FH-Edit
   suffix: Command
   components:
   - type: AccessReader
@@ -19,7 +19,7 @@
 - type: entity
   id: WashingMachineService
   parent: [WashingMachine, BaseCivilianContraband]
-  name: NanoTrasen Commercial Model-I washing machine
+  name: Commercial Model-I Washing Machine #FH-Edit
   suffix: Service
   components:
   - type: AccessReader
@@ -28,7 +28,7 @@
 - type: entity
   id: WashingMachineEngineering
   parent: [WashingMachine, BaseEngineeringContraband]
-  name: NanoTrasen Commercial Model-E washing machine
+  name: Commercial Model-E Washing Machine #FH-Edit
   suffix: Engineering
   components:
   - type: AccessReader
@@ -37,7 +37,7 @@
 - type: entity
   id: WashingMachineCargo
   parent: [WashingMachine, BaseCargoContraband]
-  name: NanoTrasen Commercial Model-G washing machine
+  name: Commercial Model-G Washing Machine #FH-Edit
   suffix: Cargo
   components:
   - type: AccessReader
@@ -46,7 +46,7 @@
 - type: entity
   id: WashingMachineMedical
   parent: [WashingMachine, BaseMedicalContraband]
-  name: NanoTrasen Commercial Model-M washing machine
+  name: Commercial Model-M Washing Machine #FH-Edit
   suffix: Medical
   components:
   - type: AccessReader
@@ -55,7 +55,7 @@
 - type: entity
   id: WashingMachineScience
   parent: [WashingMachine, BaseScienceContraband]
-  name: NanoTrasen Commercial Model-R washing machine
+  name: Commercial Model-R Washing Machine #FH-Edit
   suffix: Science
   components:
   - type: AccessReader
