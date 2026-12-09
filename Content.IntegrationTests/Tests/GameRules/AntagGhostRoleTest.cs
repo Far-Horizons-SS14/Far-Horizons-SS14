@@ -94,7 +94,7 @@ public sealed partial class AntagGhostRoleTest : AntagTest
         // 1. Improved test reliability - avoid starting rules on the wrong station, or with the wrong user
         // 2. Supporting downstream exclusive rules which mean that you can't just start all the rules at once and do a second pass for assignments
         // Since we want to test ghost roles, we want to explicitly exclude the default test session
-        var profile = _preferences.GetPreferences(ServerSession.UserId).Characters[0];
+        var profile = _preferences.GetPreferences(ServerSession!.UserId).Characters[0];
         _preferences.SetProfile(ServerSession.UserId, 0, profile.WithAntagPreferences([])).Wait();
         // keep a list of stations eligible for events - this is to avoid trying to schedule on e.g. nukie bases
         var stations = new HashSet<EntityUid>();
@@ -158,8 +158,8 @@ public sealed partial class AntagGhostRoleTest : AntagTest
         var antag = SProtoMan.Index(spawner.Definition);
         // If we want to take a role, we need it to be enabled on the profile.
         var profile = _preferences.GetPreferences(ServerSession!.UserId).Characters[0];
-        _preferences.SetProfile(ServerSession.UserId, 0,
-            profile.WithAntagPreferences(antag.PrefRoles.ToHashSet()).AsEnabled()).Wait();
+        _preferences.SetProfile(ServerSession!.UserId, 0,
+            profile.WithAntagPreferences(antag!.PrefRoles.ToHashSet()).AsEnabled()).Wait();
         // Far Horizons end
 
         // Take the ghost role and ensure we take it!
