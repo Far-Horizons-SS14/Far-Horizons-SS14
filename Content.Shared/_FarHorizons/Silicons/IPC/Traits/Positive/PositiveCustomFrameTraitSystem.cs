@@ -183,7 +183,7 @@ public sealed partial class LanguageDatabaseTraitSystem : IPCTraitSystem<Languag
     protected override void TraitInit(Entity<IPCBrainHolderComponent, LanguageDatabaseTraitComponent> ent)
     {
         var implant = SpawnNextToOrDrop("LanguageDatabaseImplanter", ent.Owner);
-        _implanter.Implant(ent.Owner, ent.Owner, implant, Comp<ImplanterComponent>(implant));
+        _implanter.Implant(ent.Owner, ent.Owner, (implant, Comp<ImplanterComponent>(implant)));
         QueueDel(implant);
     }
 }
