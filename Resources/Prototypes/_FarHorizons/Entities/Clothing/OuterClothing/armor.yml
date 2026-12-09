@@ -31,16 +31,26 @@
 #region Proto-Armor
 
 - type: entity
-  parent: ClothingOuterArmorBaseFH
   id: ClothingOuterArmorProtogenBase
+  parent: AllowSuitStorageClothing
+  abstract: true
   components:
   - type: Item
     size: Huge
   - type: Unremoveable
+  - type: Clothing
+    slots:
+    - outerClothing
   - type: Tag
     tags:
     - ProtogenCybernetics
     - SurgeryCompatibleArmor
+  - type: Pierceable
+    level: Metal
+  - type: ExplosionResistance
+    damageCoefficient: 0.90
+  - type: ArmorSparkEffect
+  - type: Appearance
 
 - type: entity
   parent: ClothingOuterArmorProtogenBase
