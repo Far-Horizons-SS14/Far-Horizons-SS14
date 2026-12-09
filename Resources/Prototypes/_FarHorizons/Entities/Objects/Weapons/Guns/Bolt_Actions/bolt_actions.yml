@@ -146,7 +146,10 @@
     solution: melee
   - type: SolutionTransfer
     maxTransferAmount: 2
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: StaticPrice
     price: 500
   - type: GunRequiresWield

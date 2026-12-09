@@ -1,6 +1,6 @@
 ﻿- type: entity
   name: Dreaming cake
-  parent: FoodCakeBase
+  parent: [FoodCakeBase, BaseSlicingRefinableFood]
   id: FoodResomiCake
   description: The poor Resomi can no longer chase their dreams
   components:
@@ -13,8 +13,10 @@
         - hope
         - sadness
         - pilk
-    - type: SliceableFood
-      slice: FoodCakeResomiSlice
+    - type: ToolRefinable
+      refineResult:
+      - id: FoodCakeResomiSlice
+        amount: 6
     - type: Solution # FH - migrated from SolutionContainerManager
       solution:
         maxVol: 30
@@ -28,7 +30,7 @@
 
 - type: entity
   name: Cotton Cake
-  parent: FoodCakeBase
+  parent: [FoodCakeBase, BaseSlicingRefinableFood]
   id: FoodCottonCake
   description: A sweet treat for the moth to eat
   components:
@@ -40,8 +42,10 @@
       flavors:
         - fiber
         - sweet
-    - type: SliceableFood
-      slice: FoodCottonCakeSlice
+    - type: ToolRefinable
+      refineResult:
+      - id: FoodCottonCakeSlice
+        amount: 6
     - type: Solution # FH - migrated from SolutionContainerManager
       solution:
         maxVol: 30
@@ -59,7 +63,7 @@
 
 - type: entity
   name: A Slice of Cotton Cake
-  parent: FoodCottonCake
+  parent: FoodCakeSliceBase
   id: FoodCottonCakeSlice
   description: You cut up the moff how dare you
   components:
