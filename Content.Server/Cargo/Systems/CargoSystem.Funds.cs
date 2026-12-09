@@ -27,12 +27,13 @@ public sealed partial class CargoSystem
     private void OnWithdrawFunds(Entity<CargoOrderConsoleComponent> ent, ref CargoConsoleWithdrawFundsMessage args)
     {
         if (_station.GetOwningStation(ent) is not { } station ||
-            !TryComp<StationBankAccountComponent>(station, out var bank))
+            GetStationMapEnt(station) is not {} map || // Far Horizons
+            !TryComp<StationBankAccountComponent>(map, out var bank)) // Far Horizons
             return;
 
         if (args.Account == ent.Comp.Account ||
             args.Amount <= 0 ||
-            args.Amount > GetBalanceFromAccount((station, bank), ent.Comp.Account) * ent.Comp.TransferLimit)
+            args.Amount > GetBalanceFromAccount((map, bank), ent.Comp.Account) * ent.Comp.TransferLimit) // Far Horizons
             return;
 
         if (Timing.CurTime < ent.Comp.NextAccountActionTime)
@@ -46,7 +47,7 @@ public sealed partial class CargoSystem
         }
 
         ent.Comp.NextAccountActionTime = Timing.CurTime + ent.Comp.AccountActionDelay;
-        UpdateBankAccount((station, bank), -args.Amount,  ent.Comp.Account, dirty: false);
+        UpdateBankAccount((map, bank), -args.Amount,  ent.Comp.Account, dirty: false); // Far Horizons
         _audio.PlayPvs(ApproveSound, ent);
 
         var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(ent, args.Actor);
@@ -71,7 +72,7 @@ public sealed partial class CargoSystem
         else
         {
             var otherAccount = _protoMan.Index(args.Account.Value);
-            UpdateBankAccount((station, bank), args.Amount, args.Account.Value);
+            UpdateBankAccount((map, bank), args.Amount, args.Account.Value); // Far Horizons
 
             if (!_emag.CheckFlag(ent, EmagType.Interaction))
             {
@@ -106,7 +107,8 @@ public sealed partial class CargoSystem
     private void OnSetFundingAllocation(Entity<FundingAllocationConsoleComponent> ent, ref SetFundingAllocationBuiMessage args)
     {
         if (_station.GetOwningStation(ent) is not { } station ||
-            !TryComp<StationBankAccountComponent>(station, out var bank))
+            GetStationMapEnt(station) is not {} map || // Far Horizons
+            !TryComp<StationBankAccountComponent>(map, out var bank)) // Far Horizons
             return;
 
         var expectedCount = _allowPrimaryAccountAllocation ? bank.RevenueDistribution.Count : bank.RevenueDistribution.Count - 1;
@@ -150,7 +152,7 @@ public sealed partial class CargoSystem
             bank.LockboxCut = args.LockboxCut;
         }
 
-        Dirty(station, bank);
+        Dirty(map, bank); // Far Horizons
 
         _audio.PlayPvs(ent.Comp.SetDistributionSound, ent);
         _adminLogger.Add(

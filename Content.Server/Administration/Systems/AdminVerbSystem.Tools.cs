@@ -43,6 +43,7 @@ using Content.Shared.Contraband; // 🌟Starlight🌟
 using Content.Server._FarHorizons.Research;
 using Content.Shared.Body;
 using Robust.Server.Containers;
+using Content.Server.Cargo.Systems;
 
 namespace Content.Server.Administration.Systems;
 
@@ -64,6 +65,7 @@ public sealed partial class AdminVerbSystem
     [Dependency] private ContainerSystem _container = default!;
 
     [Dependency] private FHResearchSystem _research = default!;  // Far Horizons
+    [Dependency] private CargoSystem _cargo = default!;  // Far Horizons
 
     private void AddTricksVerbs(GetVerbsEvent<Verb> args)
     {
@@ -556,8 +558,15 @@ public sealed partial class AdminVerbSystem
                 Icon = new SpriteSpecifier.Rsi(new("/Textures/Clothing/Head/Soft/cargosoft.rsi"), "icon"),
                 Act = () =>
                 {
-                    var shuttle = Comp<StationCargoOrderDatabaseComponent>(args.Target).Shuttle;
+                    // Far Horizons start
+                    var map = _cargo.GetStationMapEnt(args.Target);
 
+                    if (map is null)
+                        return;
+
+                    var shuttle = Comp<StationCargoOrderDatabaseComponent>(map.Value).Shuttle;
+                    // Far Horizons end
+                    
                     if (shuttle is null)
                         return;
 

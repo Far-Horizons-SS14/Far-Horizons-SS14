@@ -131,10 +131,12 @@ namespace Content.Client.Cargo.BUI
             if (state is not CargoConsoleInterfaceState cState || !EntMan.TryGetComponent<CargoOrderConsoleComponent>(Owner, out var orderConsole))
                 return;
             var station = EntMan.GetEntity(cState.Station);
+            var map = _cargoSystem.GetStationMapEnt(station); // Far Horizons
+            if (map == null) return; // Far Horizons
 
             OrderCapacity = cState.Capacity;
             OrderCount = cState.Count;
-            BankBalance = _cargoSystem.GetBalanceFromAccount(station, orderConsole.Account);
+            BankBalance = _cargoSystem.GetBalanceFromAccount(map.Value, orderConsole.Account); // Far Horizons
 
             AccountName = cState.Name;
 

@@ -223,10 +223,11 @@ public sealed partial class SalvageJobBoardSystem : EntitySystem
         if (station is null)
         {
             if (_station.GetOwningStation(uid) is not { } stationUid ||
-                !TryComp<SalvageJobsDataComponent>(stationUid, out var stationComp))
+                _cargo.GetStationMapEnt(stationUid) is not {} map || // Far Horizons
+                !TryComp<SalvageJobsDataComponent>(map, out var stationComp)) // Far Horizons
                 return false;
 
-            station = (stationUid, stationComp);
+            station = (map, stationComp); // Far Horizons oops all maps
         }
 
         if (!GetAvailableJobs((station.Value, station.Value.Comp)).Contains(job.Value))
@@ -245,10 +246,11 @@ public sealed partial class SalvageJobBoardSystem : EntitySystem
             return;
 
         if (_station.GetOwningStation(ent.Owner) is not { } station ||
-            !TryComp<SalvageJobsDataComponent>(station, out var jobData))
+            _cargo.GetStationMapEnt(station) is not {} map || // Far Horizons
+            !TryComp<SalvageJobsDataComponent>(map, out var jobData)) // Far Horizons
             return;
 
-        UpdateUi(ent, (station, jobData));
+        UpdateUi(ent, (map, jobData));
     }
 
     private void OnPrintLabelMessage(Entity<SalvageJobBoardConsoleComponent> ent, ref JobBoardPrintLabelMessage args)
@@ -257,13 +259,14 @@ public sealed partial class SalvageJobBoardSystem : EntitySystem
             return;
 
         if (_station.GetOwningStation(ent) is not { } station ||
-            !TryComp<SalvageJobsDataComponent>(station, out var jobsData))
+            _cargo.GetStationMapEnt(station) is not {} map || // Far Horizons
+            !TryComp<SalvageJobsDataComponent>(map, out var jobsData)) // Far Horizons
             return;
 
         if (!_prototypeManager.TryIndex<CargoBountyPrototype>(args.JobId, out var job))
             return;
 
-        if (!GetAvailableJobs((station, jobsData)).Contains(args.JobId))
+        if (!GetAvailableJobs((map, jobsData)).Contains(args.JobId)) // Far Horizons
             return;
 
         _audio.PlayPvs(ent.Comp.PrintSound, ent);

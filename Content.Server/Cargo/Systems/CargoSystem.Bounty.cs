@@ -52,7 +52,8 @@ public sealed partial class CargoSystem
     private void OnBountyConsoleOpened(EntityUid uid, CargoBountyConsoleComponent component, BoundUIOpenedEvent args)
     {
         if (_station.GetOwningStation(uid) is not { } station ||
-            !TryComp<StationCargoBountyDatabaseComponent>(station, out var bountyDb))
+            GetStationMapEnt(station) is not {} map || // Far Horizons
+            !TryComp<StationCargoBountyDatabaseComponent>(map, out var bountyDb)) // Far Horizons
             return;
 
         var untilNextSkip = bountyDb.NextSkipTime - Timing.CurTime;
@@ -64,10 +65,11 @@ public sealed partial class CargoSystem
         if (Timing.CurTime < component.NextPrintTime)
             return;
 
-        if (_station.GetOwningStation(uid) is not { } station)
+        if (_station.GetOwningStation(uid) is not { } station ||
+            GetStationMapEnt(station) is not {} map) // Far Horizons
             return;
 
-        if (!TryGetBountyFromId(station, args.BountyId, out var bounty))
+        if (!TryGetBountyFromId(map, args.BountyId, out var bounty)) // Far Horizons
             return;
 
         var label = Spawn(component.BountyLabelId, Transform(uid).Coordinates);
@@ -78,13 +80,15 @@ public sealed partial class CargoSystem
 
     private void OnSkipBountyMessage(EntityUid uid, CargoBountyConsoleComponent component, BountySkipMessage args)
     {
-        if (_station.GetOwningStation(uid) is not { } station || !TryComp<StationCargoBountyDatabaseComponent>(station, out var db))
+        if (_station.GetOwningStation(uid) is not { } station ||
+            GetStationMapEnt(station) is not {} map || // Far Horizons
+            !TryComp<StationCargoBountyDatabaseComponent>(map, out var db)) // Far Horizons
             return;
 
         if (Timing.CurTime < db.NextSkipTime)
             return;
 
-        if (!TryGetBountyFromId(station, args.BountyId, out var bounty))
+        if (!TryGetBountyFromId(map, args.BountyId, out var bounty)) // Far Horizons
             return;
 
         if (args.Actor is not { Valid: true } mob)
@@ -101,10 +105,10 @@ public sealed partial class CargoSystem
             return;
         }
 
-        if (!TryRemoveBounty(station, bounty.Value, true, args.Actor))
+        if (!TryRemoveBounty(map, bounty.Value, true, args.Actor)) // Far Horizons
             return;
 
-        FillBountyDatabase(station);
+        FillBountyDatabase(map); // Far Horizons
         db.NextSkipTime = Timing.CurTime + db.SkipDelay;
         var untilNextSkip = db.NextSkipTime - Timing.CurTime;
         _uiSystem.SetUiState(uid, CargoConsoleUiKey.Bounty, new CargoBountyConsoleState(db.Bounties, db.History, untilNextSkip));
@@ -147,13 +151,15 @@ public sealed partial class CargoSystem
         if (!_container.TryGetContainingContainer((uid, null, null), out var container) || container.ID != LabelSystem.ContainerName)
             return;
 
-        if (component.AssociatedStationId is not { } station || !TryComp<StationCargoBountyDatabaseComponent>(station, out var database))
+        if (component.AssociatedStationId is not { } station ||
+            GetStationMapEnt(station) is not {} map || // Far Horizons
+            !TryComp<StationCargoBountyDatabaseComponent>(map, out var database)) // Far Horizons
             return;
 
         if (database.CheckedBounties.Contains(component.Id))
             return;
 
-        if (!TryGetBountyFromId(station, component.Id, out var bounty, database))
+        if (!TryGetBountyFromId(map, component.Id, out var bounty, database)) // Far Horizons
             return;
 
         if (!_protoMan.Resolve(bounty.Value.Bounty, out var bountyPrototype) ||
@@ -259,7 +265,16 @@ public sealed partial class CargoSystem
             return false;
         }
 
-        if (!TryGetBountyFromId(station.Value, component.Id, out var bounty))
+        // Far Horizons start
+        var map = GetStationMapEnt(station);
+        if (map == null)
+        {
+            bountyEntities = new();
+            return false;
+        }
+        // Far Horizons end
+
+        if (!TryGetBountyFromId(map.Value, component.Id, out var bounty)) // Far Horizons
         {
             bountyEntities = new();
             return false;
@@ -521,7 +536,8 @@ public sealed partial class CargoSystem
         while (query.MoveNext(out var uid, out _, out var ui))
         {
             if (_station.GetOwningStation(uid) is not { } station ||
-                !TryComp<StationCargoBountyDatabaseComponent>(station, out var db))
+                GetStationMapEnt(station) is not {} map || // Far Horizons
+                !TryComp<StationCargoBountyDatabaseComponent>(map, out var db)) // Far Horizons
             {
                 continue;
             }

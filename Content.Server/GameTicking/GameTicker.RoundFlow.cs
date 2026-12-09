@@ -152,6 +152,8 @@ namespace Content.Server.GameTicking
                 if (i == 0)
                     DefaultMap = mapId;
             }
+
+            ConstructSpace(maps[0]); // Far Horizons
         }
 
         public PreGameMapLoad RaisePreLoad(

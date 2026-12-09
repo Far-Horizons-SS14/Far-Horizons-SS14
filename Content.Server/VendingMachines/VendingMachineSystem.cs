@@ -259,12 +259,14 @@ namespace Content.Server.VendingMachines
                             // Credit cargo 10x price
                             var stationUid = _stationSystem.GetOwningStation(uid);
 
-                            if (stationUid != null && TryComp<StationBankAccountComponent>(stationUid, out var bank))
+                            if (stationUid != null && 
+                                _cargoSystem.GetStationMapEnt(stationUid.Value) is {} map && // Far Horizons
+                                TryComp<StationBankAccountComponent>(map, out var bank)) // Far Horizons
                             {
                                 var creditLong = (long)price * 10L;
                                 var toCredit = (int)Math.Clamp(creditLong, int.MinValue, int.MaxValue);
                                 if (toCredit > 0)
-                                    _cargoSystem.UpdateBankAccount((stationUid.Value, bank), toCredit, bank.PrimaryAccount);
+                                    _cargoSystem.UpdateBankAccount((map, bank), toCredit, bank.PrimaryAccount); // Far Horizons
                             }
 
                         }

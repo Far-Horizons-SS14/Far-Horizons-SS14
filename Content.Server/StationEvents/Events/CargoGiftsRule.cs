@@ -51,11 +51,13 @@ public sealed partial class CargoGiftsRule : StationEventSystem<CargoGiftsRuleCo
 
         component.TimeUntilNextGifts += 30f;
 
-        if (!TryGetRandomStation(out var station, HasComp<StationCargoOrderDatabaseComponent>) ||
+        if (!TryGetRandomStation(out var station) || // Far Horizons
                 !TryComp<StationDataComponent>(station, out var stationData))
             return;
 
-        if (!TryComp<StationCargoOrderDatabaseComponent>(station, out var cargoDb))
+        if (station == null || // Far Horizons
+            _cargoSystem.GetStationMapEnt(station.Value) is not {} map || // Far Horizons
+            !TryComp<StationCargoOrderDatabaseComponent>(map, out var cargoDb)) // Far Horizons
         {
             return;
         }
@@ -66,7 +68,7 @@ public sealed partial class CargoGiftsRule : StationEventSystem<CargoGiftsRuleCo
         // Far Horizons end
 
         // Add some presents
-        var outstanding = _cargoSystem.GetOutstandingOrderCount((station.Value, cargoDb), component.Account);
+        var outstanding = _cargoSystem.GetOutstandingOrderCount((map, cargoDb), component.Account); // Far Horizons
         while (outstanding < cargoDb.Capacity - component.OrderSpaceToLeave && component.Gifts.Count > 0)
         {
             // I wish there was a nice way to pop this
@@ -76,7 +78,7 @@ public sealed partial class CargoGiftsRule : StationEventSystem<CargoGiftsRuleCo
             var product = _prototypeManager.Index(productId);
 
             if (!_cargoSystem.AddAndApproveOrder(
-                    station!.Value,
+                    map, // Far Horizons
                     product,
                     qty,
                     Loc.GetString(sender),

@@ -3,9 +3,10 @@
   mapName: 'Manor Station'
   mapPath: /Maps/_FarHorizons/Stations/Manor.yml
   minPlayers: 30 # Adjusting for it to appear in voting
+  multiStationSupport: true
   stations:
     Manor:
-      stationProto: StandardNanotrasenStation
+      stationProto: StandardNanotrasenStationMultistation
       components:
         - type: StationNameSetup
           mapNameTemplate: '{0} Manor Station {1}'
@@ -14,8 +15,6 @@
             prefixCreator: 'ST'
         - type: StationEmergencyShuttle
           emergencyShuttlePath: /Maps/_Starlight/Shuttles/emergency_manor.yml
-        - type: StationCargoShuttle
-          path: /Maps/_FarHorizons/Shuttles/KillerTamashi-Cargo-Shuttle.yml
         - type: StationJobs
           availableJobs:
             #service

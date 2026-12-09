@@ -68,11 +68,13 @@ namespace Content.Server.Cargo.Systems
 
             var stationUid = _station.GetOwningStation(args.Used);
 
-            if (!TryComp(stationUid, out StationBankAccountComponent? bank))
+            if (stationUid == null || // Far Horizons
+                GetStationMapEnt(stationUid.Value) is not {} map || // Far Horizons
+                !TryComp(map, out StationBankAccountComponent? bank)) // Far Horizons
                 return;
 
             _audio.PlayPvs(ApproveSound, uid);
-            UpdateBankAccount((stationUid.Value, bank), (int) price, component.Account);
+            UpdateBankAccount((map, bank), (int) price, component.Account); // Far Horizons
             QueueDel(args.Used);
             args.Handled = true;
         }
@@ -84,7 +86,9 @@ namespace Content.Server.Cargo.Systems
 
             var stationUid = _station.GetOwningStation(ent);
 
-            if (!TryGetOrderDatabase(stationUid, out var orderDatabase))
+            if (stationUid == null || // Far Horizons
+                GetStationMapEnt(stationUid) is not {} map || // Far Horizons
+                !TryGetOrderDatabase(map, out var orderDatabase)) // Far Horizons
                 return;
 
             if (!_protoMan.TryIndex(slip.Product, out var product))
@@ -99,7 +103,7 @@ namespace Content.Server.Cargo.Systems
             var orderId = GenerateOrderId(orderDatabase);
             var data = new CargoOrderData(orderId, product, slip.OrderQuantity, slip.Requester, slip.Reason, slip.Account, GetNetEntity(stationUid.Value)); // Starlight: +stationUid
 
-            if (!TryAddOrder(stationUid.Value, ent.Comp.Account, data, orderDatabase))
+            if (!TryAddOrder(map, ent.Comp.Account, data, orderDatabase)) // Far Horizons
             {
                 PlayDenySound(ent, ent.Comp);
                 return;
@@ -177,9 +181,10 @@ namespace Content.Server.Cargo.Systems
             var station = _station.GetOwningStation(uid);
 
             // No station to deduct from.
-            if (!TryComp(station, out StationBankAccountComponent? bank) ||
+            if (GetStationMapEnt(station) is not {} map || // Far Horizons
+                !TryComp(map, out StationBankAccountComponent? bank) || // Far Horizons
                 !TryComp(station, out StationDataComponent? stationData) ||
-                !TryGetOrderDatabase(station, out var orderDatabase))
+                !TryGetOrderDatabase(map, out var orderDatabase)) // Far Horizons
             {
                 ConsolePopup(args.Actor, Loc.GetString("cargo-console-station-not-found"));
                 PlayDenySound(uid, component);
@@ -201,7 +206,7 @@ namespace Content.Server.Cargo.Systems
                 return;
             }
 
-            var amount = GetOutstandingOrderCount((station.Value, orderDatabase), order.Account);
+            var amount = GetOutstandingOrderCount((map, orderDatabase), order.Account); // Far Horizons
             var capacity = orderDatabase.Capacity;
 
             // Too many orders, avoid them getting spammed in the UI.
@@ -223,7 +228,7 @@ namespace Content.Server.Cargo.Systems
             }
 
             var cost = product.Cost * order.OrderQuantity;
-            var accountBalance = GetBalanceFromAccount((station.Value, bank), order.Account);
+            var accountBalance = GetBalanceFromAccount((map, bank), order.Account); // Far Horizons
 
             // Not enough balance
             // Far Horizons start
@@ -289,22 +294,23 @@ namespace Content.Server.Cargo.Systems
             if (order.ChargeCreditsFrom == null)
             {
                 orderDatabase.Orders[component.Account].Remove(order);
-                UpdateBankAccount((station.Value, bank), -cost, order.Account);
+                UpdateBankAccount((map, bank), -cost, order.Account); // Far Horizons
             }
             else
             {
                 UpdatePersonalBankAccount(order.ChargeCreditsFrom.Value, product);
                 NotifyAppUser(order.ChargeCreditsFrom.Value);
             }
+            UpdateOrders(map);
             // Far Horizons end
-            UpdateOrders(station.Value);
         }
 
         private EntityUid? TryFulfillOrder(Entity<StationDataComponent> stationData, ProtoId<CargoAccountPrototype> account, CargoOrderData order, StationCargoOrderDatabaseComponent orderDatabase)
         {
             // No slots at the trade station
             _listEnts.Clear();
-            GetTradeStations(stationData, ref _listEnts);
+            var map = GetStationMap(stationData); // Far Horizons map wide orders
+            GetTradeStations(map, ref _listEnts); // Far Horizons map wide orders
             EntityUid? tradeDestination = null;
 
             // Try to fulfill from any station where possible, if the pad is not occupied.
@@ -337,16 +343,19 @@ namespace Content.Server.Cargo.Systems
             return tradeDestination;
         }
 
-        private void GetTradeStations(StationDataComponent data, ref List<EntityUid> ents)
-        {
-            foreach (var gridUid in data.Grids)
-            {
-                if (!_tradeQuery.HasComponent(gridUid))
-                    continue;
+        // Far Horizons start
+        // kept upstream code commented, new function is in .FarHorizons file
+        // private void GetTradeStations(StationDataComponent data, ref List<EntityUid> ents)
+        // {
+        //     foreach (var gridUid in data.Grids)
+        //     {
+        //         if (!_tradeQuery.HasComponent(gridUid))
+        //             continue;
 
-                ents.Add(gridUid);
-            }
-        }
+        //         ents.Add(gridUid);
+        //     }
+        // }
+        // Far Horizons end
 
         private void OnRemoveOrderMessage(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleRemoveOrderMessage args)
         {
@@ -355,10 +364,11 @@ namespace Content.Server.Cargo.Systems
             if (component.Mode != CargoOrderConsoleMode.DirectOrder)
                 return;
 
-            if (!TryGetOrderDatabase(station, out var orderDatabase))
+            if (GetStationMapEnt(station) is not {} map || // Far Horizons 
+                !TryGetOrderDatabase(map, out var orderDatabase)) // Far Horizons
                 return;
 
-            RemoveOrder(station.Value, component.Account, args.OrderId, orderDatabase);
+            RemoveOrder(map, component.Account, args.OrderId, orderDatabase); // Far Horizons
         }
 
         private void OnAddOrderMessageSlipPrinter(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleAddOrderMessage args, CargoProductPrototype product)
@@ -404,10 +414,11 @@ namespace Content.Server.Cargo.Systems
 
             var stationUid = _station.GetOwningStation(uid);
 
-            if (!TryGetOrderDatabase(stationUid, out var orderDatabase))
+            if (GetStationMapEnt(stationUid) is not {} map || // Far Horizons
+                !TryGetOrderDatabase(map, out var orderDatabase)) // Far Horizons
                 return;
 
-            if (!TryComp<StationBankAccountComponent>(stationUid, out var bank))
+            if (!TryComp<StationBankAccountComponent>(map, out var bank)) // Far Horizons
                 return;
 
             if (!_protoMan.TryIndex<CargoProductPrototype>(args.CargoProductId, out var product))
@@ -427,9 +438,9 @@ namespace Content.Server.Cargo.Systems
 
             var targetAccount = component.Mode == CargoOrderConsoleMode.SendToPrimary ? bank.PrimaryAccount : component.Account;
 
-            var data = new CargoOrderData(GenerateOrderId(orderDatabase), product, args.Amount, args.Requester, args.Reason, component.Account, GetNetEntity(stationUid.Value)); // Starlight: +stationUid
+            var data = new CargoOrderData(GenerateOrderId(orderDatabase), product, args.Amount, args.Requester, args.Reason, component.Account, GetNetEntity(stationUid!.Value)); // Starlight: +stationUid
 
-            if (!TryAddOrder(stationUid.Value, targetAccount, data, orderDatabase))
+            if (!TryAddOrder(map, targetAccount, data, orderDatabase)) // Far Horizons
             {
                 PlayDenySound(uid, component);
                 return;
@@ -455,7 +466,9 @@ namespace Content.Server.Cargo.Systems
             if (!TryComp<CargoOrderConsoleComponent>(consoleUid, out var console))
                 return;
 
-            if (!TryComp<StationCargoOrderDatabaseComponent>(station, out var orderDatabase))
+            if (station == null || // Far Horizons
+                GetStationMapEnt(station.Value) is not {} map || // Far Horizons
+                !TryComp<StationCargoOrderDatabaseComponent>(map, out var orderDatabase)) // Far Horizons
                 return;
 
             if (_uiSystem.HasUi(consoleUid, CargoConsoleUiKey.Orders))
@@ -464,10 +477,10 @@ namespace Content.Server.Cargo.Systems
                     CargoConsoleUiKey.Orders,
                     new CargoConsoleInterfaceState(
                     MetaData(station.Value).EntityName,
-                    GetOutstandingOrderCount((station!.Value, orderDatabase), console.Account),
+                    GetOutstandingOrderCount((map, orderDatabase), console.Account), // Far Horizons
                     orderDatabase.Capacity,
                     GetNetEntity(station.Value),
-                    RelevantOrders((station!.Value, orderDatabase), (consoleUid, console)),
+                    RelevantOrders((map, orderDatabase), (consoleUid, console)), // Far Horizons
                     GetAvailableProducts((consoleUid, console))
                 ));
             }
@@ -556,7 +569,8 @@ namespace Content.Server.Cargo.Systems
             while (orderQuery.MoveNext(out var uid, out var _))
             {
                 var station = _station.GetOwningStation(uid);
-                if (station != dbUid)
+                var map = GetStationMapEnt(station); // Far Horizons
+                if (map != dbUid) // Far Horizons
                     continue;
 
                 UpdateOrderState(uid, station);
@@ -781,7 +795,8 @@ namespace Content.Server.Cargo.Systems
         public List<ProtoId<CargoProductPrototype>> GetAvailableProducts(Entity<CargoOrderConsoleComponent> ent)
         {
             if (_station.GetOwningStation(ent) is not { } station ||
-                !TryComp<StationCargoOrderDatabaseComponent>(station, out var db))
+                GetStationMapEnt(station) is not {} map || // Far Horizons
+                !TryComp<StationCargoOrderDatabaseComponent>(map, out var db)) // Far Horizons
             {
                 return new List<ProtoId<CargoProductPrototype>>();
             }

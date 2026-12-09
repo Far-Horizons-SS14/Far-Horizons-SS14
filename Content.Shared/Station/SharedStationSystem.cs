@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._FarHorizons.Station;
 using Content.Shared.Station.Components;
 using JetBrains.Annotations;
 using Robust.Shared.Map;
@@ -164,6 +165,8 @@ public abstract partial class SharedStationSystem : EntitySystem
         var query = EntityQueryEnumerator<StationDataComponent>();
         while (query.MoveNext(out var uid, out var data))
         {
+            if (HasComp<SecondaryStationComponent>(uid)) continue; // Far Horizons - this entire funtion and wherever it's used will be a problem for dual stations, for now this handles GSL
+
             foreach (var gridUid in data.Grids)
             {
                 if (Transform(gridUid).MapID == map)
