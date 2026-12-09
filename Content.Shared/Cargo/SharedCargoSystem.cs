@@ -83,7 +83,7 @@ public abstract partial class SharedCargoSystem : EntitySystem
     /// <param name="accountPrototypeId">Bank account prototype ID to get info for.</param>
     /// <param name="money">The amount of money in the account</param>
     /// <returns>Whether or not the bank account exists.</returns>
-    public bool TryGetAccount(EntityUid station, ProtoId<CargoAccountPrototype> accountPrototypeId, out int money)
+    public bool TryGetAccount(EntityUid station, ProtoId<CargoAccountPrototype> accountPrototypeId, out int money) // Far Horizons
     {
         money = 0;
 
