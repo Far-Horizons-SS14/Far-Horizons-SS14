@@ -99,6 +99,7 @@
       conditions:
       - !type:PlayerCountCondition
         max: 15
+    # Starlight start
     - id: PrintedDocumentGreenshiftAlert
       conditions:
       - !type:GamemodeCondition
@@ -110,7 +111,8 @@
     #   - !type:GamemodeCondition
     #     presets:
     #     - Greenshift
-    #     - Sandbox # Starlight end
+    #     - Sandbox 
+    # Starlight end
     - id: PlushieLizardJobCaptain
       prob: 0.02
 

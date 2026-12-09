@@ -44,10 +44,10 @@
   - type: Clothing
     slots:
     - outerClothing
-  # - type: ClothingSpeedModifier # Starlight removal: Why did WizDen do this???
-  #   walkModifier: 0.9
-  #   sprintModifier: 0.9
-  # - type: HeldSpeedModifier
+  - type: ClothingSpeedModifier 
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  - type: HeldSpeedModifier
   # Forky - start - clothing stains
   - type: Stainable
     clothingVisuals:

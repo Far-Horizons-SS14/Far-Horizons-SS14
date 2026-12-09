@@ -24,7 +24,7 @@ public sealed partial class GlueSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private IdentitySystem _identity = default!;
+    [Dependency] private IdentitySystem _identity = default!; //FH
 
     public override void Initialize()
     {

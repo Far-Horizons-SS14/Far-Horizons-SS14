@@ -10,7 +10,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Lube;
 
-public sealed partial class LubedSystem : SharedLubedSystem
+public sealed partial class LubedSystem : SharedLubedSystem //SL-Edit
 {
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private IRobustRandom _random = default!;
