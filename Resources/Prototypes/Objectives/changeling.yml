@@ -55,6 +55,8 @@
   - type: PickRandomPerson
     conditions:
     - !type:RoleCondition
-      blacklist:
+      inverted: true
+      whitelist:
         components:
         - ChangelingRole
+        - SLChangelingRole
