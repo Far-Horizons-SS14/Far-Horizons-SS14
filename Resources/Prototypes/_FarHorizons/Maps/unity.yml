@@ -5,9 +5,10 @@
   minPlayers: 0 #default is 35. since it's the only map, we want something to be shown in voting
   maxPlayers: 50
   faction: FactionSyndicate
+  multiStationSupport: true
   stations:
     FHUnity:
-      stationProto: StandardNeosolStation
+      stationProto: StandardNeosolStationMultistation
       components:
         - type: StationNameSetup
           mapNameTemplate: '{0} Unity {1}'
@@ -16,8 +17,6 @@
             prefixCreator: '14'
         - type: StationEmergencyShuttle
           emergencyShuttlePath: /Maps/_FarHorizons/Shuttles/unity-evac.yml
-        - type: StationCargoShuttle
-          path: /Maps/_FarHorizons/Shuttles/KillerTamashi-Cargo-Shuttle.yml
         - type: StationArrivals
           shuttlePath: /Maps/_FarHorizons/Shuttles/arrivals-neosol.yml
         - type: StationJobs

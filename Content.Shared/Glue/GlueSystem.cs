@@ -2,6 +2,7 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Database;
 using Content.Shared.Hands;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Item;
@@ -23,6 +24,7 @@ public sealed partial class GlueSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private IdentitySystem _identity = default!; //FH
 
     public override void Initialize()
     {
@@ -47,6 +49,21 @@ public sealed partial class GlueSystem : EntitySystem
         if (TryGlue(entity, target, args.User))
             args.Handled = true;
     }
+
+    // Starlight Start
+    /// <summary>
+    /// Removes the glued condition from the target.
+    /// </summary>
+    public void RemoveGlued(EntityUid uid)
+    {
+        RemComp<UnremoveableComponent>(uid);
+        if (RemComp<GluedComponent>(uid))
+        {
+            _nameMod.RefreshNameModifiers(uid);
+            _identity.QueueIdentityUpdate(uid); //FH-Edit: Still says glued if they have their identity hidden.
+        }
+    }
+    // Starlight End
 
     private void OnUtilityVerb(Entity<GlueComponent> entity, ref GetVerbsEvent<UtilityVerb> args)
     {

@@ -1,0 +1,19 @@
+- type: entity
+  parent: [EmagUnlimited, BaseSyndicateContraband]
+  id: EmagConsortiumUnlimited
+  suffix: Unlimited, Consortium
+  components:
+  - type: Emag
+    owningFaction: NanoTrasen
+    channelAdd:
+      - Lambda
+
+- type: entity
+  parent: EmagConsortiumUnlimited
+  id: EmagConsortium
+  suffix: Limited, Consortium
+  components:
+  - type: LimitedCharges
+  - type: AutoRecharge
+  - type: StaticPrice
+    price: 2500

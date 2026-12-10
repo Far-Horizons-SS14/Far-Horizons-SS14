@@ -83,14 +83,17 @@ public abstract partial class SharedCargoSystem : EntitySystem
     /// <param name="accountPrototypeId">Bank account prototype ID to get info for.</param>
     /// <param name="money">The amount of money in the account</param>
     /// <returns>Whether or not the bank account exists.</returns>
-    public bool TryGetAccount(Entity<StationBankAccountComponent?> station, ProtoId<CargoAccountPrototype> accountPrototypeId, out int money)
+    public bool TryGetAccount(EntityUid station, ProtoId<CargoAccountPrototype> accountPrototypeId, out int money) // Far Horizons
     {
         money = 0;
 
-        if (!Resolve(station, ref station.Comp))
+        // Far Horizons start
+        if (GetStationMapEnt(station) is not {} map ||
+            !TryComp<StationBankAccountComponent>(map, out var bank))
             return false;
 
-        return station.Comp.Accounts.TryGetValue(accountPrototypeId, out money);
+        return bank.Accounts.TryGetValue(accountPrototypeId, out money);
+        // Far Horizons end
     }
 
     /// <summary>

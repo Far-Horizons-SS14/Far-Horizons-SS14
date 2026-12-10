@@ -41,6 +41,11 @@
   - tasks:
     - !type:HTNCompoundTask
       task: BufferNearbyPuddlesCompound
+  # Far Horizons start
+  - tasks:
+    - !type:HTNCompoundTask
+      task: CleanNearbyFootprintsCompound
+  # Far Horizons end
   - tasks:
     - !type:HTNCompoundTask
       task: IdleCompound

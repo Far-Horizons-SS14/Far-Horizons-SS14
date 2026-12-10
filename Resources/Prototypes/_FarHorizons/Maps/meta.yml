@@ -4,9 +4,10 @@
   mapPath: /Maps/_FarHorizons/Stations/meta.yml
   minPlayers: 40 # Adjusting for it to appear in voting
 # maxplayers: 80 - Balanced for 80pop
+  multiStationSupport: true
   stations:
     FHMeta:
-      stationProto: StandardNanotrasenStation
+      stationProto: StandardNanotrasenStationMultistation
       components:
         - type: StationNameSetup
           mapNameTemplate: '{0} Meta Station {1}'
@@ -15,8 +16,6 @@
             prefixCreator: 'TG'
         - type: StationEmergencyShuttle
           emergencyShuttlePath: /Maps/Shuttles/emergency_meta.yml
-        - type: StationCargoShuttle
-          path: /Maps/_FarHorizons/Shuttles/KillerTamashi-Cargo-Shuttle.yml
         - type: StationJobs
           availableJobs:
             #service

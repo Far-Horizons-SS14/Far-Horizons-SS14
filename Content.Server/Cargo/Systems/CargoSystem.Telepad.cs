@@ -136,10 +136,11 @@ public sealed partial class CargoSystem
 
         if (_station.GetOwningStation(ent) is not { } station)
         {
-            station = _random.Pick(_station.GetStations().Where(HasComp<StationCargoOrderDatabaseComponent>).ToList());
+            station = _random.Pick(_station.GetStations().ToList()); // Far Horizons
         }
 
-        if (!TryComp<StationCargoOrderDatabaseComponent>(station, out var db) ||
+        if (GetStationMapEnt(station) is not {} map || // Far Horizons
+            !TryComp<StationCargoOrderDatabaseComponent>(map, out var db) || // Far Horizons
             !TryComp<StationDataComponent>(station, out var data))
             return;
 

@@ -94,24 +94,25 @@
     - id: ClothingEyesGlassesCommand
     - id: ClothingEyesHudCommand
     # - id: EncryptionKeyExpedition # Far Horizons - removed
+    - id: WashingMachineCommandFlatpack #SL
     - id: OrganSkeletonPersonHead # A skull to accompany your skeleton crew
       conditions:
       - !type:PlayerCountCondition
         max: 15
-    - id: PrintedDocumentGreenshiftAlert #SL
-      conditions: #SL
-      - !type:GamemodeCondition #SL
-        presets: #SL
-        - Greenshift #SL
-        - Sandbox #SL
-    #region Starlight
+    # Starlight start
+    - id: PrintedDocumentGreenshiftAlert
+      conditions:
+      - !type:GamemodeCondition
+        presets:
+        - Greenshift
+        - Sandbox
     # - id: PaperEndGreenshift
     #   conditions:
     #   - !type:GamemodeCondition
     #     presets:
     #     - Greenshift
-    #     - Sandbox
-    #endregion Starlight
+    #     - Sandbox 
+    # Starlight end
     - id: PlushieLizardJobCaptain
       prob: 0.02
 
@@ -211,6 +212,7 @@
         presets: #SL
         - Greenshift #SL
         - Sandbox #SL
+    - id: WashingMachineFlatpack #SL
     - id: PlushieLizardJobHeadofpersonnel
       prob: 0.02
 
@@ -328,6 +330,7 @@
         - Greenshift #SL
         - Sandbox #SL
     - id: RubberStampCMO #Far Horizons
+    - id: WashingMachineMedicalFlatpack #Starlight end
     - id: PlushieLizardJobChiefmedicalofficer
       prob: 0.02
     - id: BoxCMOCircuitboards #Far Horizons
@@ -464,6 +467,7 @@
     - id: WantedListCartridge
     - id: DrinkHosFlask
     # - id: SecurityShuttleConsoleCircuitboard #FH - Moved to the BoxHoSCircuitboards
+    - id: WashingMachineSecurityFlatpack #SL
     - id: PrintedDocumentGreenshiftAlert #SL
       conditions: #SL
       - !type:GamemodeCondition #SL

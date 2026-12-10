@@ -160,6 +160,7 @@ public sealed partial class CargoSystem
 
     #region Station
 
+    // Far Horizons - says station but it is map
     private bool SellPallets(EntityUid gridUid, EntityUid station, out HashSet<(EntityUid, OverrideSellComponent?, double)> goods, out HashSet<(EntityUid, double)> gasValues) //Starlight-edit - add gasValues
     {
         GetPalletGoods(gridUid, out var toSell, out goods);
@@ -268,7 +269,8 @@ public sealed partial class CargoSystem
         var xform = Transform(uid);
 
         if (_station.GetOwningStation(uid) is not { } station ||
-            !TryComp<StationBankAccountComponent>(station, out var bankAccount))
+            GetStationMapEnt(station) is not {} map || // Far Horizons
+            !TryComp<StationBankAccountComponent>(map, out var bankAccount)) // Far Horizons
         {
             return;
         }
@@ -281,10 +283,10 @@ public sealed partial class CargoSystem
             return;
         }
 
-        if (!SellPallets(gridUid, station, out var goods, out var gasses)) //Starlight-edit - add gasses
+        if (!SellPallets(gridUid, map, out var goods, out var gasses)) //Starlight-edit - add gasses // Far Horizons map wide sales
             return;
 
-        var baseDistribution = CreateAccountDistribution((station, bankAccount));
+        var baseDistribution = CreateAccountDistribution((map, bankAccount)); // Far Horizons
         foreach (var (_, sellComponent, value) in goods)
         {
             Dictionary<ProtoId<CargoAccountPrototype>, double> distribution;
@@ -302,18 +304,18 @@ public sealed partial class CargoSystem
                 distribution = baseDistribution;
             }
 
-            UpdateBankAccount((station, bankAccount), (int) Math.Round(value), distribution, false);
+            UpdateBankAccount((map, bankAccount), (int) Math.Round(value), distribution, false); // Far Horizons
         }
 
         // Starlight - start
         foreach (var (_, value) in gasses)
         {
                 // TODO: Consider if we want raw gasses to count as lockbox cut to engineering if lockbox cut is enabled
-                UpdateBankAccount((station, bankAccount), (int) Math.Round(value), baseDistribution, false);
+                UpdateBankAccount((map, bankAccount), (int) Math.Round(value), baseDistribution, false); // Far Horizons
         }
         // Starlight - end
 
-        Dirty(station, bankAccount);
+        Dirty(map, bankAccount); // Far Horizons
         _audio.PlayPvs(ApproveSound, uid);
         UpdatePalletConsoleInterface(uid);
     }
