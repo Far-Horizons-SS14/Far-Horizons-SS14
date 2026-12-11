@@ -1,0 +1,38 @@
+- type: entity
+  id: PsychologistTraitorLetter
+  parent: [Paper, BaseSyndicateContraband]
+  name: A Fresh Start
+  description: A neatly written letter offering a different perspective on working for Nanotrasen.
+  components:
+  - type: Paper
+    content: psychologist-traitor-letter-content
+  - type: AntagOnSign
+    excludePurchaser: true
+    antags:
+    - Traitor
+
+- type: entity
+  id: PsychologistTraitorNSLetter
+  parent: [Paper, BaseNanotrasenContraband]
+  name: A Fresh Start
+  description: A neatly written letter offering a different perspective on working for NeoSol.
+  components:
+  - type: Paper
+    content: psychologist-traitor-ns-letter-content
+  - type: AntagOnSign
+    excludePurchaser: true
+    antags:
+    - TraitorNS
+
+- type: entity
+  id: PsychologistThiefLetter
+  parent: [Paper, BaseMajorContraband]
+  name: Something For Yourself
+  description: A neatly written letter encouraging its reader to put their own wishes first.
+  components:
+  - type: Paper
+    content: psychologist-thief-letter-content
+  - type: AntagOnSign
+    excludePurchaser: true
+    antags:
+    - Thief

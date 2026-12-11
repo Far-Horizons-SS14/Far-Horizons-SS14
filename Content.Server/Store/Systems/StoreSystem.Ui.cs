@@ -16,6 +16,7 @@ using Content.Shared.Store;
 using Content.Shared.Store.Components;
 using Content.Shared.Store.Conditions;
 using Content.Shared.Store.Events;
+using Content.Shared._FarHorizons.Store.Events;
 using Content.Shared.UserInterface;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -163,6 +164,10 @@ public sealed partial class StoreSystem
         if (listing.ProductEntity != null)
         {
             var product = Spawn(listing.ProductEntity, Transform(buyer).Coordinates);
+            // Far Horizons start - fire an event on the new entity to let it know it was purchased
+            var productPurchased = new StoreProductPurchasedEvent(uid, buyer, component.AccountOwner);
+            RaiseLocalEvent(product, ref productPurchased);
+            // Far Horizons end
             _hands.PickupOrDrop(buyer, product);
 
             HandleRefundComp(uid, component, product);

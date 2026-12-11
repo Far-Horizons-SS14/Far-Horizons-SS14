@@ -1,4 +1,12 @@
 # FH gear
+uplink-psychologist-traitor-letter-name = A Fresh Start
+uplink-psychologist-traitor-letter-desc = A single letter that recruits its signer as a traitor. Limited to one purchase. Neither the purchaser nor the uplink owner can be recruited by this letter.
+    OOC: You are expected to use these to enhance roleplay - give a patient just that little extra push on a bad day. Don't powergame with them.
+
+uplink-psychologist-thief-letter-name = Something for Yourself
+uplink-psychologist-thief-letter-desc = A single letter that recruits its signer as a thief. Limited to two purchases. Neither the purchaser nor the uplink owner can be recruited by this letter.
+    OOC: You are expected to use these to enhance roleplay - give a patient just that little extra push on a bad day. Don't powergame with them..
+
 uplink-M81A1-fissure-crate-teleporter-name = M81A1 "Fissure" Bundle
 uplink-M81A1-fissure-crate-teleporter-desc = For when you need extra BOOM in your operations, comes included with a M81 rocket loader chest rig that is equipped with seven 120mm rockets. "This is guranteed to blow up in your face... gorlex approved!" - Random Lone Operative 
 

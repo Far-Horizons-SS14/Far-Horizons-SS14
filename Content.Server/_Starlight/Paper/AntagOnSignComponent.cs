@@ -1,3 +1,4 @@
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Component = Robust.Shared.GameObjects.Component;
 
@@ -34,24 +35,25 @@ public sealed partial class AntagOnSignComponent : Component
     /// what antags should be added to the person.
     /// </summary>
     [DataField]
-    public List<AntagCompPair> Antags = [];
+    public List<EntProtoId> Antags = [];
 
     /// <summary>
     /// is the faxable component kept? this is for admeme protos
     /// </summary>
     [DataField]
     public bool KeepFaxable = false;
-}
 
-[DataDefinition]
-public sealed partial class AntagCompPair
-{
-    [DataField]
-    public EntProtoId Antag;
-
+    // Far Horizons start
     /// <summary>
-    /// Icky evil raw string but there is no `Component` Seriliazable type
+    /// Exclude the purchaser and account owner when this paper is bought from a store.
     /// </summary>
     [DataField]
-    public string TargetComponent;
+    public bool ExcludePurchaser;
+
+    [ViewVariables]
+    public HashSet<NetUserId> ExcludedSignerUserIds = [];
+
+    [ViewVariables]
+    public HashSet<EntityUid> ExcludedSignerMindIds = [];
+    // Far Horizons end
 }
