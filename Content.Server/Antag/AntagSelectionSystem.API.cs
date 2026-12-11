@@ -700,7 +700,7 @@ public sealed partial class AntagSelectionSystem
     public bool IsAssignedExclusiveAntag(ICommonSession player, params HashSet<EntityUid> ignored)
     {
         // First check our mindroles.
-        if (_role.MindIsExclusiveAntagonist(player.AttachedEntity))
+        if (_role.PlayerIsExclusiveAntagonist(player)) // Far Horizons - check the player, instead of passing the player's body to MindIsExclusiveAntagonist, which fails to properly check because the player's body isn't a mind...
             return true;
 
         var query = QueryAllRules();

@@ -1,3 +1,53 @@
+- type: listing
+  id: ConsortiumUplinkPsychologistTraitorLetter
+  name: uplink-psychologist-traitor-letter-name
+  description: uplink-psychologist-traitor-letter-desc
+  productEntity: PsychologistTraitorNSLetter
+  cost:
+    Refinedbluespacecrystal: 6
+  categories:
+  - ConsortiumUplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Psychologist
+  - !type:BuyerAntagCondition
+    whitelist:
+    - Traitor
+    - TraitorSleeper
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyerWhitelistCondition
+    blacklist:
+      components:
+      - SurplusBundle
+  disableRefund: true
+
+- type: listing
+  id: ConsortiumUplinkPsychologistThiefLetter
+  name: uplink-psychologist-thief-letter-name
+  description: uplink-psychologist-thief-letter-desc
+  productEntity: PsychologistThiefLetter
+  cost:
+    Refinedbluespacecrystal: 4
+  categories:
+  - ConsortiumUplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Psychologist
+  - !type:BuyerAntagCondition
+    whitelist:
+    - Traitor
+    - TraitorSleeper
+  - !type:ListingLimitedStockCondition
+    stock: 2
+  - !type:BuyerWhitelistCondition
+    blacklist:
+      components:
+      - SurplusBundle
+  disableRefund: true
+
 # Below is the Bace uplink gear
 # TODO: make more categories
 # Guns
