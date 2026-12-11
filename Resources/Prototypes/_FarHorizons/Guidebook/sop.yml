@@ -160,3 +160,84 @@
   name: guide-entry-prometheus-protocol
   text: "/ServerInfo/_FarHorizons/Guidebook/SOP/EmergencySOP/PrometheusProtocol.xml"
   priority: 3
+
+#region GSL
+
+- type: guideEntry
+  id: cargo-sop-intro
+  name: guide-entry-fh-cargo-sop-intro
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/cargo-sop-intro.xml"
+  priority: 1
+  children:
+  - cargo-sop-general-procedures
+  - cargo-sop-staff-procedures
+
+- type: guideEntry
+  id: cargo-sop-general-procedures
+  name: guide-entry-fh-cargo-sop-genproc-intro
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/cargo-sop-genproc-intro.xml"
+  priority: 1
+  children:
+  - cargo-sop-gsl-outpost
+  - cargo-sop-handling-orders
+
+- type: guideEntry
+  id: cargo-sop-gsl-outpost
+  name: guide-entry-fh-cargo-sop-gsloutpost
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/cargo-sop-gsl-outpost.xml"
+  priority: 1
+
+- type: guideEntry
+  id: cargo-sop-handling-orders
+  name: guide-entry-fh-cargo-sop-handlingorders
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/HandlingOrders.xml"
+  priority: 2
+
+- type: guideEntry
+  id: cargo-sop-staff-procedures
+  name: guide-entry-fh-cargo-sop-staff-intro
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/cargo-sop-staff-intro.xml"
+  priority: 2
+  children:
+  - cargo-sop-quartermaster
+  - cargo-sop-salvage-lead
+  - cargo-sop-salvage-specialist
+  - cargo-sop-Mining-specialist
+  - cargo-sop-cargo-technician
+  - cargo-sop-mail-technician
+
+- type: guideEntry
+  id: cargo-sop-quartermaster
+  name: guide-entry-fh-cargo-sop-quartermaster
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/Quartermaster.xml"
+  priority: 1
+
+- type: guideEntry
+  id: cargo-sop-salvage-lead
+  name: guide-entry-fh-cargo-sop-salvagelead
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/SalvageLead.xml"
+  priority: 2
+
+- type: guideEntry
+  id: cargo-sop-salvage-specialist
+  name: guide-entry-fh-cargo-sop-salvagespecialist
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/SalvageSpecialist.xml"
+  priority: 3
+
+- type: guideEntry
+  id: cargo-sop-Mining-specialist
+  name: guide-entry-fh-cargo-sop-miningspecialist
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/MiningSpecialist.xml"
+  priority: 4
+
+- type: guideEntry
+  id: cargo-sop-cargo-technician
+  name: guide-entry-fh-cargo-sop-cargotechnician
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/CargoTechnician.xml"
+  priority: 5
+
+- type: guideEntry
+  id: cargo-sop-mail-technician
+  name: guide-entry-fh-cargo-sop-mailtechnician
+  text: "/ServerInfo/_FarHorizons/Guidebook/SOP/CargoSOP/MailTechnician.xml"
+  priority: 6
