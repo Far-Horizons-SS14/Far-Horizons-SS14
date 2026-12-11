@@ -20,7 +20,7 @@ If your PR contains in-game changes you must provide screenshots/videos of the c
 - [ ] I affirm that my changes are licensed under the [MIT license](https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/blob/Far-Horizons/LICENSE.TXT).
 
 <!-- This is a placeholder. Replace "FAR HORIZONS TEAM" with your name and the rest with your changelog! -->
-**Changelog**
+## Changelog
 
 :cl: FAR HORIZONS TEAM
 - add: Added fun.

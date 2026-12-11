@@ -6,7 +6,6 @@
   - type: Tag
     tags:
     - Knife
-  - type: Sharp
   - type: Utensil
     types:
       - Knife
@@ -20,18 +19,19 @@
   - type: Sprite
   - type: Item
     size: Small
-  - type: Tool # Starlight start
-    qualities: Slicing
-    speedModifier: 1
+  - type: Tool
+    qualities:
+    - Slicing
+  # Starlight start
   - type: MultipleTool
     statusShowBehavior: true
     entries:
-      - behavior: Slicing
-        useSound: /Audio/Items/Culinary/chop.ogg
-        SpeedModifier: 1
-      - behavior: Screwing
-        useSound: /Audio/Items/screwdriver.ogg
-        SpeedModifier: 0.05
+    - behavior: Slicing
+      useSound: /Audio/Items/Culinary/chop.ogg
+      SpeedModifier: 1
+    - behavior: Screwing
+      useSound: /Audio/Items/screwdriver.ogg
+      SpeedModifier: 0.05
   #FarHorizons Start
   - type: Scalpel
     speed: 1.7 
@@ -413,7 +413,6 @@
     components:
     - type: Execution
       doAfterDuration: 4.0
-    - type: Sharp
     - type: Utensil
       types:
       - Knife

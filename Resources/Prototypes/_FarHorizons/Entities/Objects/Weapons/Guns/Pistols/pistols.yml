@@ -79,8 +79,6 @@
     - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
-  - type: Sharp
-    butcherDelayModifier: 2
   - type: MeleeWeapon
     wideAnimationRotation: -135
     attackRate: 1
@@ -377,7 +375,10 @@
     fillBaseName: base-
     inHandsFillBaseName: -fill-
     inHandsMaxFillLevels: 4
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     wideAnimationRotation: -135
     attackRate: 1
@@ -503,7 +504,10 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     wideAnimationRotation: -90
     attackRate: 1.5
@@ -815,7 +819,10 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     wideAnimationRotation: -90
     attackRate: 1.5

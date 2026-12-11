@@ -29,7 +29,8 @@ public sealed class HandTests : GameTest
     public override PoolSettings PoolSettings => new()
     {
         Connected = true,
-        DummyTicker = false
+        DummyTicker = false,
+        Dirty = true, // Far Horizons - Deleting the container test's map also deletes the test player's body, so we have to mark it as dirty or later tests can fail
     };
 
     [Test]

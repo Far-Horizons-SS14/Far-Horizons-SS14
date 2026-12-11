@@ -242,7 +242,10 @@
       steps: 5
       zeroVisible: true
     - type: Appearance
-    - type: Sharp
+    - type: Tool
+      qualities:
+      - Slicing
+      speedModifier: 0.5 # It's a bayonet
     - type: MeleeWeapon
       wideAnimationRotation: -90
       attackRate: 1
@@ -306,7 +309,10 @@
     steps: 5
     zeroVisible: true
   - type: Appearance
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     wideAnimationRotation: -90
     attackRate: 1.5
@@ -368,7 +374,10 @@
     steps: 5
     zeroVisible: true
   - type: Appearance
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     wideAnimationRotation: -90
     attackRate: 1.5

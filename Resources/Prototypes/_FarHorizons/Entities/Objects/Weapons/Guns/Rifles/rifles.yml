@@ -292,7 +292,10 @@
     magState: mag
     steps: 5
     zeroVisible: true
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     wideAnimationRotation: -90
     attackRate: 1
@@ -419,7 +422,10 @@
     magState: mag
     steps: 5
     zeroVisible: true
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     autoAttack: true
     wideAnimationRotation: -90
@@ -428,7 +434,7 @@
       types:
         Slash: 8 # Esword without the structural
     soundHit:
-      path: /Audio/Weapons/chainsaw.ogg
+      path: /Audio/Weapons/chainsaw_rev.ogg
       params:
         volume: -3
     angle: 0

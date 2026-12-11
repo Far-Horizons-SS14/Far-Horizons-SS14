@@ -47,6 +47,7 @@ namespace Content.Server.Communications
         [Dependency] private UserInterfaceSystem _uiSystem = default!;
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private IAdminLogManager _adminLogger = default!;
+        [Dependency] private IdentitySystem _identity = default!;
         [Dependency] private IGameTiming _gameTiming = default!; // Starlight
 
         private const float UIUpdateInterval = 5.0f;
@@ -267,11 +268,7 @@ namespace Content.Server.Communications
                 return;
             }
             
-            // Starlight BEGIN
-            var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(uid, mob);
-            RaiseLocalEvent(tryGetIdentityShortInfoEvent);
-            var author = tryGetIdentityShortInfoEvent.Title;
-            // Starlight END
+            var author = _identity.GetIdentityShortInfo(mob, uid); // Far Horizons
 
             var stationUid = _stationSystem.GetOwningStation(uid);
             if (stationUid != null)
@@ -320,9 +317,7 @@ namespace Content.Server.Communications
                     speaker = mob; 
                 // Starlight end
 
-                var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(uid, mob);
-                RaiseLocalEvent(tryGetIdentityShortInfoEvent);
-                author = tryGetIdentityShortInfoEvent.Title;
+                author = _identity.GetIdentityShortInfo(mob, uid) ?? author;
             }
 
             comp.AnnouncementCooldownRemaining = comp.Delay;

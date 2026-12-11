@@ -2,6 +2,7 @@
 using Content.IntegrationTests.Fixtures;
 using Content.Server.GameTicking;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.GameRules;
 
@@ -17,6 +18,8 @@ public sealed class SecretStartsTest : GameTest
         InLobby = true,
         // Far Horizons end
     };
+
+    private static readonly EntProtoId SecretGameRule = "Secret";
 
     /// <summary>
     ///     Tests that when secret is started, all of the game rules it successfully adds are also started.
@@ -41,7 +44,7 @@ public sealed class SecretStartsTest : GameTest
         {
             // this mimics roundflow:
             // rules added, then round starts
-            gameTicker.AddGameRule("Secret");
+            gameTicker.AddGameRule(SecretGameRule);
             gameTicker.StartGamePresetRules();
         });
 

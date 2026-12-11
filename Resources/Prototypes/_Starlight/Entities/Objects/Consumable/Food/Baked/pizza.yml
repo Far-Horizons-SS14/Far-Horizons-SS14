@@ -1,6 +1,6 @@
 ﻿- type: entity
   name: nutribrick pizza
-  parent: FoodPizzaBase
+  parent: [ FoodPizzaBase, BaseSlicingRefinableFood ]
   id: FoodPizzaNutribrick
   description: Topped with chunky, dense nuggets of nutribrick.
   components:
@@ -21,8 +21,10 @@
         Quantity: 70 # 40 from two bricks, 30 from pizza
       - ReagentId: Vitamin
         Quantity: 5
-  - type: SliceableFood
-    slice: FoodPizzaNutriSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodPizzaNutriSlice
+      amount: 8
 
 - type: entity
   name: slice of nutribrick pizza
@@ -52,7 +54,7 @@
 
 - type: entity
   name: wrapper pizza
-  parent: FoodPizzaCotton
+  parent: [ FoodPizzaCotton, BaseSlicingRefinableFood ]
   id: FoodPizzaWrapper
   description: The phrase 'tastes like cardboard' taken too literally.
   components:
@@ -75,8 +77,10 @@
         Quantity: 5
       - ReagentId: Fiber
         Quantity: 90 # 80 from two wrappers, 10 from pizza
-  - type: SliceableFood
-    slice: FoodPizzaWrapperSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodPizzaWrapperSlice
+      amount: 8
   - type: Edible
     requiresSpecialDigestion: true
 
