@@ -489,6 +489,16 @@
 #region Civilian
 
 - type: loadoutGroup
+  id: AssistantIDSyndi
+  name: loadout-group-assistant-id
+  loadouts:
+  - AssistantPDASyndi
+  - PassengerPDASyndi
+  - OffDutyPDASyndi
+  - UnemployedPDASyndi
+  - RefugeePDASyndi
+
+- type: loadoutGroup
   id: AssistantJumpsuitSyndi
   name: loadout-group-assistant-jumpsuit
   loadouts:
@@ -510,6 +520,13 @@
   - VintageClothes #SL
 
 #region Engineering
+
+- type: loadoutGroup
+  id: StationEngineerIDSyndi
+  name: loadout-group-station-engineer-id
+  loadouts:
+  - StationEngineerPDASyndi
+  - SeniorEngineerPDASyndi
 
 - type: loadoutGroup
   id: EngiSyndiGoggles
