@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Numerics;
 using Content.Shared._FarHorizons.DirectionalOverride;
 using Content.Shared.Construction.Prototypes;
 using Robust.Client.GameObjects;
@@ -95,11 +96,15 @@ namespace Content.Client.Construction
                     var hasRsiState = layer.ActualRsi?.Path != null && layer.RsiState.Name != null;
                     if (!hasTexture && !hasRsiState)
                         continue;
-                    if(!proto.HasComp<DirectionalOverrideComponent>(_entityManager.ComponentFactory))
-                        _spriteSystem.LayerSetOffset((overlay, overlaySprite), i, sprite.Offset + ((SpriteComponent.Layer)layer).Offset);
-                //FH End
+
+                    var hasOverride = proto.HasComp<DirectionalOverrideComponent>(_entityManager.ComponentFactory);
+                    var baseOffset = hasOverride ? Vector2.Zero : sprite.Offset;
+                    _spriteSystem.SetOffset((overlay, overlaySprite), hasOverride ? sprite.Offset : Vector2.Zero);
+
+                    _spriteSystem.LayerSetOffset((overlay, overlaySprite), i, baseOffset + ((SpriteComponent.Layer)layer).Offset);
                     i++;
                 }
+                //FH End
 
                 // Fix NoRotation also being ignored.
                 overlaySprite.NoRotation = sprite.NoRotation;
