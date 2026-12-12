@@ -82,6 +82,35 @@ void calculatePlanetParallax(
     coreRadius = planetRadius * planetaryRadiusFactor;
 }
 
+highp vec2 getSurfaceViewAngles() {
+    // Change to this to see something funny:
+    // highp vec2 v = vec2(cos(TIME), sin(TIME));
+    highp vec2 v = getRingsViewOffset() * 1.5;
+    v.y = -v.y;
+    return v;
+}
+
+highp vec3 applyViewToSurface(highp vec2 sphereCoord, highp float z) {
+    highp vec2 v = getSurfaceViewAngles();
+    highp float cy = cos(v.x), sy = sin(v.x);
+    highp float cx = cos(v.y), sx = sin(v.y);
+
+    highp vec3 p = vec3(sphereCoord, z);
+    p = vec3(p.x * cy + p.z * sy, p.y, -p.x * sy + p.z * cy); // sideways
+    p = vec3(p.x, p.y * cx - p.z * sx, p.y * sx + p.z * cx);  // vertical
+    return p;
+}
+
+highp vec3 applyViewToLight(highp vec3 L) {
+    highp vec2 v = getSurfaceViewAngles();
+    highp float cy = cos(v.x), sy = sin(v.x);
+    highp float cx = cos(v.y), sx = sin(v.y);
+
+    L = vec3(L.x, L.y * cx + L.z * sx, -L.y * sx + L.z * cx);
+    L = vec3(L.x * cy - L.z * sy, L.y, L.x * sy + L.z * cy);
+    return L;
+}
+
 void calculateLightingSetup(
     out highp vec2 lightDir2D,
     out highp vec3 lightDir3D,
