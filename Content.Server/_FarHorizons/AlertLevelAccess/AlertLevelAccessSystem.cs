@@ -12,6 +12,7 @@ public sealed partial class AlertLevelAccessSystem : EntitySystem
 {
     [Dependency] private SharedAirlockSystem _airlocks = default!;
     [Dependency] private SharedContainerSystem _containerSystem = default!;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -30,9 +31,8 @@ public sealed partial class AlertLevelAccessSystem : EntitySystem
             if (!TryComp<AirlockComponent>(uid, out var airlockcomp)) // This isnt an airlock.
                 continue;
 
-            if (!GetAlertLevelsProvider(uid, alertaccesscomp, out var alertlevels)) // Get the correct list of alerts we should be EAed for
-                alertlevels = alertaccesscomp.AlertLevels;
-            
+            var alertlevels = GetAlertLevelsProvider(uid, alertaccesscomp).Comp.AlertLevels; // Get the correct list of alerts we should be EAed for
+
             if (alertlevels == null) // we shouldnt be EAed during any alerts
                 continue;
 
@@ -40,34 +40,32 @@ public sealed partial class AlertLevelAccessSystem : EntitySystem
 
             // dont disable EA if the previous alert level was not an alert level we would have enabled it on.
             // prevents constantly disabling EA when switching between unrelated alert levels.
-            if (!desiredstate && alertlevels.All(p => p != args.OldAlertLevel)) 
+            if (!desiredstate && alertlevels.All(p => p != args.OldAlertLevel))
                 continue;
 
             _airlocks.SetEmergencyAccess((uid, airlockcomp), desiredstate);
         }
     }
 
-    // Copied from AccessReaderSystem with heavy modification
-    public bool GetAlertLevelsProvider(EntityUid uid, AlertLevelAccessComponent comp, [NotNullWhen(true)] out List<string>? alertlevels)
+    /// <summary>
+    /// Returns the primary AlertLevelAccess, only checks one layer deep
+    /// </summary>
+    /// <param name="uid"></param>
+    /// <param name="comp"></param>
+    /// <returns></returns>
+    public Entity<AlertLevelAccessComponent> GetAlertLevelsProvider(EntityUid uid, AlertLevelAccessComponent comp)
     {
-        alertlevels = null;
+        if (comp.ContainerAlertLevelsProvider == null)
+            return (uid, comp); // we have no provider
 
-        if (comp.ContainerAlertLevelsProvider == null) 
-            return false; // we have no provider
-
-        if (!_containerSystem.TryGetContainer(uid, comp.ContainerAlertLevelsProvider, out var container)) 
-            return false; // there is no container matching that id
+        if (!_containerSystem.TryGetContainer(uid, comp.ContainerAlertLevelsProvider, out var container))
+            return (uid, comp); // there is no container matching that id
 
         foreach (var entity in container.ContainedEntities)
-        {
-            if (TryComp<AlertLevelAccessComponent>(entity, out var containedProvider) && containedProvider.AlertLevels != null)
-            {
-                alertlevels = containedProvider.AlertLevels;
-                return true;
-            }
-        }
+            if (TryComp<AlertLevelAccessComponent>(entity, out var containedProvider)) return (entity, containedProvider);
 
-        return false; // no valid providers in container
+        return (uid, comp); // no valid providers in container
     }
+
 
 }

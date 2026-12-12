@@ -29,6 +29,7 @@ namespace Content.Client.Access.UI
             RefreshAccess();
             _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
             _window.OnSubmit += SubmitData;
+            _window.OnSubmitAlert += SubmitAlertData; //FH
             _window.OnGroupSelected += group => SendMessage(new AccessGroupSelectedMessage(group)); // Starlight-edit
 
             _window.PrivilegedIdButton.OnPressed += _ => SendMessage(new ItemSlotButtonPressedEvent(PrivilegedIdCardSlotId));
@@ -73,11 +74,22 @@ namespace Content.Client.Access.UI
                 _accessOverriderSystem.Log.Error($"No AccessOverrider component found for {EntMan.ToPrettyString(Owner)}!");
             }
 
-            var alertlevels = new List<string>
+            //FH start
+            var alertlevels = new List<string> //Its not possible to check the server side to get an accurate list here, has to be hardcoded :/
             {
-                "Red",
-                "Delta"
+                "green",
+                "blue",
+                "violet",
+                "yellow",
+                "red",
+                "gamma",
+                "delta",
+                "epsilon",
+                "omega",
+                "psi",
+                "orange"
             };
+            //FH end
 
             _window?.SetAccess(_prototypeManager, accessGroups, currentGroup, accessLevels, alertlevels); // Starlight-edit
         }
@@ -93,5 +105,7 @@ namespace Content.Client.Access.UI
         {
             SendMessage(new WriteToTargetAccessReaderIdMessage(newAccessList));
         }
+        
+        public void SubmitAlertData(List<string> newAlertList) => SendMessage(new WriteToTargetAlertLevelAccessIdMessage(newAlertList)); //FH
     }
 }

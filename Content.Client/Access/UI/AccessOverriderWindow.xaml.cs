@@ -226,6 +226,17 @@ namespace Content.Client.Access.UI
                 _alertButtons.UpdateState(
                     state.Alertlevels,
                     state.CurrentAlertAccess);
+
+                foreach (var (id, button) in _alertButtons.ButtonsList)
+                {
+                    button.OnPressed += _ =>
+                    {
+                        OnSubmitAlert?.Invoke(
+                            _alertButtons.ButtonsList.Where(x => x.Value.Pressed)
+                                .Select(x => x.Key)
+                                .ToList());
+                    };
+                }
             }
             else
             {

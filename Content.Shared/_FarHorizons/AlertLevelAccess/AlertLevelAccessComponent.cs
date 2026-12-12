@@ -5,13 +5,13 @@ namespace Content.Shared._FarHorizons.AlertLevelAccess;
 /// <summary>
 /// Entites with this component will automatically be EAed during certain alert levels
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class AlertLevelAccessComponent : Component
 {
     /// <summary>
     /// A list of alert levels that this airlock should be EAed during, if null this component does nothing
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public List<string> AlertLevels = [];
 
     /// <summary>
