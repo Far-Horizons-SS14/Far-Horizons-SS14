@@ -6,6 +6,9 @@ using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Kitchen.Components;
 using Content.Shared.Projectiles;
+using Content.Shared.Tools;
+using Content.Shared.Tools.Components;
+using Content.Shared.Tools.Systems;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Melee;
@@ -23,17 +26,22 @@ namespace Content.Shared.Execution;
 
 public sealed partial class SharedExecutionSystem
 {
+    [Dependency] private SharedToolSystem _tool = default!;
+
     private const float MeleeDoAfterDuration = 5f;
 
+    private static readonly ProtoId<ToolQualityPrototype> CuttingQuality = "Cutting";
+
     [SubscribeLocalEvent]
-    private void OnGetMeleeVerb(EntityUid uid, SharpComponent _, GetVerbsEvent<UtilityVerb> args)
+    private void OnGetMeleeVerb(EntityUid uid, ToolComponent tool, GetVerbsEvent<UtilityVerb> args)
     {
         if (HasComp<ExecutionComponent>(uid)
             || args.Hands == null
             || args.Using == null
             || !args.CanAccess
             || !args.CanInteract
-            || !CanExecuteWithMelee(args.Using.Value, args.Target, args.User))
+            || !CanExecuteWithMelee(args.Using.Value, args.Target, args.User)
+            || !_tool.HasQuality(uid, CuttingQuality, tool))
         {
             return;
         }
@@ -87,14 +95,15 @@ public sealed partial class SharedExecutionSystem
     }
 
     [SubscribeLocalEvent]
-    private void OnMeleeExecution(Entity<SharpComponent> ent, ref MeleeExecutionDoAfterEvent args)
+    private void OnMeleeExecution(Entity<ToolComponent> ent, ref MeleeExecutionDoAfterEvent args)
     {
         if (args.Handled
             || args.Cancelled
             || args.Used is not { } weapon
             || args.Target is not { } victim
             || !TryComp<MeleeWeaponComponent>(weapon, out var melee)
-            || !CanExecuteWithMelee(weapon, victim, args.User))
+            || !CanExecuteWithMelee(weapon, victim, args.User)
+            || !_tool.HasQuality(ent, CuttingQuality, ent.Comp))
         {
             return;
         }

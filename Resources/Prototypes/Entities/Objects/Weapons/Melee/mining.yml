@@ -110,7 +110,9 @@
   name: crusher
   description: The earliest produced design of the proto-kinetic crusher, it slices and crushes anything that comes between it. # Far Horizons
   components:
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Execution
   - type: UnpoweredFlashlight
   - type: PointLight

@@ -38,6 +38,7 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
     [Dependency] private PlayTimeTrackingManager _tracking = default!;
+    [Dependency] private ISharedFactionManager _factions = default!; // Far Horizons
 
     public override void Initialize()
     {
@@ -344,15 +345,24 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
     {
         var roles = new HashSet<ProtoId<JobPrototype>>();
 
+        // Far Horizons start
         var playTimes = GetPlayTimesIfEnabled(player);
 
-        // Far Horizons
-        foreach (var assignment in _prototypes.EnumeratePrototypes<FactionJobAssignmentPrototype>())
+        var preferences = _preferencesManager.GetPreferences(player.UserId);
+        var spawnableFactions = _factions.ListSpawnableFactionIDs().ToHashSet();
+        var assignments = _prototypes.EnumeratePrototypes<FactionJobAssignmentPrototype>()
+            .Where(assignment => spawnableFactions.Contains(assignment.Faction))
+            .GroupBy(assignment => assignment.Job);
+
+        // Restrictions are job-only, so another faction's assignment must not veto an eligible profile.
+        foreach (var jobAssignments in assignments)
         {
-            var allProfilesForJob = _preferencesManager.GetPreferences(player.UserId).GetAllEnabledProfilesForJob(assignment.Faction, assignment.Job);
-            if (allProfilesForJob.Values.All(profile => !JobRequirements.TryRequirementsMet(assignment.Job, player, playTimes, out _, EntityManager, _prototypes, profile)))
-                roles.Add(assignment.Job);
+            if (!jobAssignments.Any(assignment =>
+                    preferences.GetAllEnabledProfilesForJob(assignment.Faction, assignment.Job).Values.Any(profile =>
+                        JobRequirements.TryRequirementsMet(assignment.Job, player, playTimes, out _, EntityManager, _prototypes, profile))))
+                roles.Add(jobAssignments.Key);
         }
+        // Far Horizons end
 
         return roles;
     }

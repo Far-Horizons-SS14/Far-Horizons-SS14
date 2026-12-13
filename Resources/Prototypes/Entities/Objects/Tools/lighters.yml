@@ -70,11 +70,13 @@
       - ReagentId: WeldingFuel
         Quantity: 7.5
 
+## Basic
+
 - type: entity
-  name: basic lighter
   parent: [SolutionLighter, BaseLighter]
   id: Lighter
-  description: "A simple plastic cigarette lighter."
+  name: basic lighter
+  description: A simple plastic cigarette lighter.
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/lighters.rsi
@@ -101,14 +103,8 @@
           basic_icon_base-9: ""
           basic_icon_base-10: ""
           basic_icon_base-11: ""
-  - type: GenericVisualizer
-    visuals:
-      enum.ToggleableVisuals.Enabled:
-        flame:
-          True: { visible: true }
-          False: { visible: false }
   - type: ToggleableVisuals
-    spriteLayer: lighter_flame
+    spriteLayer: flame
     inhandVisuals:
       left:
       - state: inhand-left-flame
@@ -118,19 +114,12 @@
         shader: unshaded
   - type: Item
     sprite: Objects/Tools/Lighters/lighters.rsi
-  - type: Tag
-    tags:
-      - Lighters # SL
-  # Starlight-start: Vending Machines Prices
-  - type: ItemPrice
-    priceCategory: cigaretes
-  # Starlight-end
 
 - type: entity
-  name: cheap lighter
-  parent: BaseLighter
+  parent: Lighter
   id: CheapLighter
-  description: "A dangerously inexpensive plastic lighter, don't burn your thumb!"
+  name: cheap lighter
+  description: "A dangerously inexpensive plastic lighter. Don't burn your thumb!"
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/lighters.rsi
@@ -152,87 +141,47 @@
     fuelLitCost: 0.2
 
 - type: entity
-  name: flippo lighter
-  parent: BaseBrandedLighter
-  id: FlippoLighter
-  description: "A rugged metal lighter, lasts quite a while."
+  parent: [ SolutionLighter, BaseLighter ]
+  id: DiscountDanLighter
+  name: Discount Dan's lighter
+  description: The worst lighter ever produced. Lighter burn is inevitable, do not refuel while lit.
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/lighters.rsi
     layers:
-    - state: zippo_icon_base
-      map: ["base"]
-    - state: zippo_top
-      map: ["top"]
-      visible: false
-    - state: zippo_open
-      map: ["open"]
-      visible: false
+    - state: icon_map
+    - state: discount_icon_base
+    - state: basic_icon_top
     - state: lighter_flame
-      map: ["flame"]
       visible: false
       shader: unshaded
+      map: [ "flame" ]
+  - type: Welder # the single worst lighter invented by mankind
+    fuelConsumption: 0.4
+    fuelLitCost: 0.2
+    tankSafe: false
   - type: Item
     sprite: Objects/Tools/Lighters/lighters.rsi
-    heldPrefix: zippo
-  - type: GenericVisualizer
-    visuals:
-      enum.ToggleableVisuals.Enabled:
-        flame:
-          True: { visible: true }
-          False: { visible: false }
-        open:
-          True: { visible: true }
-          False: { visible: false }
-        top:
-          True: { visible: true }
-          False: { visible: false }
-        base:
-          True: { visible: false }
-          False: { visible: true }
   - type: ToggleableVisuals
-    spriteLayer: lighter_flame
+    spriteLayer: flame
     inhandVisuals:
       left:
-      - state: zippo-inhand-left-flame
+      - state: inhand-left-flame
         shader: unshaded
       right:
-      - state: zippo-inhand-right-flame
+      - state: inhand-right-flame
         shader: unshaded
   - type: PointLight
-    radius: 1.5 #FarHorizons
-    energy: 5 #FarHorizons
-  - type: Tag
-    tags:
-    - Lighters #SL
-  # Starlight-start: Vending Machines Prices
-  - type: ItemPrice
-    priceCategory: cigaretes
-  # Starlight-end
+    radius: 1.5
+    color: yellow
+  - type: ComponentToggler
+    components:
+    - type: DamageOnHolding # todo this needs to make a sound or something to tell people it's burning them
+      damage:
+        types:
+          Heat: 2
 
-- type: entity
-  name: flippo engraved lighter
-  parent: FlippoLighter
-  id: FlippoEngravedLighter
-  description: "A rugged golden lighter, lasts quite a while. Engravings serve no tactical advantage whatsoever."
-  components:
-  - type: Sprite
-    sprite: Objects/Tools/Lighters/lighters.rsi
-    layers:
-    - state: zippo_engraved_icon_base
-      map: ["base"]
-    - state: zippo_top
-      map: ["top"]
-      visible: false
-    - state: zippo_engraved_open
-      map: ["open"]
-      visible: false
-    - state: lighter_flame
-      map: ["flame"]
-      visible: false
-      shader: unshaded
-  - type: StealTarget
-    stealGroup: FlippoEngravedLighter
+## Flippos
 
 - type: entity
   abstract: true
@@ -266,9 +215,6 @@
   - type: GenericVisualizer
     visuals:
       enum.ToggleableVisuals.Enabled:
-        flame:
-          True: { visible: true }
-          False: { visible: false }
         open:
           True: { visible: true }
           False: { visible: false }
@@ -279,7 +225,7 @@
           True: { visible: false }
           False: { visible: true }
   - type: ToggleableVisuals
-    spriteLayer: lighter_flame
+    spriteLayer: flame
     inhandVisuals:
       left:
       - state: inhand-left-lit
@@ -287,9 +233,65 @@
       right:
       - state: inhand-right-lit
         shader: unshaded
-  - type: Tag #SL
-    tags: #SL
-      - Lighters #SL
+  - type: PointLight
+    radius: 1.5 #slightly stronger than the other lighters
+
+- type: entity
+  parent: BaseBrandedLighter
+  id: FlippoLighter
+  name: flippo lighter
+  description: A rugged metal lighter that lasts quite a while.
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/Lighters/lighters.rsi
+    layers:
+    - state: zippo_icon_base
+      map: ["base"]
+    - state: zippo_top
+      map: ["top"]
+      visible: false
+    - state: zippo_open
+      map: ["open"]
+      visible: false
+    - state: lighter_flame
+      map: ["flame"]
+      visible: false
+      shader: unshaded
+  - type: Item
+    sprite: Objects/Tools/Lighters/lighters.rsi
+    heldPrefix: zippo
+  - type: ToggleableVisuals
+    inhandVisuals:
+      left:
+      - state: zippo-inhand-left-flame
+        shader: unshaded
+      right:
+      - state: zippo-inhand-right-flame
+        shader: unshaded
+
+- type: entity
+  parent: FlippoLighter
+  id: FlippoEngravedLighter
+  name: flippo engraved lighter
+  description: A rugged golden lighter that lasts quite a while. Engravings serve no tactical advantage whatsoever.
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/Lighters/lighters.rsi
+    layers:
+    - state: zippo_engraved_icon_base
+      map: ["base"]
+    - state: zippo_top
+      map: ["top"]
+      visible: false
+    - state: zippo_engraved_open
+      map: ["open"]
+      visible: false
+    - state: lighter_flame
+      map: ["flame"]
+      visible: false
+      shader: unshaded
+  - type: StealTarget
+    stealGroup: FlippoEngravedLighter
 
 - type: entity
   parent: [BaseBrandedLighter, BaseSyndicateContraband, FlippoLighter] #SL Edit: added flippolighter parent
@@ -301,10 +303,6 @@
     sprite: Objects/Tools/Lighters/syndielighter.rsi
   - type: Item
     sprite: Objects/Tools/Lighters/syndielighter.rsi
-  - type: Welder
-    fuelConsumption: 0.01 # Starlight-edit
-    fuelLitCost: 0.01
-    tankSafe: true
   - type: ItemToggleMeleeWeapon #Starlight-start
     activatedDamage:
         types:
@@ -313,84 +311,25 @@
     activatedSize: Small
   - type: ItemToggleHot #Starlight-end
   - type: PointLight
-    enabled: false
-    netsync: false
-    radius: 2
     energy: 5 #FarHorizons
     color: green
 
 - type: entity
-  parent: Lighter
-  id: DiscountDanLighter
-  name: Discount Dan's lighter
-  description: "The worst lighter ever produced, lighterburn is inevitable, do not refuel while lit."
-  components:
-  - type: Sprite
-    sprite: Objects/Tools/Lighters/lighters.rsi
-    layers:
-    - state: icon_map
-    - state: discount_icon_base
-      map: [ "skin" ]
-    - state: basic_icon_top
-    - state: lighter_flame
-      visible: false
-      shader: unshaded
-      map: [ "flame" ]
-  - type: Welder # the single worst lighter invented by mankind
-    fuelConsumption: 0.4
-    fuelLitCost: 0.2
-    tankSafe: false
-  - type: Item
-    sprite: Objects/Tools/Lighters/lighters.rsi
-  - type: ToggleableVisuals
-    spriteLayer: lighter_flame
-    inhandVisuals:
-      left:
-      - state: inhand-left-flame
-        shader: unshaded
-      right:
-      - state: inhand-right-flame
-        shader: unshaded
-  - type: RandomSprite
-    available:
-      - skin:
-          discount_icon_base: ""
-  - type: PointLight
-    enabled: false
-    netsync: false
-    radius: 1.5
-    energy: 5 #FarHorizons
-    color: yellow
-  - type: ComponentToggler
-    components:
-    - type: DamageOnHolding
-      damage:
-        types:
-          Heat: 2
-
-- type: entity
-  parent: [BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter]
   id: CybersunFlippo
   name: CyberSun Flippo
-  description: "A Sleek black and magenta flippo lighter, bearing the logo and iconography of CyberSun Industries."
+  description: A sleek black and magenta flippo lighter, bearing the logo and iconography of CyberSun Industries.
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/cybersun.rsi
   - type: Item
     sprite: Objects/Tools/Lighters/cybersun.rsi
-  - type: Welder #
-    fuelConsumption: 0.01 # Starlight-edit
-    fuelLitCost: 0.01
-    tankSafe: true
   - type: PointLight
-    enabled: false
-    netsync: false
-    radius: 2
     energy: 5 #FarHorizons
     color: magenta
 
 - type: entity
-  parent: [BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter]
   id: InterdyneFlippo
   name: Interdyne Flippo
   description: "A deep blue flippo lighter, decorated with the logo of Interdyne Pharmaceuticals' 'Gene Clean' clinics. Become the master of your own cigarette."
@@ -399,36 +338,28 @@
     sprite: Objects/Tools/Lighters/interdyne.rsi
   - type: Item
     sprite: Objects/Tools/Lighters/interdyne.rsi
-  - type: Welder #
-    fuelConsumption: 0.01 # Starlight-edit
-    fuelLitCost: 0.01
-    tankSafe: true
   - type: ItemToggleMeleeWeapon
     activatedDamage:
-        types:
-          Radiation: 1
+      types:
+        Radiation: 1
   - type: PointLight
-    enabled: false
-    netsync: false
-    radius: 2
     energy: 5 #FarHorizons
     color: cyan
 
 - type: entity
-  parent: [BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter]
   id: NanotrasenFlippo
   name: Nanotrasen Flippo
-  description: "A navy blue luxury flippo, generally handed out to loyal heads of staff instead of a payraise. Fueled with liquid plasma and burns a little hotter than usual."
+  description: A navy blue luxury flippo, generally handed out to loyal heads of staff instead of a pay raise. Fueled with liquid plasma and burns a little hotter than usual.
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/nanotrasen.rsi
   - type: Item
     sprite: Objects/Tools/Lighters/nanotrasen.rsi
-  - type: Welder #
+  - type: Welder
     fuelConsumption: 0.1 # Starlight-start
     fuelLitCost: 0 # Starlight-end
     fuelReagent: Plasma
-    tankSafe: true
   - type: ItemToggleMeleeWeapon #Starlight-start
     activatedDamage:
         types:
@@ -437,13 +368,8 @@
     activatedSize: Small 
   - type: ItemToggleHot #Starlight-end
   - type: PointLight
-    enabled: false
-    netsync: false
-    radius: 2
     energy: 5 #FarHorizons
     color: blue
-  - type: RefillableSolution
-    solution: welder
   - type: Solution
     solution:
       reagents:
@@ -454,7 +380,7 @@
   parent: [SolutionToolWelderExperimental, BaseBrandedLighter, BaseCentcommContraband]
   id: CentCommFlippo
   name: Gilded CentComm Flippo
-  description: "An Ornate, jade embossed and gilded flippo frame containing a bluespace powered jet. The latch is secured by a miniature access reader that only responds to CentComm officials. The nicest lighter known to man."
+  description: An Ornate, jade embossed and gilded flippo frame containing a bluespace powered jet. The latch is secured by a miniature access reader that only responds to CentComm officials. The nicest lighter known to man.
   suffix: DO NOT MAP
   components:
   - type: Sprite
@@ -463,19 +389,14 @@
     sprite: Objects/Tools/Lighters/centcomm.rsi
   - type: ItemToggleRequiresLock
     requireLocked: false
-  - type: Welder #
+  - type: Welder
     fuelConsumption: 0.0
     fuelLitCost: 10
     fuelReagent: Plasma
-    tankSafe: true
   - type: PointLight
-    enabled: false
-    netsync: false
     radius: 4 #Excessively powerful
     energy: 5 #FarHorizons
     color: Gold
-  - type: RefillableSolution
-    solution: Welder
   - type: Tool
     useSound:
       collection: Welder
@@ -485,44 +406,33 @@
     access: [["CentralCommand"]]
 
 - type: entity
-  parent: [BaseBrandedLighter, BaseMajorContraband, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter, BaseMajorContraband]
   id: SpiderclanFlippo
   name: Spider-Clan lighter
-  description: "A high tech jet lighter, engineered to function even in deep space. Runs on a tiny microfusion cell."
+  description: A high tech jet lighter, engineered to function even in deep space. Runs on a tiny microfusion cell.
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/spiderclan.rsi
   - type: Item
     sprite: Objects/Tools/Lighters/spiderclan.rsi
-  - type: Welder #
+  - type: Welder
     fuelConsumption: 0
     fuelLitCost: 0
-    tankSafe: true
   - type: PointLight
-    enabled: false
-    netsync: false
-    radius: 2
     energy: 5 #FarHorizons
     color: green
 
 - type: entity
-  parent: [BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [BaseBrandedLighter, BaseSyndicateContraband]
   id: WaffleCoFlippo
   name: Waffle Co. flippo
-  description: "A robust mass produced lighter. The Waffle Co. logo turns the spark wheel when pushed up, minimising risk of lighter burns for even the most inept user."
+  description: A robust mass produced lighter. The Waffle Co. logo turns the spark wheel when pushed up, minimising risk of lighter burns for even the most inept user.
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/waffleco.rsi
   - type: Item
     sprite: Objects/Tools/Lighters/waffleco.rsi
-  - type: Welder #
-    fuelConsumption: 0.01 # Starlight-start
-    fuelLitCost: 0.1 # Starlight-end
-    tankSafe: true
   - type: PointLight
-    enabled: false
-    netsync: false
-    radius: 2
     energy: 5 #FarHorizons
     color: brown
 
@@ -530,50 +440,22 @@
   parent: [BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
   id: HonkCoFlippo
   name: Honk Co. flippo
-  description: "A slippery gag lighter produced by Honk Co. hidden inside of a real banana peel."
+  description: A gag lighter hidden inside of a banana peel. Produced by Honk Co.
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/honkco.rsi
   - type: Item
     sprite: Objects/Tools/Lighters/honkco.rsi
-  - type: ComponentToggler # This is super cursed and ends up deleting the fixtures when toggled off
-    components:
-    - type: Slippery
-    - type: StepTrigger
-      intersectRatio: 0.2
-    - type: CollisionWake
-      enabled: false
-    - type: Physics
-      bodyType: Dynamic
-    - type: Fixtures
-      fixtures:
-        slips:
-          shape:
-            !type:PhysShapeAabb
-            bounds: "-0.4,-0.3,0.4,0.3"
-          layer:
-          - SlipLayer
-          hard: false
-        fix1:
-          shape:
-            !type:PhysShapeAabb
-            bounds: "-0.4,-0.3,0.4,0.3"
-          density: 10
-          mask:
-          - ItemMask
-  - type: Welder #
+  - type: Welder
     fuelConsumption: 0.02 # Starlight-start
     fuelLitCost: 0.01 # Starlight-end
-    tankSafe: true
+    # Used to be slippery while lit, but worked very poorly and caused the fixtures to disappear
   - type: PointLight
-    enabled: false
-    netsync: false
-    radius: 2
     energy: 5 #FarHorizons
     color: yellow
 
 - type: entity
-  parent: [BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
+  parent: [SolutionLighter, BaseBrandedLighter, FlippoLighter] #SL Edit: added flippolighter parent
   id: DonkcoLighter
   name: Donk Co. flippo
   description: "The flippo of choice for terrible cooks. A Breaded novelty lighter made by Donk Co. Somehow edible while lit." #SL Edit: decription edit to remove 'traitor' reference
@@ -582,10 +464,9 @@
     sprite: Objects/Tools/Lighters/donkco.rsi
   - type: Item
     sprite: Objects/Tools/Lighters/donkco.rsi
-  - type: Welder #
-    fuelConsumption: 0.02 
-    fuelLitCost: 0.01 # Starlight-edit
-    tankSafe: true
+  - type: PointLight
+    energy: 5 #FarHorizons
+    color: orange
   - type: Tag
     tags:
     - DonkPocket
@@ -596,15 +477,9 @@
     - SolutionFoodDonkpocketWarm
   - type: FlavorProfile
     flavors:
-      - bread
-      - meaty
-      - cheap
-  - type: ComponentToggler
-    components:
-    - type: Edible # This shouldn't be component toggler, but doesn't work when it's not
-  - type: PointLight
-    enabled: false
-    netsync: false
-    radius: 2
-    energy: 5 #FarHorizons
-    color: orange
+    - bread
+    - meaty
+    - cheap
+  - type: Edible
+    trash:
+    - DiscountDanLighter # A prize hidden inside the donk!
