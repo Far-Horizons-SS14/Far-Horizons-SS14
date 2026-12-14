@@ -114,14 +114,7 @@ namespace Content.Client.Construction
                     var directionComp = _entityManager.ComponentFactory.GetComponent<DirectionalOverrideComponent>();
                     directionComp.DrawDepths = new(direction.DrawDepths);
                     directionComp.Offsets = new(direction.Offsets);
-
-                    // overwrite: the overlay entity can be reused and still hold the previous prototype's component
                     _entityManager.AddComponent(overlay, directionComp, overwrite: true);
-                }
-                else
-                {
-                    // Switching to a prototype without overrides: clear any leftovers
-                    _entityManager.RemoveComponent<DirectionalOverrideComponent>(overlay);
                 }
                 //FH End
             }
