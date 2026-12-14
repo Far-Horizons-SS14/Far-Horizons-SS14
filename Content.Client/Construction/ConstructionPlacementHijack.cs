@@ -1,4 +1,6 @@
 using System.Linq;
+using System.Numerics;
+using Content.Shared._FarHorizons.DirectionalOverride;
 using Content.Shared.Construction.Prototypes;
 using Robust.Client.GameObjects;
 using Robust.Client.Placement;
@@ -78,19 +80,43 @@ namespace Content.Client.Construction
                 && manager.CurrentPlacementOverlayEntity is { } overlay
                 && _entityManager.TryGetComponent<SpriteComponent>(overlay, out var overlaySprite))
             {
+                //FH Start: Ignore the directional override component offsets and fixes a bug where the loop broke
+                var overlayLayerCount = overlaySprite.AllLayers.Count();
                 var i = 0;
 
                 foreach (var layer in sprite.AllLayers)
                 {
-                    if (layer.ActualRsi?.Path == null || layer.RsiState.Name == null)
+                    if (i >= overlayLayerCount)
+                        break;
+
+                    if (!layer.Visible)
                         continue;
 
-                    _spriteSystem.LayerSetOffset((overlay, overlaySprite), i, sprite.Offset + ((SpriteComponent.Layer)layer).Offset);
+                    var hasTexture = layer.Texture != null;
+                    var hasRsiState = layer.ActualRsi?.Path != null && layer.RsiState.Name != null;
+                    if (!hasTexture && !hasRsiState)
+                        continue;
+
+                    var hasOverride = proto.HasComp<DirectionalOverrideComponent>(_entityManager.ComponentFactory);
+                    var baseOffset = hasOverride ? Vector2.Zero : sprite.Offset;
+                    _spriteSystem.SetOffset((overlay, overlaySprite), hasOverride ? sprite.Offset : Vector2.Zero);
+
+                    _spriteSystem.LayerSetOffset((overlay, overlaySprite), i, baseOffset + ((SpriteComponent.Layer)layer).Offset);
                     i++;
                 }
+                //FH End
 
                 // Fix NoRotation also being ignored.
                 overlaySprite.NoRotation = sprite.NoRotation;
+                //FH Start: DirectionalOverride now applies to the placement ghost
+                if (proto.TryComp<DirectionalOverrideComponent>(out var direction, _entityManager.ComponentFactory))
+                {
+                    var directionComp = _entityManager.ComponentFactory.GetComponent<DirectionalOverrideComponent>();
+                    directionComp.DrawDepths = new(direction.DrawDepths);
+                    directionComp.Offsets = new(direction.Offsets);
+                    _entityManager.AddComponent(overlay, directionComp, overwrite: true);
+                }
+                //FH End
             }
             // Starlight END
         }

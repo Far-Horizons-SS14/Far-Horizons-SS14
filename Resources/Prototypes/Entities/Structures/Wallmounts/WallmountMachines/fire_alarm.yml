@@ -102,6 +102,14 @@
           params:
             volume: -4
   - type: StationAiWhitelist
+  #FH-Start
+  - type: DirectionalOverride
+    offsets: 
+      North:  "0, 0"
+      South:  "0, -0.30"
+      East:   "0, -0.15"
+      West:   "0, -0.15"
+  #FH-End
 
 - type: entity
   parent: BaseWallmountMetallic
@@ -137,6 +145,15 @@
           collection: MetalGlassBreak
           params:
             volume: -4
+  #FH-Start
+  - type: DirectionalOverride
+    offsets: 
+      North:  "0, 0"
+      South:  "0, -0.30"
+      East:   "0, -0.15"
+      West:   "0, -0.15"
+  #FH-End
+
 
 - type: entity
   id: FireAlarmXeno

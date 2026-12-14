@@ -21,6 +21,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Shared._FarHorizons.DirectionalOverride;
 
 namespace Content.Client.Construction
 {
@@ -331,10 +332,22 @@ namespace Content.Client.Construction
                     _sprite.LayerSetSprite((ghost.Value, sprite), i, new SpriteSpecifier.Rsi(rsi.Path, state.StateId.Name));
                     sprite.LayerSetShader(i, "unshaded");
                     _sprite.LayerSetVisible((ghost.Value, sprite), i, true);
+            
+                    if(targetProto.HasComp<DirectionalOverrideComponent>(EntityManager.ComponentFactory)) //FH-Edit: Skip the offset parts if directional override handles offset
+                        continue;
+
                     _sprite.LayerSetOffset((ghost.Value, sprite), i, // Starlight: Fix offset not being copied
                         targetSprite.Offset + ((SpriteComponent.Layer)targetSprite[i]).Offset); // Starlight
                 }
-
+                //FH-Start: Add directional component to the ghost
+                if(targetProto.TryComp<DirectionalOverrideComponent>(out var direction, EntityManager.ComponentFactory))
+                {
+                    var directionComp = EntityManager.ComponentFactory.GetComponent<DirectionalOverrideComponent>();
+                    directionComp.DrawDepths = new(direction.DrawDepths);
+                    directionComp.Offsets = new(direction.Offsets);
+                    AddComp(ghost.Value, directionComp);
+                }
+                //FH-End
                 sprite.NoRotation = targetSprite.NoRotation; // Starlight: Fix NoRotation also being ignored.
                 Del(dummy);
             }
