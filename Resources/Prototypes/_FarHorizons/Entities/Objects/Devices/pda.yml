@@ -768,6 +768,38 @@
     borderColor: "#151524"
 
 - type: entity
+  parent: PassengerPDA
+  id: NeoSolPassengerPDA
+  suffix: NS
+  components:
+  - type: Pda
+    id: NeoSolPassengerIDCard
+
+- type: entity
+  parent: OffDutyPDA
+  id: NeoSolOffDutyPDA
+  suffix: NS
+  components:
+  - type: Pda
+    id: NeoSolOffDutyIDCard
+
+- type: entity
+  parent: UnemployedPDA
+  id: NeoSolUnemployedPDA
+  suffix: NS
+  components:
+  - type: Pda
+    id: NeoSolUnemployedIDCard
+
+- type: entity
+  parent: RefugeePDA
+  id: NeoSolRefugeePDA
+  suffix: NS
+  components:
+  - type: Pda
+    id: NeoSolRefugeeIDCard
+
+- type: entity
   parent: BaseNeoSolPDA
   id: NeoSolServiceWorkerPDA
   name: Service Worker PDA
@@ -1090,6 +1122,22 @@
 #region NeoSol Medical
 
 - type: entity
+  parent: SeniorSurgeonPDA
+  id: NeoSolSeniorSurgeonPDA
+  suffix: NS
+  components:
+  - type: Pda
+    id: NeoSolSurgeonIDCard
+
+- type: entity
+  parent: SeniorPhysicianPDA
+  id: NeoSolSeniorPhysicianPDA
+  suffix: NS
+  components:
+  - type: Pda
+    id: NeoSolSeniorPhysicianIDCard
+
+- type: entity
   parent: BaseNeoSolMedicalPDA
   id: NeoSolSurgeonPDA
   name: Surgeon PDA
@@ -1403,6 +1451,14 @@
 #region NeoSol Engineering
 
 - type: entity
+  parent: SeniorEngineerPDA
+  id: NeoSolSeniorEngineerPDA
+  suffix: NS
+  components:
+  - type: Pda
+    id: NeoSolSeniorEngineerIDCard
+
+- type: entity
   parent: BaseNeoSolPDA
   id: NeoSolTechnicalAssistantPDA
   name: Technical Assistant PDA
@@ -1459,6 +1515,14 @@
 #endregion
 
 #region NeoSol Science
+
+- type: entity
+  parent: SeniorResearcherPDA
+  id: NeoSolSeniorResearcherPDA
+  suffix: NS
+  components:
+  - type: Pda
+    id: NeoSolSeniorResearcherIDCard
 
 - type: entity
   parent: BaseNeoSolPDA

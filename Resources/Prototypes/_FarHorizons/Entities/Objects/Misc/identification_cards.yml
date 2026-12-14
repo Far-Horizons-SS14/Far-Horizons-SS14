@@ -1588,6 +1588,38 @@
 #region NeoSol Civilian/Service
 
 - type: entity
+  parent: PassengerIDCard
+  id: NeoSolPassengerIDCard
+  suffix: NS
+  components:
+  - type: PresetIdCard
+    faction: FactionSyndicate
+
+- type: entity
+  parent: OffDutyIDCard
+  id: NeoSolOffDutyIDCard
+  suffix: NS
+  components:
+  - type: PresetIdCard
+    faction: FactionSyndicate
+
+- type: entity
+  parent: UnemployedIDCard
+  id: NeoSolUnemployedIDCard
+  suffix: NS
+  components:
+  - type: PresetIdCard
+    faction: FactionSyndicate
+
+- type: entity
+  parent: RefugeeIDCard
+  id: NeoSolRefugeeIDCard
+  suffix: NS
+  components:
+  - type: PresetIdCard
+    faction: FactionSyndicate
+
+- type: entity
   parent: IDCardNeoSolStandard
   id: NeoSolAssistantIDCard
   name: Assistant ID Card 
@@ -1760,6 +1792,14 @@
 #region NeoSol Medical
 
 - type: entity
+  parent: SeniorPhysicianIDCard
+  id: NeoSolSeniorPhysicianIDCard
+  suffix: NS
+  components:
+  - type: PresetIdCard
+    faction: FactionSyndicate
+
+- type: entity
   parent: IDCardNeoSolStandard
   id: NeoSolSurgeonIDCard
   name: Surgeon ID Card
@@ -1912,6 +1952,14 @@
 #region NeoSol Engineering
 
 - type: entity
+  parent: SeniorEngineerIDCard
+  id: NeoSolSeniorEngineerIDCard
+  suffix: NS
+  components:
+  - type: PresetIdCard
+    faction: FactionSyndicate
+
+- type: entity
   parent: NeoSolAssistantIDCard
   id: NeoSolTechnicalAssistantIDCard
   name: Technical Assistant ID Card 
@@ -1956,6 +2004,14 @@
 #endregion
 
 #region NeoSol Science
+
+- type: entity
+  parent: SeniorResearcherIDCard
+  id: NeoSolSeniorResearcherIDCard
+  suffix: NS
+  components:
+  - type: PresetIdCard
+    faction: FactionSyndicate
 
 - type: entity
   parent: NeoSolAssistantIDCard

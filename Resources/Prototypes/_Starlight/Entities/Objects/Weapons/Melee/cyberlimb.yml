@@ -15,11 +15,11 @@
       map: [ "blade" ]
   - type: ItemToggleMeleeWeapon
     activatedSoundOnHit:
-     path: /Audio/Weapons/chainsaw.ogg
+     path: /Audio/Weapons/chainsaw_rev.ogg
      params:
        variation: 0.250
     activatedSoundOnHitNoDamage:
-     path: /Audio/Weapons/chainsaw.ogg
+     path: /Audio/Weapons/chainsaw_rev.ogg
      params:
        variation: 0.250
        volume: -10
@@ -46,9 +46,9 @@
   - type: BoneSaw
     speed: 1.7 
     startSound:
-      path: /Audio/Weapons/chainsawwield.ogg
+      path: /Audio/Weapons/chainsaw_pull.ogg
     endSound:
-      path: /Audio/Weapons/chainsaw.ogg
+      path: /Audio/Weapons/chainsaw_rev.ogg
   - type: SurgeryTool
   #FarHorizons End
   - type: Tag
@@ -82,7 +82,9 @@
     soundSwing:
       path: /Audio/Weapons/punchmiss.ogg
   - type: Item
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Tag
     tags:
       - CyberHandItem

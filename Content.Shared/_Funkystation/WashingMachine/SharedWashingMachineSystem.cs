@@ -1,7 +1,6 @@
 using Content.Shared.Access.Systems;
 using System.Linq;
 using Content.Shared._Funkystation.Stains.Systems;
-using Content.Shared._Starlight.Lube;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Clothing.Components;
@@ -41,7 +40,7 @@ public abstract partial class SharedWashingMachineSystem : EntitySystem
     [Dependency] private SharedStainSystem _stains = default!;
     [Dependency] private SharedCreamPieSystem _creamPie = default!; // Starlight
     [Dependency] private GlueSystem _glueSystem = default!;  // Starlight
-    [Dependency] private SharedLubedSystem _lubedSystem = default!;  // Starlight
+    [Dependency] private LubedSystem _lubedSystem = default!;  // Starlight
     [Dependency] private AccessReaderSystem _accessReader = default!; // Starlight
 
     public override void Initialize()

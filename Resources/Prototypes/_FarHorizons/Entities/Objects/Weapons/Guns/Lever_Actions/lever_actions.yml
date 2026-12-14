@@ -910,7 +910,10 @@
         offset: 7
         doAfter: 0
         allowMovement: true
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     wideAnimationRotation: -90
     attackRate: 1
@@ -1009,7 +1012,10 @@
   - type: EyeCursorOffset # removing the "moving camera" when wielding the gun
     maxOffset: 0
     pvsIncrease: 0
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     wideAnimationRotation: -90
     attackRate: 1

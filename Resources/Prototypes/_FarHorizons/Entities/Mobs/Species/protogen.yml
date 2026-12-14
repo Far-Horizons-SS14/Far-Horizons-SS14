@@ -70,7 +70,6 @@
         Shock: 1
         Heat: 1
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatHuman
       amount: 5
@@ -265,7 +264,6 @@
   - type: Injurable
     damageContainer: Biological
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatChicken
       amount: 5
@@ -404,7 +402,6 @@
   - type: StaminaDamageOnHit
     damage: 18
   - type: Butcherable
-    butcheringType: Spike
     spawned:
       - id: FoodThavenMeat
         amount: 5
@@ -582,7 +579,6 @@
         messages: [ "slime-hurt-by-water-popup" ]
         probability: 0.25
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatSlime
       amount: 5
@@ -846,7 +842,6 @@
       thermalRegulationTemperatureThreshold: 2
     - type: Perishable
     - type: Butcherable
-      butcheringType: Spike
       spawned:
         - id: FoodMeat
           amount: 5
@@ -949,7 +944,6 @@
     prototype: ProtoResomi
     requiredLegs: 2
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatChicken
       amount: 3
@@ -1152,7 +1146,6 @@
     prototype: ProtoReptile
     requiredLegs: 2
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatLizard
       amount: 5
@@ -1262,7 +1255,6 @@
   - type: ZombieAccentOverride
     accent: zombieMoth
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeat
       amount: 5
@@ -1399,7 +1391,6 @@
     sprite: _FarHorizons/Mobs/Species/Proto-Humie/parts.rsi
     state: full
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatHuman
       amount: 5
@@ -1479,7 +1470,6 @@
       45: 0.7
       60: 0.5
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatHuman
       amount: 3
@@ -1709,7 +1699,6 @@
       Burn:
         sprite: Mobs/Effects/burn_damage.rsi
   - type: Butcherable
-    butcheringType: Spike
     spawned:
       - id: FoodMeatPlant
         amount: 5
@@ -1814,7 +1803,6 @@
 # - type: CycloriteVision --FH Edit Comments out teal-cyan color filter--
   - type: NightVision
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatHuman
       amount: 10
@@ -2069,7 +2057,6 @@
               sprite: _Starlight/Mobs/Species/Avali/displacement.rsi
               state: gloves
     - type: Butcherable
-      butcheringType: Spike
       spawned:
         - id: FoodMeatChicken
           amount: 3
@@ -2188,7 +2175,6 @@
     - SiliconEmotesFH 
     - Protogen
   - type: Butcherable
-    butcheringType: Spike
     spawned:
       - id: FoodMeatSpider
         amount: 5

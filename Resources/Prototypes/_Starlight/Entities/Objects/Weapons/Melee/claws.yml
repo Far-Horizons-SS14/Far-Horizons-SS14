@@ -3,7 +3,9 @@
   id: BaseClaws
   abstract: true
   components:
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: MeleeWeapon
     wideAnimationRotation: 90
     soundHit:
@@ -21,9 +23,6 @@
   - type: Utensil
     types:
       - Knife
-  - type: Tool
-    qualities:
-    - Slicing
 
 - type: entity
   name: advanced claws

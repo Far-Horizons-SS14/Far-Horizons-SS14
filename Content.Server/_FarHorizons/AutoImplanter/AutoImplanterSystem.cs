@@ -21,7 +21,7 @@ public sealed partial class AutoImplanterSystem : EntitySystem
             !TryComp<ImplanterComponent>(args.Entity, out var comp))
             return;
 
-        _implanter.Implant(ent, ent, args.Entity, comp);
+        _implanter.Implant(ent, ent, (args.Entity, comp));
         QueueDel(args.Entity);
     }
 

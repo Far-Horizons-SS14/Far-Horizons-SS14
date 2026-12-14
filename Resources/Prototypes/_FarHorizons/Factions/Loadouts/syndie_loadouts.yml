@@ -1628,6 +1628,46 @@
 
 # region PDA
 
+# Civilian
+- type: loadout
+  id: AssistantPDASyndi
+  equipment:
+    id: NeoSolAssistantPDA
+
+- type: loadout
+  id: PassengerPDASyndi
+  equipment:
+    id: NeoSolPassengerPDA
+
+- type: loadout
+  id: OffDutyPDASyndi
+  equipment:
+    id: NeoSolOffDutyPDA
+
+- type: loadout
+  id: UnemployedPDASyndi
+  equipment:
+    id: NeoSolUnemployedPDA
+
+- type: loadout
+  id: RefugeePDASyndi
+  equipment:
+    id: NeoSolRefugeePDA
+
+# Engineering
+- type: loadout
+  id: StationEngineerPDASyndi
+  equipment:
+    id: NeoSolEngineerPDA
+
+- type: loadout
+  id: SeniorEngineerPDASyndi
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorEngineering
+  equipment:
+    id: NeoSolSeniorEngineerPDA
+
 # Medical
 - type: loadout
   id: SurgeonPDASyndi
@@ -1640,7 +1680,7 @@
   - !type:GroupLoadoutEffect
     proto: SeniorPhysician
   equipment:
-    id: SeniorSurgeonPDA
+    id: NeoSolSeniorSurgeonPDA
 
 - type: loadout
   id: MedicalDoctorPDASyndi
@@ -1653,7 +1693,7 @@
   - !type:GroupLoadoutEffect
     proto: SeniorPhysician
   equipment:
-    id: SeniorPhysicianPDA
+    id: NeoSolSeniorPhysicianPDA
 
 # Science
 
@@ -1668,7 +1708,7 @@
   - !type:GroupLoadoutEffect
     proto: SeniorResearcher
   equipment:
-    id: SeniorResearcherPDA
+    id: NeoSolSeniorResearcherPDA
 
 #region Weapons
 

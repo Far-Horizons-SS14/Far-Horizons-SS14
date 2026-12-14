@@ -562,7 +562,7 @@ namespace Content.Server.Preferences.Managers
                 {
                     PrefsLoaded = true,
                     Prefs = new PlayerPreferences(
-                        new[] { new KeyValuePair<int, HumanoidCharacterProfile>(0, HumanoidCharacterProfile.Random()) },
+                        new[] { new KeyValuePair<int, HumanoidCharacterProfile>(0, HumanoidCharacterProfile.Random().AsEnabled()) }, // Far Horizons - set AsEnabled so that the new profile works for tests
                         Color.Transparent, [], 
                         new Dictionary<(ProtoId<FactionPrototype>, ProtoId<JobPrototype>), JobPriority>{{ _factions.GetDefaultWithJob(), JobPriority.High }}) // Far Horizons
                 };

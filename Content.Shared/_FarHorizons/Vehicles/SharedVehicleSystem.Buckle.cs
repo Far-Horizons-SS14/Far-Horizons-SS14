@@ -37,7 +37,7 @@ public abstract partial class SharedVehicleSystem
         foreach(var held in _handsSystem.EnumerateHeld(args.Buckle.Owner))
         {
             if(TryComp<WieldableComponent>(held, out var wieldComp))
-                _wield.TryUnwield(held, wieldComp, args.Buckle.Owner);
+                _wield.TryUnwield((held, wieldComp), args.Buckle.Owner);
         }
         _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
     }

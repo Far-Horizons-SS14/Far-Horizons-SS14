@@ -240,7 +240,10 @@
       Animal:
         knockback: 0
         staminaMultiplier: 0
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     wideAnimationRotation: -90
     attackRate: 1.5
@@ -367,7 +370,10 @@
       Animal:
         knockback: 0
         staminaMultiplier: 0
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    speedModifier: 0.5 # It's a bayonet
   - type: MeleeWeapon
     wideAnimationRotation: -90
     attackRate: 1.5
