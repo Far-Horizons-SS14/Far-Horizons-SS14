@@ -13,6 +13,7 @@ public abstract partial class SharedStarSystemMapSystem
     public const float ORBIT_SPACING_FACTOR = 1.4f;
     public const float ORBIT_SECTOR_ARC = MathF.PI / 6f; // 30 degrees
     public const float ORBIT_JITTER_PERCENT = 0.5f;
+    private const float MAX_ORBIT_GAP = BASE_ORBIT_DISTANCE * 2f; // Cap gap between planets at 2000 for more reasonable travel gameplay (note: this is the best case scenario when 2 planets are aligned, actual distances will be larger in most cases)
 
     public PlanetarySystem? MakePlanetarySystem(Entity<StarSystemMapComponent> ent)
     {
@@ -55,9 +56,9 @@ public abstract partial class SharedStarSystemMapSystem
             if (orbit.Type == OrbitType.Belt &&
                 starProto.AsteroidBelts.Any())
             {
-                var currentDist = SlotDistance(slotId, star, 100f);
-                var prevDist = SlotDistance(slotId - 1, star, 100f);
-                var nextDist = SlotDistance(slotId + 1, star, 100f);
+                var currentDist = SlotDistance(slotId, star, 50f);
+                var prevDist = SlotDistance(slotId - 1, star, 50f);
+                var nextDist = SlotDistance(slotId + 1, star, 50f);
 
                 var innerHalf = (currentDist - prevDist) * 0.5f * 0.75f;
                 var outerHalf = (nextDist - currentDist) * 0.5f * 0.75f;
@@ -159,14 +160,27 @@ public abstract partial class SharedStarSystemMapSystem
 
     private static float SlotDistance(int slotId, Star star, float mass)
     {
-        var spacing = MathF.Pow(ORBIT_SPACING_FACTOR, slotId);
-
         var starRadiusPx = star.Radius * Star.NAV_PIXEL_SIZE;
         var planetRadiusPx = Planet.GetRadius(mass) * Planet.NAV_PIXEL_SIZE;
 
         var minClearance = starRadiusPx + planetRadiusPx + MIN_STAR_PADDING;
 
-        return minClearance + (BASE_ORBIT_DISTANCE * spacing);
+        return minClearance + OrbitOffset(slotId);
+    }
+
+    private static float OrbitOffset(int slotId)
+    {
+        var offset = BASE_ORBIT_DISTANCE;
+        var previous = BASE_ORBIT_DISTANCE;
+
+        for (var i = 1; i <= slotId; i++)
+        {
+            var current = BASE_ORBIT_DISTANCE * MathF.Pow(ORBIT_SPACING_FACTOR, i);
+            offset += MathF.Min(current - previous, MAX_ORBIT_GAP);
+            previous = current;
+        }
+
+        return offset;
     }
 
     private List<Planet> GenerateMoons(System.Random rand,
