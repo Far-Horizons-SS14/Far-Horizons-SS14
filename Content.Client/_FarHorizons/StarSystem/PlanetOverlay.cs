@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Numerics;
 using Content.Client.Parallax;
 using Content.Shared._FarHorizons.StarSystem;
@@ -11,11 +10,17 @@ namespace Content.Client._FarHorizons.StarSystem;
 
 public sealed class PlanetOverlay : Overlay
 {
+    private const float CullDistanceScale = 10f;
+
     private readonly IEntityManager _entMan;
     private readonly IPrototypeManager _protoMan;
+    private readonly Dictionary<Planet, ShaderInstance?> _shaderCache = new();
+
+    private object? _cachedSystem; // The star system the cache was built for
     private Planet? _planet = null; // This isn't no man's sky and I work under an assumption only one planet is visible on screen
-    private ShaderInstance? _shaderInstance = null;
+    private Star? _star = null;
     private Vector2 _starOffset = Vector2.Zero;
+
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
 
     public PlanetOverlay(IEntityManager entMan, IPrototypeManager protoMan)
@@ -28,49 +33,82 @@ public sealed class PlanetOverlay : Overlay
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
         if (!_entMan.TryGetComponent<StarSystemMapComponent>(args.MapUid, out var starSystem) ||
-            starSystem.StarSystem == null ||
-            !starSystem.StarSystem.Planets.Any())
+            starSystem.StarSystem == null)
         {
-            _planet = null;
-            _shaderInstance = null;
-            _starOffset = Vector2.Zero;
             return false;
         }
 
+        if (!ReferenceEquals(_cachedSystem, starSystem.StarSystem) || _starOffset != starSystem.StarOffset)
+        {
+            ResetShader();
+            _cachedSystem = starSystem.StarSystem;
+        }
+
+        _star = starSystem.StarSystem.Star;
         _starOffset = starSystem.StarOffset;
+        _planet = null;
+
         var viewportCenter = args.WorldAABB.Center;
-        var closestPlanet = starSystem.StarSystem.Planets.OrderBy(p => (viewportCenter - (p.Position + _starOffset)).Length()).First();
+        var closestDistance = float.MaxValue;
 
-        if (closestPlanet == _planet)
-            return true;
+        foreach (var planet in starSystem.StarSystem.Planets)
+        {
+            var distance = (viewportCenter - (planet.Position + _starOffset)).LengthSquared();
+            if (distance >= closestDistance)
+                continue;
 
-        if (!_protoMan.TryIndex<ShaderPrototype>(closestPlanet.Shader, out var shader))
-            return false;
-        
-        _shaderInstance = SetupPlanetShader(closestPlanet, starSystem.StarSystem.Star);
-        if (_shaderInstance == null) return false;
+            closestDistance = distance;
+            _planet = planet;
+        }
 
-        _planet = closestPlanet;
-        
-        return true;
+        return _planet != null;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (_shaderInstance == null)
+        if (_planet == null || _star == null)
             return;
-        
-        var handle = args.WorldHandle;
-        var viewportBounds = args.WorldAABB;
-        _shaderInstance.SetParameter("viewportMin", viewportBounds.BottomLeft);
-        _shaderInstance.SetParameter("viewportSize", viewportBounds.Size);
 
-        handle.UseShader(_shaderInstance);
-        handle.DrawRect(viewportBounds, Color.White);
-        handle.UseShader(null);
+        DrawBody(args, _planet, _planet.Position + _starOffset, _star);
+        args.WorldHandle.UseShader(null);
     }
 
-    private ShaderInstance? SetupPlanetShader(Planet planet, Star star)
+    private void DrawBody(in OverlayDrawArgs args, Planet body, Vector2 worldPos, Star star)
+    {
+        if (IsOnScreen(body, worldPos, args.WorldAABB) && GetShader(body, worldPos, star) is { } shader)
+        {
+            var viewportBounds = args.WorldAABB;
+            shader.SetParameter("viewportMin", viewportBounds.BottomLeft);
+            shader.SetParameter("viewportSize", viewportBounds.Size);
+
+            args.WorldHandle.UseShader(shader);
+            args.WorldHandle.DrawRect(viewportBounds, Color.White);
+        }
+
+        foreach (var moon in body.Moons)
+        {
+            DrawBody(args, moon, worldPos + moon.Position, star);
+        }
+    }
+
+    private static bool IsOnScreen(Planet body, Vector2 worldPos, Box2 viewport)
+    {
+        var extent = body.Radius * Planet.NAV_PIXEL_SIZE;
+        var allowedDistance = (Vector2.Distance(viewport.Center, viewport.TopRight) + extent) * CullDistanceScale;
+        return Vector2.DistanceSquared(worldPos, viewport.Center) <= allowedDistance * allowedDistance;
+    }
+
+    private ShaderInstance? GetShader(Planet body, Vector2 worldPos, Star star)
+    {
+        if (_shaderCache.TryGetValue(body, out var shader))
+            return shader;
+
+        shader = SetupPlanetShader(body, worldPos, star);
+        _shaderCache.Add(body, shader);
+        return shader;
+    }
+
+    private ShaderInstance? SetupPlanetShader(Planet planet, Vector2 worldPos, Star star)
     {
         if (!_protoMan.TryIndex<ShaderPrototype>(planet.Shader, out var shaderProto) ||
             !_protoMan.TryIndex(planet.Palette, out var palette))
@@ -79,10 +117,11 @@ public sealed class PlanetOverlay : Overlay
         var shader = shaderProto.InstanceUnique();
 
         // Planet physical info
-        var pos = planet.Position + _starOffset;
-        shader.SetParameter("planetPos", pos);
+        shader.SetParameter("planetPos", worldPos);
         shader.SetParameter("planetRadius", planet.Radius);
         shader.SetParameter("rotationAngle", planet.Rotation);
+        shader.SetParameter("parallaxFactor", planet.ParallaxFactor);
+        shader.SetParameter("planetaryRadiusFactor", planet.VisualRadiusFactor);
 
         // Colors
         // What colors do is up to shader
@@ -99,9 +138,8 @@ public sealed class PlanetOverlay : Overlay
         shader.SetParameter("saturationShift", planet.SaturationShift);
 
         // Star info
-        var starPos = star.Position + _starOffset;
-        var starColor = new Vector3(star!.Color.R, star!.Color.G, star!.Color.B);
-        shader.SetParameter("starPos", starPos);
+        shader.SetParameter("starPos", star.Position + _starOffset);
+        var starColor = new Vector3(star.Color.R, star.Color.G, star.Color.B);
         shader.SetParameter("starColor", starColor);
         shader.SetParameter("starLuminosity", star.Luminocity);
 
@@ -164,7 +202,8 @@ public sealed class PlanetOverlay : Overlay
             shader.SetParameter("ringsColor2", ringsColor2);
             var ringsColor3 = new Vector3(planet.Rings.Color3.R, planet.Rings.Color3.G, planet.Rings.Color3.B);
             shader.SetParameter("ringsColor3", ringsColor3);
-        } else
+        }
+        else
         {
             shader.SetParameter("hasRings", false);
         }
@@ -189,7 +228,18 @@ public sealed class PlanetOverlay : Overlay
 
     public void ResetShader()
     {
+        foreach (var shader in _shaderCache.Values)
+            shader?.Dispose();
+
+        _shaderCache.Clear();
+        _cachedSystem = null;
         _planet = null;
-        _shaderInstance = null;
+        _star = null;
+    }
+
+    protected override void DisposeBehavior()
+    {
+        ResetShader();
+        base.DisposeBehavior();
     }
 }

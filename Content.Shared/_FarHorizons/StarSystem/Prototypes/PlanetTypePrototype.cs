@@ -19,6 +19,10 @@ public sealed partial class PlanetTypePrototype : IPrototype
     [DataField(required: true)] public List<ProtoId<PlanetaryRingsTypePrototype>> Rings = default!;
     [DataField] public PlanetCustomValueRanges CustomData = new PlanetCustomValueRanges();
     [DataField] public int BasePrettiness = -100;
+    [DataField] public float ParallaxFactor = 0.05f;
+    [DataField] public float VisualRadiusFactor = 1f;
+    [DataField] public int MaxMoons = 0;
+    [DataField] public List<ProtoId<PlanetTypePrototype>> MoonTypes = new();
 }
 
 public enum OrbitType

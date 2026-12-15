@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Numerics;
 using Content.Shared._FarHorizons.StarSystem.Prototypes;
 using Robust.Shared.Prototypes;
@@ -22,6 +23,9 @@ public sealed partial class Planet
     [ViewVariables] public PlanetCustomValues CustomData;
     [ViewVariables] public PlanetaryRings? Rings;
     [ViewVariables] public int BasePrettiness;
+    [ViewVariables] public float ParallaxFactor;
+    [ViewVariables] public float VisualRadiusFactor;
+    [ViewVariables] public List<Planet> Moons;
 
     public const float NAV_PIXEL_SIZE = 10;
     public const float MAP_PIXEL_SIZE = 10;
@@ -39,7 +43,10 @@ public sealed partial class Planet
                   float saturationShift,
                   PlanetCustomValues customData,
                   PlanetaryRings? rings = null,
-                  int basePrettiness = -100)
+                  int basePrettiness = -100,
+                  float parallaxFactor = 0.05f,
+                  float radiusFactor = 1f,
+                  List<Planet>? moons = null)
     {
         Position = position;
         Name = name;
@@ -55,9 +62,12 @@ public sealed partial class Planet
         CustomData = customData;
         Rings = rings;
         BasePrettiness = basePrettiness;
+        ParallaxFactor = parallaxFactor;
+        VisualRadiusFactor = radiusFactor;
+        Moons = moons ?? new List<Planet>();
     }
 
-    public static float GetRadius(float mass) => 
+    public static float GetRadius(float mass) =>
         mass switch
         {
             <= 2f => (float)Math.Pow(mass, 0.28f), // rocky planets
@@ -77,6 +87,14 @@ public sealed partial class Planet
         
         if (Liquid != null)
             prettiness += 10;
+        
+        if (Moons.Count > 0)
+        {
+            var closestMoon = Moons.Last();
+            var moonPrettiness = closestMoon.GetPettiness();
+            if (moonPrettiness > prettiness)
+                return moonPrettiness;
+        }
 
         return prettiness;
     }
@@ -87,8 +105,22 @@ public sealed partial class Planet
 
         var radius = (Radius * NAV_PIXEL_SIZE) + spacing;
 
-        var x = Position.X + (radius * MathF.Cos(angle));
-        var y = Position.Y + (radius * MathF.Sin(angle));
+        var basePosition = Position;
+
+        if (Moons.Count > 0)
+        {
+            var closestMoon = Moons.Last();
+            var moonPrettiness = closestMoon.GetPettiness();
+
+            if (moonPrettiness >= BasePrettiness)
+            {
+                basePosition += closestMoon.Position;
+                radius = (closestMoon.Radius * NAV_PIXEL_SIZE) + spacing;
+            }
+        }
+
+        var x = basePosition.X + (radius * MathF.Cos(angle));
+        var y = basePosition.Y + (radius * MathF.Sin(angle));
 
         return new Vector2(x, y);
     }

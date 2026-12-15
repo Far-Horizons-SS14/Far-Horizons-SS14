@@ -54,6 +54,13 @@ public partial class ShuttleNavControl
             var planetPos = Vector2.Transform(planet.Position + starSystem.StarOffset, worldToView);
             var planetRadius = Planet.NAV_PIXEL_SIZE * planet.Radius * viewScale;
             handle.DrawCircle(planetPos, planetRadius, Color.Gray.WithAlpha(0.5f));
+
+            foreach (var moon in planet.Moons)
+            {
+                var moonPos = Vector2.Transform(moon.Position + planet.Position + starSystem.StarOffset, worldToView);
+                var moonRadius = Planet.NAV_PIXEL_SIZE * moon.Radius * viewScale;
+                handle.DrawCircle(moonPos, moonRadius, Color.LightGray.WithAlpha(0.5f));
+            }
         }
     }
 }
