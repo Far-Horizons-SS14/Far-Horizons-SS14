@@ -1,4 +1,5 @@
 using Robust.Shared.GameStates;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._FarHorizons.AlertLevelAccess;
 
@@ -19,4 +20,15 @@ public sealed partial class AlertLevelAccessComponent : Component
     /// </summary>
     [DataField]
     public string? ContainerAlertLevelsProvider;
+
+    [Serializable, NetSerializable]
+    public sealed class WriteToTargetAlertLevelAccessIdMessage : BoundUserInterfaceMessage
+    {
+        public readonly List<string> AlertList;
+
+        public WriteToTargetAlertLevelAccessIdMessage(List<string> alertList)
+        {
+            AlertList = alertList;
+        }
+    }
 }

@@ -60,19 +60,6 @@ public sealed partial class AccessOverriderComponent : Component
             AccessList = accessList;
         }
     }
-
-    //FH start
-    [Serializable, NetSerializable]
-    public sealed class WriteToTargetAlertLevelAccessIdMessage : BoundUserInterfaceMessage
-    {
-        public readonly List<string> AlertList;
-
-        public WriteToTargetAlertLevelAccessIdMessage(List<string> alertList)
-        {
-            AlertList = alertList;
-        }
-    }
-    //FH end
     
     // Starlight-edit: Start
     [Serializable, NetSerializable]

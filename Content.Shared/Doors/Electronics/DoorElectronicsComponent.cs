@@ -43,6 +43,10 @@ public sealed class DoorElectronicsConfigurationState : BoundUserInterfaceState
         AccessGroups = accessGroups;
         PressedAccessList = pressedAccessList;
         // Starlight End
+        //FH start
+        Alertlevels = alertLevels;
+        CurrentAlertAccess = currentAlertAccess;
+        //FH end
     }
 }
 

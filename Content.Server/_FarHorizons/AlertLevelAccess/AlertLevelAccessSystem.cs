@@ -1,10 +1,15 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.AlertLevel;
+using Content.Server.Doors.Electronics;
+using Content.Server.Popups;
 using Content.Shared._FarHorizons.AlertLevelAccess;
 using Content.Shared.Doors.Components;
+using Content.Shared.Doors.Electronics;
 using Content.Shared.Doors.Systems;
+using Content.Shared.Interaction;
 using Robust.Shared.Containers;
+using static Content.Shared._FarHorizons.AlertLevelAccess.AlertLevelAccessComponent;
 
 namespace Content.Server._FarHorizons.AlertLevelAccess;
 
@@ -12,11 +17,16 @@ public sealed partial class AlertLevelAccessSystem : EntitySystem
 {
     [Dependency] private SharedAirlockSystem _airlocks = default!;
     [Dependency] private SharedContainerSystem _containerSystem = default!;
+    [Dependency] private DoorElectronicsSystem _doorElectronicsSystem = default!;
+    [Dependency] private SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertChanged);
+
+        Subs.BuiEvents<DoorElectronicsComponent>(DoorElectronicsConfigurationUiKey.Key, subs => subs.Event<WriteToTargetAlertLevelAccessIdMessage>(OnWriteToTargetAlertLevelAccessIdMessage));
     }
 
 
@@ -67,5 +77,37 @@ public sealed partial class AlertLevelAccessSystem : EntitySystem
         return (uid, comp); // no valid providers in container
     }
 
+    private void OnWriteToTargetAlertLevelAccessIdMessage(EntityUid uid, DoorElectronicsComponent component, WriteToTargetAlertLevelAccessIdMessage args)
+    {
+        if (args.Actor is not { Valid: true } player)
+            return;
 
+        TryWriteToTargetAlertLevelAccessId(uid, args.AlertList, player);
+
+        _doorElectronicsSystem.UpdateUserInterface(uid, component);
+    }
+
+    private void TryWriteToTargetAlertLevelAccessId(EntityUid uid,
+        List<string> newAlertList,
+        EntityUid player)
+    {
+        if (!_interactionSystem.InRangeUnobstructed(player, uid))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("access-overrider-out-of-range"), player, player);
+
+            return;
+        }
+
+        if (!TryComp<AlertLevelAccessComponent>(uid, out var alertaccesscomp))
+            return;
+
+        var primaryalert = GetAlertLevelsProvider(uid, alertaccesscomp);
+        var oldAlerts = primaryalert.Comp.AlertLevels;
+
+        if (oldAlerts.SequenceEqual(newAlertList))
+            return;
+
+        //no need to be fancy, just set the component
+        primaryalert.Comp.AlertLevels = newAlertList;
+    }
 }

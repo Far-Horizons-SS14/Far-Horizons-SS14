@@ -1,8 +1,11 @@
+using Content.Shared._FarHorizons.AlertLevelAccess;
 using Content.Shared.Access;
 using Content.Shared.Doors.Electronics;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
 using Robust.Shared.Prototypes;
+using static Content.Shared._FarHorizons.AlertLevelAccess.AlertLevelAccessComponent;
+using static Content.Shared.Access.Components.AccessOverriderComponent;
 
 namespace Content.Client.Doors.Electronics;
 
@@ -24,6 +27,7 @@ public sealed class DoorElectronicsBoundUserInterface : BoundUserInterface
             _window.Title = meta.EntityName;
         // Reset();
         // Starlight edit End
+        _window.OnSubmitAlert += SubmitAlertData; //FH
     }
 
     public override void OnProtoReload(PrototypesReloadedEventArgs args)
@@ -35,7 +39,7 @@ public sealed class DoorElectronicsBoundUserInterface : BoundUserInterface
 
         // Starlight edit Start
         if (State is DoorElectronicsConfigurationState cast)
-            _window?.UpdateState(cast.AccessList, cast.AccessGroups);
+            _window?.UpdateState(cast.AccessList, cast.AccessGroups, cast.Alertlevels); //FH
         // Starlight edit End
     }
 
@@ -46,11 +50,13 @@ public sealed class DoorElectronicsBoundUserInterface : BoundUserInterface
         if (state is not DoorElectronicsConfigurationState cast)
             return;
         // Starlight End
-        _window?.UpdateState(cast.AccessList, cast.AccessGroups, cast.PressedAccessList); // Starlight edit
+        _window?.UpdateState(cast.AccessList, cast.AccessGroups, cast.Alertlevels, cast.CurrentAlertAccess, cast.PressedAccessList); // Starlight edit - FH edit
     }
 
     public void UpdateConfiguration(List<ProtoId<AccessLevelPrototype>> newAccessList)
     {
         SendMessage(new DoorElectronicsUpdateConfigurationMessage(newAccessList));
     }
+
+    public void SubmitAlertData(List<string> newAlertList) => SendMessage(new WriteToTargetAlertLevelAccessIdMessage(newAlertList)); //FH
 }
