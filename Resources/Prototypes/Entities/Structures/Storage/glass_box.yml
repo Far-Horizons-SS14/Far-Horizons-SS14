@@ -27,23 +27,72 @@
     delay: 4
 
 - type: entity
-  parent: [BaseGlassBox, BaseItemCabinetGlass]
+  parent: BaseGlassBox # Far Horizons - don't inherit from BaseItemCabinetGlass, because we don't want the default fill-sprite behavior
   id: GlassBox
   name: glass box
   description: A sturdy showcase for an expensive exhibit.
-  abstract: true # TODO: Temporarily abstract. Remove it after item scaling in cabinets is implemented.
   components:
   - type: Sprite
+    drawdepth: WallMountedItems
     layers:
+# Far Horizons start - we move the drawing of the base to a separate visualizer entity, so we can draw the item on top of it, and don't just draw the laser
     - state: base
-    - state: caplaser # TODO: Remove it after item scaling in cabinets is implemented.
-      map: ["enum.ItemCabinetVisuals.Layer"]
-      visible: false
+      color: "#FFFFFF00" # Preserve the base's click map without drawing over the displayed item.
+#    - state: caplaser # TODO: Remove it after item scaling in cabinets is implemented.
+#      map: ["enum.ItemCabinetVisuals.Layer"]
+#      visible: false
+# Far Horizons end
     - state: glass
       map: ["enum.OpenableVisuals.Layer"]
     - state: locked
       shader: unshaded
       map: ["enum.LockVisualLayers.Lock"]
+# Far Horizons start - we don't want to inherit from BaseItemCabinetGlass, because we don't want the default fill-sprite behavior, so we need to reapply a lot from there.
+  - type: DisplayItemSlot
+    background: GlassBoxBackground
+    slot: ItemCabinet
+    itemOffset: 0,0.125
+    itemMaxSize: 0.625
+  - type: ItemCabinet
+  - type: Openable
+    openOnActivate: true
+    closeable: true
+    sound:
+      path: /Audio/Machines/machine_switch.ogg
+    closeSound:
+      path: /Audio/Machines/machine_switch.ogg
+  - type: GenericVisualizer
+    visuals:
+      enum.OpenableVisuals.Opened:
+        enum.OpenableVisuals.Layer:
+          True: { state: glass-up }
+          False: { state: glass }
+  - type: ItemSlots
+    slots:
+      ItemCabinet:
+        ejectOnInteract: true
+        swap: false
+        whitelist:
+          components:
+          - Item
+        insertSound: /Audio/Machines/machine_switch.ogg
+        ejectSound: /Audio/Machines/machine_switch.ogg
+  - type: ContainerContainer
+    containers:
+      ItemCabinet: !type:ContainerSlot
+        showEnts: true
+        occludes: false
+      board: !type:Container
+  - type: ContainerFill
+    containers:
+      board: [DoorElectronics]
+  - type: Construction
+    graph: GlassBox
+    node: glassBox
+    containers:
+    - board
+  - type: Appearance
+# Far Horizons end
   - type: Fixtures
     fixtures:
       fix1:
@@ -58,6 +107,7 @@
         - MidImpassable
         - BulletImpassable
   - type: AccessReader
+    containerAccessProvider: board # Far Horizons - use a door electronics board as part of the build graph.
   - type: Repairable
     fuelCost: 15
     doAfterDelay: 5
@@ -109,17 +159,22 @@
   components:
   - type: AccessReader
     access: [["Captain"]]
-  - type: Construction
-    graph: GlassBox
-    node: glassBox
-  - type: ItemSlots
-    slots:
-      ItemCabinet:
-        ejectOnInteract: true
-        whitelist:
-          tags:
-          - WeaponAntiqueLaser
-        ejectSound: /Audio/Machines/machine_switch.ogg
+# Far Horizons start - we don't construct this one directly anymore, but rather the parent glass box, and it's no longer limited to just the antique laser. We also now use door electronics to control the access here.
+#  - type: Construction
+#    graph: GlassBox
+#    node: glassBox
+#  - type: ItemSlots
+#    slots:
+#      ItemCabinet:
+#        ejectOnInteract: true
+#        whitelist:
+#          tags:
+#          - WeaponAntiqueLaser
+#        ejectSound: /Audio/Machines/machine_switch.ogg
+  - type: ContainerFill
+    containers:
+      board: [DoorElectronicsCaptain]
+# Far Horizons end
 
 - type: entity
   parent: GlassBoxLaser
@@ -138,6 +193,7 @@
   components:
   - type: ContainerFill
     containers:
+      board: [DoorElectronicsCaptain]
       ItemCabinet:
       - WeaponAntiqueLaser
 
@@ -145,6 +201,18 @@
   parent: [GlassBoxLaserFilled, GlassBoxLaserOpen]
   id: GlassBoxLaserFilledOpen
   suffix: AntiqueLaser, Filled, Open
+
+# Far Horizons start - this is a big chunk of the trick as to how we display items in the box. We actually spawn a separate entity that is the base/background for the box
+- type: entity
+  id: GlassBoxBackground
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/glassbox.rsi
+    state: base
+    drawdepth: Objects
+    noRot: true
+# Far Horizons end
 
 - type: entity
   parent: BaseGlassBox
@@ -170,6 +238,9 @@
         !type:DamageTrigger
         damage: 100
       behaviors:
+# Far Horizons start - don't delete contents on destruction
+      - !type:EmptyAllContainersBehaviour
+# Far Horizons end
       - !type:PlaySoundBehavior
         sound:
           collection: WoodDestroy
@@ -201,6 +272,9 @@
         !type:DamageTrigger
         damage: 100
       behaviors:
+# Far Horizons start - don't delete contents on destruction
+      - !type:EmptyAllContainersBehaviour
+# Far Horizons end
       - !type:PlaySoundBehavior
         sound:
           collection: WoodDestroy
