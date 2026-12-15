@@ -3,9 +3,10 @@
   id: BaseClaws
   abstract: true
   components:
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: MeleeWeapon
-    mustBeEquippedToUse: true
     wideAnimationRotation: 90
     soundHit:
       collection: AlienClaw
@@ -22,15 +23,6 @@
   - type: Utensil
     types:
       - Knife
-  - type: Tool
-    qualities:
-    - Slicing
-  - type: Clothing
-    slots: [gloves]
-    equipSound:
-      collection: ClawsUnsheathe # Placeholder
-    unequipSound:
-      collection: ClawsSheathe # Placeholder
 
 - type: entity
   name: advanced claws

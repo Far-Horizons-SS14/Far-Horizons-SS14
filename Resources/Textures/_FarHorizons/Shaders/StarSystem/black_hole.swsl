@@ -39,19 +39,14 @@ const highp float BH_B_CRIT  = 5.19615;
 const highp float BH_INV_B_CRIT = 0.19245;
 const highp float BH_TWO_PI  = 6.28318530;
 const highp float BH_PI      = 3.14159265;
-const highp float BH_SIN_E = sin(BH_ELEVATION);
-const highp float BH_COS_E = cos(BH_ELEVATION);
 const highp float BH_CH = cos(BH_H);
 const highp float BH_SH = sin(BH_H);
 const highp float BH_CH2 = cos(BH_H * 0.5);
 const highp float BH_SH2 = sin(BH_H * 0.5);
-const highp float BH_TILT_C = cos(BH_TILT);
-const highp float BH_TILT_S = sin(BH_TILT);
 const highp float BH_U_OUT = 1.0 / (BH_DISK_OUTER * BH_B_CRIT);
 
 const highp float BH_CULL_RADIUS = 2.15;
 const highp float BH_CULL_HALF_W = BH_DISK_OUTER * 1.05;
-const highp float BH_CULL_HALF_H = BH_DISK_OUTER * BH_SIN_E + 0.4;
 
 // Separate noise functions from shader_utils because I hate myself apparently
 highp float bh_hash(highp vec2 p) {
@@ -119,6 +114,19 @@ highp vec3 bh_tint(highp float rdn) {
 
 void fragment() {
     highp vec2 cameraCenter = viewportMin + (viewportSize * 0.5);
+
+    highp vec2 screenDelta = (cameraCenter - starWorldPos) * parallaxFactor;
+    highp vec2 view = clamp(screenDelta / (viewportSize * 0.5), -1.0, 1.0);
+
+    highp float elevation = BH_ELEVATION + view.y * 0.15;
+    highp float tilt = BH_TILT + view.x * 0.2;
+
+    highp float BH_SIN_E = sin(elevation);
+    highp float BH_COS_E = cos(elevation);
+    highp float BH_TILT_C = cos(tilt);
+    highp float BH_TILT_S = sin(tilt);
+    highp float BH_CULL_HALF_H = BH_DISK_OUTER * BH_SIN_E + 0.4;
+
     highp vec2 parallaxedPos = starWorldPos + (cameraCenter - starWorldPos) * (1.0 - parallaxFactor);
 
     highp vec2 pixelWorldPos = viewportMin + (UV * viewportSize);
@@ -206,7 +214,7 @@ void fragment() {
                 highp float beta = inversesqrt(rM);
                 highp float beam = sqrt(1.0 - beta * beta) / max(1.0 - beta * dot(vd, toCam), 0.1);
 
-                highp float ang = atan(dirA.z, dirA.x) / BH_TWO_PI + 0.5;
+                highp float ang = atan(dirA.z, dirA.x) / BH_TWO_PI + 0.5 + view.x * 0.1;
                 highp float I = bh_disk(rdn, ang) * beam;
 
                 highp float sy = rM * dot(dirA, ey);

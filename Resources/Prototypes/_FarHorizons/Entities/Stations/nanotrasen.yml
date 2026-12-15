@@ -1,0 +1,27 @@
+# Multisation version of a base station. 
+- type: entity
+  id: StandardNanotrasenStationMultistation
+  parent:
+    - BaseStation
+    - BaseStationNews
+    # - BaseStationCargo # map wide orders
+    - BaseStationJobsSpawning
+    - BaseStationRecords
+    - BaseStationArrivals
+    - BaseStationGateway
+    - BaseStationNoGSLShuttles # no vgroid, no cargo, salv mining shuttle - those spawn at GSL
+    - BaseStationCentcomm
+    - BaseStationEvacuation
+    - BaseStationAlertLevels
+    - BaseStationMagnet
+    - BaseStationExpeditions
+    # - BaseStationSalvageJobs
+    - BaseStationSiliconLawCrewsimov
+    - BaseStationAllEventsEligible
+    - BaseStationNanotrasen
+    - BaseStationDeliveries
+    - BaseStationCryoTeleportation
+    - BaseStationAlertArmories
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Transform

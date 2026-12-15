@@ -39,11 +39,15 @@
       borg_brain:
         - PositronicBrain
       borg_module:
+        - BorgModulePrying
         - BorgModuleAdvancedTool
         - CentcommAccessBreakerModule
         - CentcommLaserModule
         - CentcommBulwarkModule
         - CentcommModuleSpaceMovement
+        - BorgModuleAccessCC
+        - BorgModuleSpeedBasic
+        - BorgModuleArmorConsortium
   - type: ItemSlots
     slots:
       cell_slot:
@@ -60,17 +64,63 @@
       borg_brain:
         - PositronicBrain
       borg_module:
+        - BorgModulePrying
         - BorgModuleAdvancedTool
         - CentcommAccessBreakerModule
         - CentcommLaserModule
         - CentcommModuleChameleonProjector
         - CentcommModuleCloakDevice
+        - BorgModuleAccessCC
+        - BorgModuleSpeedBasic
+        - BorgModuleArmorConsortium
   - type: ItemSlots
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMicroreactor
   - type: GhostTakeoverAvailable
+
+#region ## Lambda ##
+
+- type: entity
+  id: PlayerBorgLambdaAssaultBattery
+  parent: BorgChassisLambdaAssault
+  suffix: Battery, Module, Operative
+  components:
+  - type: NukeOperative
+  - type: ContainerFill
+    containers:
+      borg_brain:
+        - PositronicBrain
+      borg_module:
+        - BorgModulePrying
+        - BorgModuleTool
+        - CentcommAccessBreakerModule
+        - BorgModuleL6C # TODO replace this with a Lambda gun
+        - CentcommBulwarkModule
+        - BorgModuleAccessSyndicate
+        - BorgModuleSpeedBasic
+        - BorgModuleArmorConsortium
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellHyper
+
+- type: entity
+  id: PlayerBorgLambdaAssaultGhostRole
+  parent: PlayerBorgLambdaAssaultBattery
+  suffix: Ghost role
+  components:
+    - type: GhostRole
+      name: ghost-role-information-lambda-cyborg-assault-name
+      description: ghost-role-information-lambda-cyborg-description
+      rules: ghost-role-information-silicon-rules
+      raffle:
+        settings: default
+      job: Borg
+    - type: GhostTakeoverAvailable
+
 
 #region ## NeoSol ##
 - type: entity

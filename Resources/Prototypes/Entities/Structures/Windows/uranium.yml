@@ -1,6 +1,6 @@
 - type: entity
   id: UraniumWindow
-  name: Uranium Window #Far Horizons - The Great Capitalization Crusade
+  name: uranium window
   suffix: "NT" #FH
   parent: [BaseDeltaPressurePlasma, WindowRCDResistant]
   components:
@@ -16,12 +16,6 @@
     damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 200
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 100
@@ -59,7 +53,7 @@
 - type: entity
   id: UraniumWindowDirectional
   parent: [BaseDeltaPressurePlasmaQuarter, WindowDirectionalRCDResistant]
-  name: Directional Uranium Window #Far Horizons - The Great Capitalization Crusade
+  name: directional uranium window
   description: Don't smudge up the glass down there.
   placement:
     mode: SnapgridCenter
@@ -84,12 +78,6 @@
       sprite: Structures/Windows/cracks_directional.rsi
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 50

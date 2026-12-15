@@ -1,0 +1,22 @@
+- type: gameMap
+  id: FHGSL
+  mapName: 'Gemini Stelar Logistics'
+  mapPath: /Maps/_FarHorizons/Stations/GSL/GSL.yml
+  minPlayers: 0
+  maxPlayers: 15
+  faction: FactionCargonia
+  stations:
+    FHGSL:
+      stationProto: StandardGSLStation
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Gemini Stellar Logistics'
+        - type: SecondaryStation
+        - type: StationJobsCopier # This moves jobs from main station to GSL. Will have to be changed for dual stations
+          copyJobs:
+            - CargoTechnician
+            - MailTech
+            - Quartermaster
+            - SalvageSpecialist
+            - MiningSpecialist
+            - SalvageLead

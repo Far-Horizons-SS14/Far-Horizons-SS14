@@ -1,0 +1,18 @@
+- type: entity
+  id: StandardGSLStation
+  parent:
+    - BaseStation
+    - BaseStationJobsSpawning
+    - BaseStationRecords
+    - BaseStationGateway
+    - BaseGSLStationShuttles
+    - BaseStationAlertLevels
+    - BaseStationMagnet
+    - BaseStationExpeditions
+    - BaseStationSiliconLawCrewsimov
+    - BaseStationAllEventsEligible
+    - BaseStationDeliveries
+    - BaseStationCryoTeleportation
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Transform

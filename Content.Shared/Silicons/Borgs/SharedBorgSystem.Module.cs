@@ -308,6 +308,12 @@ public abstract partial class SharedBorgSystem
         ref BorgModuleUninstalledEvent args)
     {
         var chassis = args.ChassisEnt;
+
+        // Far Horizons start - If we're deleting the chassis, skip removing the uninstallation.
+        if (TerminatingOrDeleted(chassis))
+            return;
+        // Far Horizons end
+
         EntityManager.RemoveComponents(chassis, ent.Comp.Components);
 
         if(ent.Comp.uninstallComponents.Count != 0) //FarHorizons

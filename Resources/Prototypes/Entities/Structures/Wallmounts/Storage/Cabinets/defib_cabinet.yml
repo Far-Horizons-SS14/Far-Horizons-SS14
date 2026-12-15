@@ -2,7 +2,7 @@
 - type: entity
   parent: BaseWallmountCabinet
   id: DefibrillatorCabinet
-  name: Defibrillator Cabinet #Far Horizons - The Great Capitalization Crusade
+  name: defibrillator cabinet
   description: A small wall mounted cabinet designed to hold a defibrillator.
   placement:
     mode: SnapgridCenter
@@ -29,11 +29,6 @@
     node: done
   - type: Destructible
     thresholds:
-    - trigger: !type:DamageTrigger
-        damage: 80
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger: !type:DamageTrigger
         damage: 40
       behaviors:

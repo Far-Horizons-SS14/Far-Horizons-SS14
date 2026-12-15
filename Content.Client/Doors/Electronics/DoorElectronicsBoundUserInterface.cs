@@ -9,7 +9,7 @@ using static Content.Shared.Access.Components.AccessOverriderComponent;
 
 namespace Content.Client.Doors.Electronics;
 
-public sealed class DoorElectronicsBoundUserInterface : BoundUserInterface
+public sealed partial class DoorElectronicsBoundUserInterface : BoundUserInterface
 {
     private DoorElectronicsConfigurationMenu? _window;
 

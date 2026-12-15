@@ -3,7 +3,12 @@
   name: cargo-account-cargo-name
   code: cargo-account-cargo-code
   color: "#b48b57"
-  radioChannel: GSL # Far Horizons
+  # Far Horizons start
+  radioChannel: GSL
+  faction: FactionCargonia
+  startingFunds: 2000
+  startingDistribution: 0
+  # Far Horizons end
   acquisitionSlip: PaperAcquisitionSlipCargo
   # Starlight BEGIN
   tamperSealName: tamper-seal-account-name-cargo
@@ -20,6 +25,11 @@
   code: cargo-account-engineering-code
   color: "#ff733c" #FH
   radioChannel: Engineering
+  # Far Horizons start
+  faction: FactionNT
+  startingFunds: 1000
+  startingDistribution: 0.2
+  # Far Horizons end
   acquisitionSlip: PaperAcquisitionSlipEngineering
   # Starlight BEGIN
   tamperSealName: tamper-seal-account-name-engineering
@@ -38,6 +48,11 @@
   code: cargo-account-medical-code
   color: "#57b8f0" #FH
   radioChannel: Medical
+  # Far Horizons start
+  faction: FactionNT
+  startingFunds: 1000
+  startingDistribution: 0.2
+  # Far Horizons end
   acquisitionSlip: PaperAcquisitionSlipMedical
   # Starlight BEGIN
   tamperSealName: tamper-seal-account-name-medical
@@ -56,6 +71,11 @@
   code: cargo-account-science-code
   color: "#cd7ccd"
   radioChannel: Science
+  # Far Horizons start
+  faction: FactionNT
+  startingFunds: 1000
+  startingDistribution: 0.2
+  # Far Horizons end
   acquisitionSlip: PaperAcquisitionSlipScience
   # Starlight BEGIN
   tamperSealName: tamper-seal-account-name-science
@@ -74,6 +94,11 @@
   code: cargo-account-security-code
   color: "#0082d9" #FH
   radioChannel: Security
+  # Far Horizons start
+  faction: FactionNT
+  startingFunds: 1000
+  startingDistribution: 0.2
+  # Far Horizons end
   acquisitionSlip: PaperAcquisitionSlipSecurity
   # Starlight BEGIN
   tamperSealName: tamper-seal-account-name-security
@@ -92,6 +117,11 @@
   code: cargo-account-service-code
   color: "#539c00" #FH
   radioChannel: Service
+  # Far Horizons start
+  faction: FactionNT
+  startingFunds: 1000
+  startingDistribution: 0.2
+  # Far Horizons end
   acquisitionSlip: PaperAcquisitionSlipService
   # Starlight BEGIN
   tamperSealName: tamper-seal-account-name-service

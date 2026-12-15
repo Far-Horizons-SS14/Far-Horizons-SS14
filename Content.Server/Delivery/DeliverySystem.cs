@@ -77,17 +77,19 @@ public sealed partial class DeliverySystem : SharedDeliverySystem
         if (!Resolve(ent, ref ent.Comp))
             return;
 
-        if (!TryComp<StationBankAccountComponent>(ent.Comp.RecipientStation, out var account))
+        if (ent.Comp.RecipientStation == null || // Far Horizons
+            _cargo.GetStationMapEnt(ent.Comp.RecipientStation.Value) is not {} map || // Far Horizons
+            !TryComp<StationBankAccountComponent>(map, out var account)) // Far Horizons
             return;
 
-        var stationAccountEnt = (ent.Comp.RecipientStation.Value, account);
+        var stationAccountEnt = (map, account); // Far Horizons - technically map account but whatever
 
         var multiplier = GetDeliveryMultiplier(ent!); // Resolve so we know it's got the component
 
         _cargo.UpdateBankAccount(
             stationAccountEnt,
             (int)(ent.Comp.BaseSpesoReward * multiplier),
-           _cargo.CreateAccountDistribution((ent.Comp.RecipientStation.Value, account)));
+           _cargo.CreateAccountDistribution(stationAccountEnt)); // Far Horizons
     }
 
     /// <summary>

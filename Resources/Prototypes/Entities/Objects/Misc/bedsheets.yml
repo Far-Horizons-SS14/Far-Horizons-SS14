@@ -319,7 +319,7 @@
 - type: entity
   id: BedsheetUSA
   parent: BedsheetBase
-  name: usa bedsheet
+  name: USA bedsheet
   description: Glory to the American Territories! In memory of the United States.  #SL EDIT, description for lore
   components:
   - type: Sprite
@@ -329,13 +329,12 @@
 
 - type: entity
   id: BedsheetWhite
-  parent: BedsheetBase
+  parent: [BedsheetBase, BaseSlicingRefinable]
   name: white bedsheet
   components:
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: ClothingOuterGhostSheet #ghostly!
-      amount: 1
   - type: Sprite
     state: sheetwhite
   - type: Clothing

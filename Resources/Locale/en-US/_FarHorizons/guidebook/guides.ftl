@@ -69,3 +69,15 @@ guide-entry-fh-security-sop-permitacquisition = Permit Acquisiton
 guide-entry-prometheus-protocol = Prometheus Protocol
 
 guide-entry-limbdamage = Limb Damage
+
+guide-entry-fh-cargo-sop-intro = Gemini Stellar Logistics
+guide-entry-fh-cargo-sop-genproc-intro = General Procedures
+guide-entry-fh-cargo-sop-cargotechnician = Cargo Technician
+guide-entry-fh-cargo-sop-mailtechnician = Mail Technician
+guide-entry-fh-cargo-sop-miningspecialist = Mining Specialist
+guide-entry-fh-cargo-sop-salvagespecialist = Salvage Specialist
+guide-entry-fh-cargo-sop-salvagelead = Salvage Lead
+guide-entry-fh-cargo-sop-quartermaster = Quartermaster
+guide-entry-fh-cargo-sop-staff-intro = Staff Procedures
+guide-entry-fh-cargo-sop-handlingorders = Handling Orders
+guide-entry-fh-cargo-sop-gsloutpost = GSL Outpost

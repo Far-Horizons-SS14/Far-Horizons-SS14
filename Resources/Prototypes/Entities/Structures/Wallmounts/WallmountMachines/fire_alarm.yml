@@ -90,24 +90,26 @@
     - Networking
   - type: Destructible
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 160
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-      - trigger:
-          !type:DamageTrigger
-          damage: 80
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalGlassBreak
-              params:
-                volume: -4
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+          params:
+            volume: -4
   - type: StationAiWhitelist
+  #FH-Start
+  - type: DirectionalOverride
+    offsets: 
+      North:  "0, 0"
+      South:  "0, -0.30"
+      East:   "0, -0.15"
+      West:   "0, -0.15"
+  #FH-End
 
 - type: entity
   parent: BaseWallmountMetallic
@@ -132,23 +134,26 @@
     node: assembly
   - type: Destructible
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 20
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-      - trigger:
-          !type:DamageTrigger
-          damage: 15
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalGlassBreak
-              params:
-                volume: -4
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+          params:
+            volume: -4
+  #FH-Start
+  - type: DirectionalOverride
+    offsets: 
+      North:  "0, 0"
+      South:  "0, -0.30"
+      East:   "0, -0.15"
+      West:   "0, -0.15"
+  #FH-End
+
 
 - type: entity
   id: FireAlarmXeno

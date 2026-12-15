@@ -4,9 +4,10 @@
   mapPath: /Maps/_FarHorizons/Stations/fland.yml
   minPlayers: 20 # Adjusting for it to appear in voting
 # maxplayers: 80 - Balanced for 80pop
+  multiStationSupport: true
   stations:
     FHFland:
-      stationProto: StandardNanotrasenStation
+      stationProto: StandardNanotrasenStationMultistation
       components:
         - type: StationNameSetup
           mapNameTemplate: '{0} Fland Installation {1}'
@@ -15,8 +16,6 @@
             prefixCreator: 'B'
         - type: StationEmergencyShuttle
           emergencyShuttlePath: /Maps/Shuttles/emergency_delta.yml
-        - type: StationCargoShuttle
-          path: /Maps/_FarHorizons/Shuttles/KillerTamashi-Cargo-Shuttle.yml
         - type: StationJobs
           availableJobs:
             #service

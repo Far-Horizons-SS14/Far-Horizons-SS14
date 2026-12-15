@@ -6,30 +6,48 @@ uniform highp vec3 ringsColor1;
 uniform highp vec3 ringsColor2;
 uniform highp vec3 ringsColor3;
 
+highp vec2 getRingsViewOffset() {
+    const highp float maxAngle = 0.25;
+    const highp float range = 200.0;
+
+    highp vec2 viewCenter = viewportMin + viewportSize * 0.5;
+    highp vec2 delta = viewCenter - planetPos;
+
+    return delta * (maxAngle / (length(delta) + range));
+}
+
 highp vec3 transformToWorld3DRingSpace(highp vec2 offset, highp float tilt, highp float rot, highp float perspectiveStrength) {
     highp float cosR = cos(-rot);
     highp float sinR = sin(-rot);
-    highp vec2 unrotOffset = vec2(
-        offset.x * cosR - offset.y * sinR,
-        offset.x * sinR + offset.y * cosR
-    );
+    highp mat2 unrot = mat2(cosR, sinR, -sinR, cosR);
+
+    highp vec2 p = unrot * offset;
+    highp vec2 view = unrot * getRingsViewOffset();
+
+    highp vec3 forward = normalize(vec3(tan(view.x), tan(view.y), 1.0));
+    highp vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), forward));
+    highp vec3 up = cross(forward, right);
+
+    highp vec3 origin = right * p.x + up * p.y;
+    highp vec3 dir = forward - origin * perspectiveStrength;
 
     highp float cosT = max(0.08, abs(cos(tilt)));
     highp float sinT = sin(tilt);
+    highp vec3 ringNormal = vec3(0.0, sinT, cosT);
 
-    highp float denom = cosT - unrotOffset.y * sinT * perspectiveStrength;
-
-    if (denom <= 0.0001) {
+    highp float denom = dot(ringNormal, dir);
+    if (abs(denom) <= 0.0001) {
         return vec3(999999.0);
     }
 
-    highp vec3 pos3D;
-    pos3D.x = (unrotOffset.x * cosT) / denom;
-    pos3D.y = unrotOffset.y / denom;
-    
-    pos3D.z = -pos3D.y * sinT; 
+    highp float s = -dot(ringNormal, origin) / denom;
+    if (1.0 - s * perspectiveStrength <= 0.0) {
+        return vec3(999999.0);
+    }
 
-    return pos3D;
+    highp vec3 hit = origin + dir * s;
+
+    return vec3(hit.x, hit.y / cosT, s);
 }
 
 highp vec4 sampleRingProcedural(

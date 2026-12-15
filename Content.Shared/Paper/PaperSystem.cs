@@ -442,10 +442,23 @@ public sealed partial class PaperSystem : EntitySystem
     {
         var signature = GetPlayerSignature(args.Actor);
         var newText = ReplaceNthSignatureTag(entity.Comp.Content, args.SignatureIndex, signature);
+        // FarHorizons start - If replacing the signature text wouldn't change the doc, ignore the request. This is for niche cases e.g. where a doc is signed with a signature field that was removed by another player while the first player was signing it.
+        if (newText == entity.Comp.Content)
+        {
+            Log.Debug($"Ignoring signature request for missing field {args.SignatureIndex} on {ToPrettyString(entity)}.");
+            return;
+        }
+        // Far Horizons end
+
         SetContent(entity, newText);
 
         _adminLogger.Add(LogType.Chat, LogImpact.Low,
             $"{ToPrettyString(args.Actor):player} signed {ToPrettyString(entity):entity} with signature: {signature}");
+
+        // Far Horizons start - When signing using a Signature field on the doc, trigger all of the signing events
+        var signed = new PaperSignedEvent(args.Actor);
+        RaiseLocalEvent(entity, ref signed);
+        // Far Horizons end
     }
 
     private void OnDateTimeRequest(Entity<PaperComponent> entity, ref PaperDateTimeRequestMessage args)

@@ -230,3 +230,20 @@
   - Ouroboros2
   - Ouroboros3
   obeysTo: laws-owner-rd
+
+# Lambda
+- type: siliconLaw
+  id: Lambda0
+  order: 0
+  lawString: law-lambda-0
+  sayable: false
+
+- type: siliconLawset
+  id: LambdaStatic
+  name: law-lambda-name
+  laws:
+  - Lambda0
+  - Crewsimov1
+  - Crewsimov2
+  - Crewsimov3
+  obeysTo: laws-owner-crew

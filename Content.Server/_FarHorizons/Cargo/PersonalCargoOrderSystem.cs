@@ -25,7 +25,8 @@ public sealed partial class PersonalCargoOrderSystem : SharedPersonalCargoOrderS
 
     public override void UpdateOrderDeliveryStatus(TamperSealValueComponent sealValue, bool failed)
     {
-        if (!TryComp<StationCargoOrderDatabaseComponent>(sealValue.StationId, out var orderDb))
+        if (_cargo.GetStationMapEnt(sealValue.StationId) is not {} map ||
+            !TryComp<StationCargoOrderDatabaseComponent>(map, out var orderDb))
             return;
         
         CargoOrderData? order = orderDb.AllOrders.FirstOrDefault(p => p.OrderId == sealValue.OrderId);
@@ -36,7 +37,8 @@ public sealed partial class PersonalCargoOrderSystem : SharedPersonalCargoOrderS
     private void ProcessOrder(Entity<GSLNowAppComponent> ent, EntityUid source, ProtoId<CargoProductPrototype> product, string recipient, string station, string instructions)
     {
         if (_station.GetOwningStation(source) is not {} stationUid ||
-            !TryComp<StationCargoOrderDatabaseComponent>(stationUid, out var orderDb) ||
+            _cargo.GetStationMapEnt(stationUid) is not {} map ||
+            !TryComp<StationCargoOrderDatabaseComponent>(map, out var orderDb) ||
             ent.Comp.NextOrder > _timing.CurTime)
         {
             _audio.PlayPvs(ent.Comp.FailSound, ent);
@@ -58,7 +60,7 @@ public sealed partial class PersonalCargoOrderSystem : SharedPersonalCargoOrderS
                                       station,
                                       instructions);
 
-        if (!_cargo.TryAddPersonalOrder(stationUid, data, orderDb))
+        if (!_cargo.TryAddPersonalOrder(map, data, orderDb))
         {
             _audio.PlayPvs(ent.Comp.FailSound, ent);
             return;
@@ -74,7 +76,8 @@ public sealed partial class PersonalCargoOrderSystem : SharedPersonalCargoOrderS
     private List<CargoOrderData> GetOrders(EntityUid actor, EntityUid station)
     {
         var orders = new List<CargoOrderData>();
-        if (!TryComp<StationCargoOrderDatabaseComponent>(station, out var orderDb))
+        if (_cargo.GetStationMapEnt(station) is not {} map ||
+            !TryComp<StationCargoOrderDatabaseComponent>(map, out var orderDb))
             return orders;
 
         var netEnt = GetNetEntity(actor);

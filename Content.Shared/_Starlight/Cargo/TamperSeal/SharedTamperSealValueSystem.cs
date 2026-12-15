@@ -38,12 +38,13 @@ public sealed partial class SharedTamperSealValueSystem : EntitySystem
         if (args.Seal.Deliverer == args.Seal.Recipient && // Don't let Cargo reward themselves.
             value.PersonalRefundTarget == null) // Far Horizons
             return;
-        if (!TryComp<StationBankAccountComponent>(stationId, out var bank))
+        if (_cargo.GetStationMapEnt(stationId) is not {} map || // Far Horizons
+            !TryComp<StationBankAccountComponent>(map, out var bank)) // Far Horizons
             return;
 
         // Apply the reward if applicable.
         if (reward.Amount != 0)
-            ApplyMutation(uid, (stationId, bank), reward, "opening", "rewarded", args.User);
+            ApplyMutation(uid, (map, bank), reward, "opening", "rewarded", args.User); // Far Horizons
 
         _audio.PlayPredicted(value.RewardSound, uid, args.User);
         _popup.PopupPredicted(Loc.GetString("tamper-seal-popup-unseal-end-reward",
@@ -70,20 +71,21 @@ public sealed partial class SharedTamperSealValueSystem : EntitySystem
         if (args.Seal.Deliverer == args.Seal.Recipient && // Don't let Cargo penalize/refund themselves.
             value.PersonalRefundTarget == null) // Far Horizons
             return;
-        if (!TryComp<StationBankAccountComponent>(stationId, out var bank))
+        if (_cargo.GetStationMapEnt(stationId) is not {} map || // Far Horizons
+            !TryComp<StationBankAccountComponent>(map, out var bank)) // Far Horizons
             return;
 
         // Apply the penalty if applicable. This money goes into the ether.
         if (penalty.Amount != 0)
-            ApplyMutation(uid, (stationId, bank), penalty, "destroying", "penalized", args.User);
+            ApplyMutation(uid, (map, bank), penalty, "destroying", "penalized", args.User); // Far Horizons
 
         // Apply the refund if applicable. Transfers from deliverer to recipient.
         if (value.Refund != 0)
         {
-            var refundDebited = ApplyMutation(uid, (stationId, bank), refundCharge, "destroying", "charged", args.User);
+            var refundDebited = ApplyMutation(uid, (map, bank), refundCharge, "destroying", "charged", args.User); // Far Horizons
             // Far Horizons start
             if (refundDebited && value.PersonalRefundTarget == null)
-                ApplyMutation(uid, (stationId, bank), refundCredit, "destroying", "refunded", args.User);
+                ApplyMutation(uid, (map, bank), refundCredit, "destroying", "refunded", args.User); // Far Horizons
             else if (refundDebited && value.PersonalRefundTarget != null)
                 RefundPersonalAccount(value.PersonalRefundTarget.Value, value.Refund);
             // Far Horizons end

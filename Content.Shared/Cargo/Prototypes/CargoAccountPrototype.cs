@@ -7,6 +7,8 @@ using Robust.Shared.Serialization;
 using Content.Shared.Access;
 #endregion
 
+using Content.Shared._FarHorizons.Factions;
+
 namespace Content.Shared.Cargo.Prototypes;
 
 /// <summary>
@@ -67,7 +69,7 @@ public sealed partial class CargoAccountPrototype : IPrototype
     public List<TamperSealAccessPattern> TamperSealAccesses = new();
     #endregion
 
-    #region 
+    #region Far Horizons
     /// <summary>
     /// The name of the recipient to use on tamper seal examination.
     /// </summary>
@@ -76,5 +78,9 @@ public sealed partial class CargoAccountPrototype : IPrototype
     /// The color to use for faction tamper seals.
     /// </summary>
     [DataField] public Color FactionSealColor = new(180, 139, 87);
+
+    [DataField] public int StartingFunds = 1000;
+    [DataField] public double StartingDistribution = 0;
+    [DataField(required: true)] public ProtoId<FactionPrototype> Faction;
     #endregion
 }

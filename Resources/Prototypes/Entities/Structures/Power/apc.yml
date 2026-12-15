@@ -24,7 +24,7 @@
     access: [["Engineering"]]
   - type: Sprite
     drawdepth: WallMountedItems
-    sprite: _FarHorizons/Structures/Power/apc.rsi
+    sprite: _FarHorizons/Structures/Power/apc.rsi #FH
     layers:
     - state: base
     - state: panel
@@ -78,7 +78,7 @@
     sourceNode: input
     loadNode: output
     collectionName: apc
-    sprite: _FarHorizons/Structures/Power/apc.rsi
+    sprite: _FarHorizons/Structures/Power/apc.rsi #FH
     state: static
   - type: BatteryCharger
     voltage: Medium
@@ -119,15 +119,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 200
-      behaviors: #excess damage, don't spawn entities.
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalGlassBreak
-    - trigger:
-        !type:DamageTrigger
         damage: 50
       behaviors:
       - !type:SpawnEntitiesBehavior
@@ -156,6 +147,14 @@
     guides:
     - VoltageNetworks
     - Power
+  #FH-Start
+  - type: DirectionalOverride
+    offsets: 
+      North:  "0, -0.2"
+      South:  "0, 0"
+      East:   "0, -0.15"
+      West:   "0, -0.15"
+  #FH-End
 
 # APC under construction
 - type: entity
@@ -168,19 +167,13 @@
     mode: SnapgridCenter
   components:
   - type: Sprite
-    sprite: _FarHorizons/Structures/Power/apc.rsi
+    sprite: _FarHorizons/Structures/Power/apc.rsi #FH
     state: frame
   - type: Construction
     graph: APC
     node: apcFrame
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 200
-      behaviors: #excess damage, don't spawn entities.
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 50
@@ -195,6 +188,14 @@
           collection: MetalBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+  #FH-Start
+  - type: DirectionalOverride
+    offsets: 
+      North:  "0, -0.2"
+      South:  "0, 0"
+      East:   "0, -0.15"
+      West:   "0, -0.15"
+  #FH-End
 
 # Constructed APC
 - type: entity

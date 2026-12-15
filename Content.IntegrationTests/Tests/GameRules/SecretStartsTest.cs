@@ -2,13 +2,24 @@
 using Content.IntegrationTests.Fixtures;
 using Content.Server.GameTicking;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.GameRules;
 
 [TestFixture]
 public sealed class SecretStartsTest : GameTest
 {
-    public override PoolSettings PoolSettings => new PoolSettings { Dirty = true };
+    public override PoolSettings PoolSettings => new PoolSettings
+    {
+        Dirty = true,
+        // Far Horizons start - Because we need players for secret to start, we need to add players to the pool
+        DummyTicker = false,
+        Connected = true,
+        InLobby = true,
+        // Far Horizons end
+    };
+
+    private static readonly EntProtoId SecretGameRule = "Secret";
 
     /// <summary>
     ///     Tests that when secret is started, all of the game rules it successfully adds are also started.
@@ -23,11 +34,17 @@ public sealed class SecretStartsTest : GameTest
         var entMan = server.ResolveDependency<IEntityManager>();
         var gameTicker = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<GameTicker>();
 
+        // Far Horizons start - add players so secret can start.
+        await server.AddDummySessions(4);
+        await pair.RunUntilSynced();
+        await server.WaitPost(() => gameTicker.ToggleReadyAll(true));
+        // Far Horizons end
+
         await server.WaitAssertion(() =>
         {
             // this mimics roundflow:
             // rules added, then round starts
-            gameTicker.AddGameRule("Secret");
+            gameTicker.AddGameRule(SecretGameRule);
             gameTicker.StartGamePresetRules();
         });
 

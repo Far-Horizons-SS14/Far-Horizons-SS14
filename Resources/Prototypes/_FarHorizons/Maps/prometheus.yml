@@ -5,9 +5,10 @@
   minPlayers: 40
   maxPlayers: 100
   faction: FactionSyndicate
+  multiStationSupport: true
   stations:
     FHPrometheus:
-      stationProto: StandardNeosolStation
+      stationProto: StandardNeosolStationMultistation
       components:
         - type: StationNameSetup
           mapNameTemplate: '{0} Prometheus {1}'
@@ -16,8 +17,6 @@
             prefixCreator: '14'
         - type: StationEmergencyShuttle
           emergencyShuttlePath: /Maps/_FarHorizons/Shuttles/unity-evac.yml
-        - type: StationCargoShuttle
-          path: /Maps/_FarHorizons/Shuttles/KillerTamashi-Cargo-Shuttle.yml
         - type: StationArrivals
           shuttlePath: /Maps/_FarHorizons/Shuttles/arrivals-neosol.yml
         - type: StationJobs

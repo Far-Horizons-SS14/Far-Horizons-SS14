@@ -41,6 +41,7 @@
       # - MMIFilled
       # Starlight edit End
       borg_module:
+      - XenoborgModulePrying # Far Horizons
       - XenoborgModuleBasic
       - BorgModuleAdvancedTool
       - BorgModuleConstruction
@@ -48,6 +49,11 @@
       - BorgModuleCable
       - XenoborgModuleAccessBreaker
       - XenoborgModuleFireExtinguisher
+      #Far Horizons Start
+      - BorgModuleAccessXenoborg
+      - BorgModuleSpeedBasic
+      - BorgModuleArmorBasic
+      #Far Horizons End
   - type: ShowElectrocutionHUD
   - type: ShowHealthBars
     damageContainers:
@@ -96,6 +102,7 @@
     baseSprintSpeed : 2.2
   - type: MovementAlwaysTouching # it flies in space by pure will power
   - type: FlashImmunity
+    showInExamine: false
   - type: MobThresholds # tankier
     thresholds:
       0: Alive
@@ -144,6 +151,7 @@
       # - MMIFilled
       # Starlight edit End
       borg_module:
+      - XenoborgModulePrying # Far Horizons
       - XenoborgModuleBasic
       - XenoborgModuleTool
       - XenoborgModuleLaser
@@ -188,6 +196,7 @@
       collection: FootstepHoverXenoborg
   - type: MovementAlwaysTouching # it flies in space with tiny thrusters
   - type: FlashImmunity
+    showInExamine: false
   - type: BorgChassis
     maxModules: 4
     hasMindState: borg_e
@@ -206,6 +215,7 @@
       # - MMIFilled
       # Starlight edit End
       borg_module:
+      - XenoborgModulePrying # Far Horizons
       - XenoborgModuleBasic
       - XenoborgModuleTool
       - XenoborgModuleSword
@@ -267,6 +277,7 @@
       # - MMIFilled
       # Starlight edit End
       borg_module:
+      - XenoborgModulePrying # Far Horizons
       - XenoborgModuleBasic
       - XenoborgModuleTool
       - XenoborgModuleHypo
@@ -295,6 +306,7 @@
       borg_brain:
       - MMI
       borg_module:
+      - XenoborgModulePrying # Far Horizons
       - XenoborgModuleBasic
       - BorgModuleAdvancedTool
       - BorgModuleConstruction
@@ -302,6 +314,11 @@
       - BorgModuleCable
       - XenoborgModuleAccessBreaker
       - XenoborgModuleFireExtinguisher
+      #Far Horizons Start
+      - BorgModuleAccessXenoborg
+      - BorgModuleSpeedBasic
+      - BorgModuleArmorBasic
+      #Far Horizons End
   - type: ItemSlots
     slots:
       cell_slot:
@@ -318,6 +335,7 @@
       borg_brain:
       - MMI
       borg_module:
+      - XenoborgModulePrying # Far Horizons
       - XenoborgModuleBasic
       - XenoborgModuleTool
       - XenoborgModuleLaser
@@ -343,6 +361,7 @@
       borg_brain:
       - MMI
       borg_module:
+      - XenoborgModulePrying # Far Horizons
       - XenoborgModuleBasic
       - XenoborgModuleTool
       - XenoborgModuleSword
@@ -368,6 +387,7 @@
       borg_brain:
       - MMI
       borg_module:
+      - XenoborgModulePrying # Far Horizons
       - XenoborgModuleBasic
       - XenoborgModuleTool
       - XenoborgModuleHypo

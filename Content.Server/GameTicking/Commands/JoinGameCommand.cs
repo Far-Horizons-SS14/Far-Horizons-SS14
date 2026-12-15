@@ -62,66 +62,60 @@ namespace Content.Server.GameTicking.Commands
                 shell.WriteLine("Round has not started.");
                 return;
             }
-            else if (ticker.RunLevel == GameRunLevel.InRound)
+
+            if (!int.TryParse(args[0], out var charSlot))
             {
-                if (!int.TryParse(args[0], out var charSlot))
-                {
-                    shell.WriteError(Loc.GetString("shell-argument-must-be-number"));
-                }
+                shell.WriteError(Loc.GetString("shell-argument-must-be-number"));
+            }
+            // Far Horizons faction
+            ProtoId<FactionPrototype> faction = args[1];
 
-                // Far Horizons faction
-                ProtoId<FactionPrototype> faction = args[1];
+            ProtoId<JobPrototype> job = args[2];
 
-                ProtoId<JobPrototype> job = args[2];
-
-                if (!int.TryParse(args[3], out var sid))
-                {
-                    shell.WriteError(Loc.GetString("shell-argument-must-be-number"));
-                }
+            if (!int.TryParse(args[3], out var sid))
+            {
+                shell.WriteError(Loc.GetString("shell-argument-must-be-number"));
+            }
                 
-                if (ticker.PlayerGameStatuses.TryGetValue(player.UserId, out var status) && status == PlayerGameStatus.JoinedGame)
-                {
-                    //🌟Starlight🌟 start
-                    var newLifeSystem = _entManager.System<NewLifeSystem>();
+            if (ticker.PlayerGameStatuses.TryGetValue(player.UserId, out var status) && status == PlayerGameStatus.JoinedGame)
+            {
+                //🌟Starlight🌟 start
+                var newLifeSystem = _entManager.System<NewLifeSystem>();
 
-                    if (!newLifeSystem.SlotIsAvailable(player.UserId, charSlot))
-                    {
-                        Logger.InfoS("security", $"{player.Name} ({player.UserId}) attempted to latejoin while in-game.");
-                        shell.WriteError($"{player.Name} is not in the lobby.   This incident will be reported.");
-                        return;
-                    }
-                    //🌟Starlight🌟 end
-                }
-
-                var station = _entManager.GetEntity(new NetEntity(sid));
-                var jobPrototype = _prototypeManager.Index<JobPrototype>(job);
-                if(stationJobs.TryGetJobSlot(station, jobPrototype, out var slots) == false || slots == 0)
+                if (!newLifeSystem.SlotIsAvailable(player.UserId, charSlot))
                 {
-                    shell.WriteLine($"{_factions.OverrideLocalizedJobName((faction, job))} has no available slots.");
+                    Logger.InfoS("security", $"{player.Name} ({player.UserId}) attempted to latejoin while in-game.");
+                    shell.WriteError($"{player.Name} is not in the lobby.   This incident will be reported.");
                     return;
                 }
+                //🌟Starlight🌟 end
+            }
 
-                if (!_preferencesManager.GetPreferences(player.UserId).TryGetHumanoidInSlot(charSlot, out var humanoid))
-                {
-                    shell.WriteLine("No profile in slot");
-                    return;
-                }
-
-                if (_adminManager.IsAdmin(player) && _cfg.GetCVar(CCVars.AdminDeadminOnJoin))
-                {
-                    _adminManager.DeAdmin(player);
-                }
-
-                if (!_factions.ListSpawnableFactionIDs().Contains(faction)){
-                    shell.WriteLine("Faction can not be spawned");
-                    return;
-                }
-
-                ticker.MakeJoinGame(player, humanoid, station, faction, job); // Far Horizons
+            var station = _entManager.GetEntity(new NetEntity(sid));
+            var jobPrototype = _prototypeManager.Index<JobPrototype>(job);
+            if (stationJobs.TryGetJobSlot(station, jobPrototype, out var slots) == false || slots == 0)
+            {
+                shell.WriteLine($"{_factions.OverrideLocalizedJobName((faction, job))} has no available slots.");
                 return;
             }
 
-            ticker.MakeJoinGame(player, EntityUid.Invalid);
+            if (!_preferencesManager.GetPreferences(player.UserId).TryGetHumanoidInSlot(charSlot, out var humanoid))
+            {
+                shell.WriteLine("No profile in slot");
+                return;
+            }
+
+            if (_adminManager.IsAdmin(player) && _cfg.GetCVar(CCVars.AdminDeadminOnJoin))
+            {
+                _adminManager.DeAdmin(player);
+            }
+
+            if (!_factions.ListSpawnableFactionIDs().Contains(faction)){
+                shell.WriteLine("Faction can not be spawned");
+                return;
+            }
+
+            ticker.MakeJoinGame(player, humanoid, station, faction, job); // Far Horizons
         }
     }
 }

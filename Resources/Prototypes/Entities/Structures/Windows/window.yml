@@ -57,15 +57,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150 #excess damage (nuke?). avoid computational cost of spawning entities.
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
         damage: 50
       behaviors:
       - !type:PlaySoundBehavior
@@ -116,7 +107,7 @@
 - type: entity
   parent: BaseWindow #FH 
   id: TintedWindow
-  name: Tinted Window #Far Horizons - The Great Capitalization Crusade
+  name: tinted window
   suffix: NT #Far Horizons
   description: Smart tinted window with state switching option. # Starlight
   components:
@@ -153,7 +144,7 @@
 - type: entity
   id: WindowDirectional
   parent: [BaseDeltaPressureGlassQuarter, BaseStructure]
-  name: Directional Window #Far Horizons - The Great Capitalization Crusade
+  name: directional window
   description: Don't smudge up the glass down there.
   placement:
     mode: SnapgridCenter
@@ -208,15 +199,6 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 50 #excess damage (nuke?). avoid computational cost of spawning entities.
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-    - trigger:
-        !type:DamageTrigger
         damage: 25
       behaviors:
       - !type:PlaySoundBehavior
@@ -259,7 +241,7 @@
 - type: entity
   id: WindowFrostedDirectional
   parent: WindowDirectional
-  name: Directional Frosted Window #Far Horizons - The Great Capitalization Crusade
+  name: directional frosted window
   description: Don't smudge up the glass down there.
   placement:
     mode: SnapgridCenter

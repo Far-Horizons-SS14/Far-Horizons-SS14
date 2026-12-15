@@ -69,9 +69,10 @@ public sealed partial class ShuttleConsoleSystem
 
         while (query.MoveNext(out var cUid, out _, out var xform))
         {
-            if (xform.GridUid == null ||
-                !TryComp<StationMemberComponent>(xform.GridUid, out var member) ||
-                member.Station != stationUid)
+            if (xform.GridUid == null)
+                // Far Horizons map wide remote shuttle control
+                //!TryComp<StationMemberComponent>(xform.GridUid, out var member) ||
+                //member.Station != stationUid)
             {
                 continue;
             }

@@ -10,6 +10,7 @@ using Content.Server.RoundEnd;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
+using Content.Shared._FarHorizons.Medical.Trauma;
 using Content.Shared._Starlight.Speech;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -46,6 +47,7 @@ namespace Content.Server.Communications
         [Dependency] private UserInterfaceSystem _uiSystem = default!;
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private IAdminLogManager _adminLogger = default!;
+        [Dependency] private IdentitySystem _identity = default!;
         [Dependency] private IGameTiming _gameTiming = default!; // Starlight
 
         private const float UIUpdateInterval = 5.0f;
@@ -266,11 +268,7 @@ namespace Content.Server.Communications
                 return;
             }
             
-            // Starlight BEGIN
-            var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(uid, mob);
-            RaiseLocalEvent(tryGetIdentityShortInfoEvent);
-            var author = tryGetIdentityShortInfoEvent.Title;
-            // Starlight END
+            var author = _identity.GetIdentityShortInfo(mob, uid); // Far Horizons
 
             var stationUid = _stationSystem.GetOwningStation(uid);
             if (stationUid != null)
@@ -314,13 +312,12 @@ namespace Content.Server.Communications
                 }
 
                 // Starlight start
-                if (!HasComp<MutedComponent>(mob))
+                if (!HasComp<MutedComponent>(mob) &&
+                    !HasComp<SurgeryLimbStatusMuteComponent>(mob)) // Far Horizons
                     speaker = mob; 
                 // Starlight end
 
-                var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(uid, mob);
-                RaiseLocalEvent(tryGetIdentityShortInfoEvent);
-                author = tryGetIdentityShortInfoEvent.Title;
+                author = _identity.GetIdentityShortInfo(mob, uid) ?? author;
             }
 
             comp.AnnouncementCooldownRemaining = comp.Delay;

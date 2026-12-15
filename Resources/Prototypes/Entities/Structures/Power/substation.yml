@@ -76,7 +76,7 @@
   abstract: true
   id: BaseSubstation
   parent: [ CoreSubstation, BaseMachine, ConstructibleMachine ]
-  name: Substation #Far Horizons - The Great Capitalization Crusade
+  name: substation
   description: Reduces the voltage of electricity put into it.
   placement:
     mode: SnapgridCenter
@@ -103,12 +103,6 @@
     state: substation_static
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 200
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 100
@@ -153,7 +147,7 @@
   id: BaseSubstationWall
   parent: CoreSubstation
   categories: [ HideSpawnMenu ]
-  name: Wallmount Substation #Far Horizons - The Great Capitalization Crusade
+  name: wallmount substation
   description: A substation designed for compact shuttles and spaces.
   placement:
     mode: SnapgridCenter
@@ -196,12 +190,6 @@
     state: substation_wall_static
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 200
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 100
@@ -264,7 +252,7 @@
 - type: entity
   id: BaseSubstationWallFrame
   categories: [ HideSpawnMenu ]
-  name: Wallmount Substation Frame #Far Horizons - The Great Capitalization Crusade
+  name: wallmount substation frame
   description: A substation frame for construction.
   placement:
     mode: SnapgridCenter

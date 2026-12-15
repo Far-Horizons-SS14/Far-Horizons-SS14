@@ -15,3 +15,8 @@ ghost-role-information-frown-description = The grumpiest academic you'll ever se
 
 ghost-role-information-sentient-sharkminnow-name = Sentient Sharkminnow
 ghost-role-information-sentient-sharkminnow-description = Tear down walls in groups and defend the Dragon & Sentient Carps!
+
+ghost-role-information-lambda-cyborg-assault-name = Lambda Assault Cyborg
+ghost-role-information-lambda-cyborg-saboteur-name = Lambda Saboteur Cyborg
+ghost-role-information-lambda-cyborg-medical-name = Lambda Medical Cyborg
+ghost-role-information-lambda-cyborg-description = Lambda needs reinforcements. You, a cold silicon killing machine, will help them.

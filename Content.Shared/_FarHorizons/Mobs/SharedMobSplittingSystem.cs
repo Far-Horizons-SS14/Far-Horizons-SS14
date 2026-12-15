@@ -1,8 +1,11 @@
+using Content.Shared._FarHorizons.Salvage;
+using Content.Shared._FarHorizons.Salvage.Components;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -31,6 +34,10 @@ public sealed partial class SharedMobSplittingSystem : EntitySystem
             TryComp<FlammableComponent>(ent, out var flammable) &&
             flammable.OnFire)
             return;
+        
+        ProtoId<SalvageMissionObjectivePrototype>? missionObjective = null;
+        if (TryComp<SalvageMissionObjectiveTargetComponent>(ent, out var target))
+            missionObjective = target.OwnedBy;
 
         _audio.PlayPredicted(ent.Comp.Sound, ent.Owner, ent.Owner);
 
@@ -44,6 +51,9 @@ public sealed partial class SharedMobSplittingSystem : EntitySystem
             {
                 if (!PredictedTrySpawnNextTo(entProto, ent, out var spawned))
                     continue;
+                
+                if (missionObjective != null)
+                    EnsureComp<SalvageMissionObjectiveTargetComponent>(spawned.Value).OwnedBy = missionObjective;
                 
                 var throwTarget = rand.NextAngle().ToWorldVec();
 

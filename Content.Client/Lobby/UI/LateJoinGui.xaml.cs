@@ -46,10 +46,15 @@ namespace Content.Client.Lobby.UI
         private readonly CrewManifestSystem _crewManifest;
         private readonly ISawmill _sawmill;
 
-        // Far Horizons
+        // Far Horizons start
         private readonly Dictionary<NetEntity, Dictionary<(ProtoId<FactionPrototype> faction, ProtoId<JobPrototype> job), List<JobButton>>> _jobButtons = new();
         private readonly Dictionary<NetEntity, Dictionary<(ProtoId<FactionPrototype> faction, ProtoId<DepartmentPrototype> job), BoxContainer>> _jobCategories = new();
         Dictionary<ProtoId<FactionPrototype>, BoxContainer> _factionTabs = new();
+
+        private const float BaseWindowWidth = 685f;
+        private const float StationWidth = 391f;
+        private int _lastStationCount = 1;
+        // Far Horizons end
 
         private int? _selectedSlot;
         
@@ -114,6 +119,7 @@ namespace Content.Client.Lobby.UI
             }
         }
 
+        // This entire function is heavinly modified by Far Horizons beyond recognition
         private void RebuildJobList()
         {
             JobList.RemoveAllChildren();
@@ -129,7 +135,18 @@ namespace Content.Client.Lobby.UI
 
             foreach (var (id, name) in _gameTicker.StationNames)
             {
-                JobList.AddChild(new StripeBack()
+                var stationColumn = new BoxContainer
+                {
+                    Orientation = LayoutOrientation.Vertical,
+                    HorizontalExpand = true,
+                    VerticalExpand = true,
+                };
+                JobList.AddChild(stationColumn);
+
+                _jobButtons[id] = [];
+                _jobCategories[id] = [];
+
+                stationColumn.AddChild(new StripeBack()
                 {
                     Children =
                     {
@@ -156,7 +173,7 @@ namespace Content.Client.Lobby.UI
                     };
                     crewManifestButton.OnPressed += _ => _crewManifest.RequestCrewManifest(id);
 
-                    JobList.AddChild(crewManifestButton);
+                    stationColumn.AddChild(crewManifestButton);
                 }
 
                 // Far Horizons factions
@@ -164,19 +181,19 @@ namespace Content.Client.Lobby.UI
                 {
                     VerticalExpand = true
                 };
-                JobList.AddChild(faction_tab_container);
+                stationColumn.AddChild(faction_tab_container);
 
                 Dictionary<ProtoId<FactionPrototype>, Control> faction_tabs = [];
+                List<(Control Tab, Control Content)> pending_tabs = [];
 
-                foreach (var faction in _factions.ListSpawnableFactions().ToList()){
+                foreach (var faction in _factions.ListSpawnableFactions().ToList())
+                {
                     var faction_tab = new ScrollContainer
                     {
                         VerticalExpand = true,
                         Name = faction.Name,
                         ToolTip = Loc.GetString(faction.Description)
                     };
-
-                    faction_tab_container.AddChild(faction_tab);
 
                     var faction_tab_content = new BoxContainer
                     {
@@ -187,9 +204,8 @@ namespace Content.Client.Lobby.UI
                     faction_tab.AddChild(faction_tab_content);
 
                     faction_tabs.Add(faction, faction_tab_content);
+                    pending_tabs.Add((faction_tab, faction_tab_content));
                 }
-
-                _jobButtons[id] = [];
 
                 foreach (var dptAssignment in _factions.ListFactionDepartments().Where(p => _factions.ListSpawnableFactionIDs().Contains(p.Faction)))
                 {
@@ -198,7 +214,6 @@ namespace Content.Client.Lobby.UI
                         continue;
 
                     var departmentName = Loc.GetString(department.Name);
-                    _jobCategories[id] = [];
                     var stationAvailable = _gameTicker.JobsAvailable[id];
                     var jobsAvailable = department.Roles
                                         .Where(stationAvailable.ContainsKey)
@@ -232,7 +247,6 @@ namespace Content.Client.Lobby.UI
                         });
 
                         _jobCategories[id][(faction.ID, department.ID)] = category;
-                        faction_tabs[faction].AddChild(category);
                     }
 
                     foreach (var jobAssignment in _factions.ListFactionJobs()
@@ -309,11 +323,28 @@ namespace Content.Client.Lobby.UI
                         _jobButtons[id][(faction, job)].Add(jobButton);
                     }
 
-                    faction_tabs[dptAssignment.Faction].AddChild(new Control
+                    if (category.ChildCount > 1 && category.Parent == null)
                     {
-                        MinSize = new Vector2(0, 23),
-                    });
+                        faction_tabs[faction].AddChild(category);
+                        faction_tabs[faction].AddChild(new Control
+                        {
+                            MinSize = new Vector2(0, 23),
+                        });
+                    }
                 }
+
+                foreach (var (tab, content) in pending_tabs)
+                {
+                    if (content.ChildCount > 0)
+                        faction_tab_container.AddChild(tab);
+                }
+            }
+
+            var stationCount = Math.Max(1, _gameTicker.StationNames.Count);
+            if (stationCount != _lastStationCount)
+            {
+                _lastStationCount = stationCount;
+                SetSize = new Vector2(BaseWindowWidth + ((stationCount - 1) * StationWidth), SetSize.Y);
             }
         }
 

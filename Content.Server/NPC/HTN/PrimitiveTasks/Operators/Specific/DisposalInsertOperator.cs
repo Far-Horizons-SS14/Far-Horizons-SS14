@@ -54,7 +54,7 @@ public sealed partial class DisposalInsertOperator : HTNOperator
         if (!_entManager.TryGetComponent<DisposalUnitComponent>(disposalUnitTarget, out var disposalComp))
             return HTNOperatorStatus.Failed;
 
-        if (!_disposalSystem.TryInsert(disposalUnitTarget, target, BypassHands ? null : owner, disposalComp)) // Far Horizons - support handless insertion
+        if (!_disposalSystem.TryInsert((disposalUnitTarget, disposalComp), target, BypassHands ? null : owner)) // Far Horizons - support handless insertion
             return HTNOperatorStatus.Failed;
 
         return HTNOperatorStatus.Finished;

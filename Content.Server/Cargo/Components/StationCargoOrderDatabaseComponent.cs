@@ -10,6 +10,7 @@ namespace Content.Server.Cargo.Components;
 /// <summary>
 /// Stores all of cargo orders for a particular station.
 /// </summary>
+/// Far Horizons: despite still having Station in the name
 [RegisterComponent]
 public sealed partial class StationCargoOrderDatabaseComponent : Component
 {

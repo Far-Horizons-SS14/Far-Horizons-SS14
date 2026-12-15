@@ -152,6 +152,7 @@ public sealed partial class BorgMenu : FancyWindow
         ModuleContainer.Children.Clear();
 
         //FarHorizons Start
+        PassiveModuleContainer.Children.Clear();
         AccessModuleContainer.Children.Clear();
         ArmorModuleContainer.Children.Clear();
         SpeedModuleContainer.Children.Clear();
@@ -180,7 +181,7 @@ public sealed partial class BorgMenu : FancyWindow
                         SpeedModuleContainer.AddChild(control);
                         break;
                     default:
-                        ModuleContainer.AddChild(control);
+                        PassiveModuleContainer.AddChild(control);
                         break;
                 }
             else

@@ -147,6 +147,7 @@ namespace Content.Client.Entry
             _prototypeManager.RegisterIgnore("fusionReaction");
             _prototypeManager.RegisterIgnore("fusionDecay");
             _prototypeManager.RegisterIgnore("fusionConversion");
+            _prototypeManager.RegisterIgnore("salvageBountiesConfig");
             // Far Horizons - end
             
             _prototypeManager.RegisterIgnore("onSignActions"); //🌟Starlight🌟

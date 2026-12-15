@@ -308,7 +308,7 @@
 - type: entity
   parent: [ ClothingHandsGlovesColorBlack, BaseSecurityContraband ] #FH Why do engis need combat gloves?
   id: ClothingHandsGlovesCombat
-  name: Combat Gloves #FH
+  name: combat gloves
   description: These tactical gloves are fireproof and shock resistant.
   components:
   - type: Sprite
@@ -365,7 +365,7 @@
     fiberColor: fibers-black
 
 - type: entity
-  parent: [ BaseEngineeringSecurityContraband, ClothingHandsGlovesCombat ] #Starlight EngSec contra
+  parent: [ BaseEngineeringSecurityContraband, ClothingHandsGlovesCombat, BaseSlicingRefinable ] #Starlight EngSec contra
   id: ClothingHandsMercGlovesCombat
   name: mercenary combat gloves
   description: High-quality combat gloves to protect hands from mechanical damage during combat.
@@ -374,9 +374,8 @@
     sprite: Clothing/Hands/Gloves/mercbattle.rsi
   - type: Clothing
     sprite: Clothing/Hands/Gloves/mercbattle.rsi
-  - type: Butcherable
-    butcheringType: Knife
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: ClothingHandsGlovesMercFingerless
   - type: Fiber
     fiberMaterial: fibers-insulative
@@ -525,6 +524,8 @@
   - type: GuideHelp
     guides:
     - Forensics
+  - type: StainBlocker #FH
+    slots: [GLOVES]
 
 # TODO Make lubed items not slip in hands
 - type: entity

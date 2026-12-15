@@ -34,7 +34,7 @@ public sealed partial class CriminalRecordsSystem : SharedCriminalRecordsSystem
     [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private CartridgeLoaderSystem _cartridge = default!;
-    [Dependency] private ActivatableUISystem _activatableUISystem = default!; //FH
+    [Dependency] private ActivatableUISystem _activatableUISystem = default!; //FarHorizons
 
     public override void Initialize()
     {
@@ -217,7 +217,7 @@ public sealed partial class CriminalRecordsSystem : SharedCriminalRecordsSystem
 
         _cartridge.ActivateProgram(ent.Owner, programUid);
         Timer.Spawn(TimeSpan.FromMilliseconds(300), () => UpdateReaderUi((programUid, program), ent.Owner, metaComp.EntityName));
-        _activatableUISystem.InteractUIp(args.User, ent.Owner, activeComp);
+        _activatableUISystem.InteractUI(args.User, (ent.Owner, activeComp));
     }
     //FarHorizons End
 }

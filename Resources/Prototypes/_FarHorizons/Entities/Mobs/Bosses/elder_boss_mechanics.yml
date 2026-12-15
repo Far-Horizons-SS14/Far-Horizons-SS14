@@ -2,12 +2,12 @@
   id: ElderBossMechanics
   mechanics:
     # Warning Shot - circle following each player, then dropping at their feet and staying there
-    - cooldownSeconds: 30
+    - cooldownSeconds: 25
       logic:
       - !type:TelegraphedAttackFollowingEveryone
         protos: [ TelegraphBossElderWarningShotPre ]
     # Single Out - large area attack around the furthest player
-    - cooldownSeconds: 15
+    - cooldownSeconds: 10
       considerations:
       - !type:HealthInRangeConsideration
         maxHealth: 0.9

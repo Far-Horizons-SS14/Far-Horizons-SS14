@@ -1,5 +1,4 @@
-﻿using Content.Client.Beam.Components;
-using Content.Shared.Beam;
+﻿using Content.Shared.Beam;
 using Content.Shared.Beam.Components;
 using Robust.Client.GameObjects;
 using Robust.Shared.Physics.Components;
@@ -26,8 +25,6 @@ public sealed partial class BeamSystem : SharedBeamSystem
 
         if (TryComp<SpriteComponent>(beam, out var sprites))
         {
-            _sprite.SetRotation((beam, sprites), args.UserAngle);
-
             if (args.BodyState != null && Prototype(beam)?.ID == "Lightning")
             {
                 _sprite.LayerSetRsiState((beam, sprites), 0, args.BodyState);

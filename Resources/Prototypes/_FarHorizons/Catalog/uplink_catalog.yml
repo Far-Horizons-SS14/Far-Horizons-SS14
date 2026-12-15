@@ -1,3 +1,53 @@
+- type: listing
+  id: UplinkPsychologistTraitorLetter
+  name: uplink-psychologist-traitor-letter-name
+  description: uplink-psychologist-traitor-letter-desc
+  productEntity: PsychologistTraitorLetter
+  cost:
+    Telecrystal: 6
+  categories:
+  - UplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Psychologist
+  - !type:BuyerAntagCondition
+    whitelist:
+    - Traitor
+    - TraitorSleeper
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyerWhitelistCondition
+    blacklist:
+      components:
+      - SurplusBundle
+  disableRefund: true
+
+- type: listing
+  id: UplinkPsychologistThiefLetter
+  name: uplink-psychologist-thief-letter-name
+  description: uplink-psychologist-thief-letter-desc
+  productEntity: PsychologistThiefLetter
+  cost:
+    Telecrystal: 4
+  categories:
+  - UplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Psychologist
+  - !type:BuyerAntagCondition
+    whitelist:
+    - Traitor
+    - TraitorSleeper
+  - !type:ListingLimitedStockCondition
+    stock: 2
+  - !type:BuyerWhitelistCondition
+    blacklist:
+      components:
+      - SurplusBundle
+  disableRefund: true
+
 # Uplink Catalog for M81A1 "Fissure" Crate Bundle
 
 - type: listing
@@ -379,8 +429,8 @@
   productEntity: BriefcaseWeaponIFA30Filled
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 14
+    Telecrystal: 12
   cost:
-    Telecrystal: 20
+    Telecrystal: 15
   categories:
     - UplinkCybernetics
