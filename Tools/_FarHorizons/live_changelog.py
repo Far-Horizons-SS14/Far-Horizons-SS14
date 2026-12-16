@@ -10,6 +10,7 @@ from git import Repo
 
 DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", None)
 CHANGELOG_FILE = os.environ.get("CHANGELOG_FILE", "Resources/Changelog/ChangelogFarHorizons.yml")
+DISCORD_ROLE_ID = os.environ.get("DISCORD_ROLE_ID", "1423332975688286308").strip() # Changelog ping role
 
 TYPES_TO_EMOJI = {"Fix": "🐛", "Add": "🆕", "Remove": "❌", "Tweak": "⚒️"}
 
@@ -39,8 +40,15 @@ def main():
             "embeds": batch,
             "allowed_mentions": {"parse": []},
         }
-        if i == 0 and header:
-            payload["content"] = header
+        if i == 0:
+            content = []
+            if DISCORD_ROLE_ID:
+                content.append(f"<@&{DISCORD_ROLE_ID}>")
+                payload["allowed_mentions"]["roles"] = [DISCORD_ROLE_ID]
+            if header:
+                content.append(header)
+            if content:
+                payload["content"] = "\n".join(content)
         post_with_retries(payload)
 
 
