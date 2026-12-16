@@ -14,12 +14,13 @@ using static Content.Shared.Paper.PaperComponent;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 // Starlight-start
-using Content.Shared.IdentityManagement;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Mind.Components;
-using Content.Shared.Roles;
 using Content.Shared._Starlight.Time;
 // Starlight-end
+using Content.Shared._FarHorizons.Factions;
+using Content.Shared.Mind;
+using Content.Shared.Roles.Components;
 
 namespace Content.Shared.Paper;
 
@@ -38,6 +39,8 @@ public sealed partial class PaperSystem : EntitySystem
     [Dependency] private SharedTimeSystem _timeSystem = default!; // Starlight-edit
 
     [Dependency] private EntityQuery<PaperComponent> _paperQuery = default!;
+
+    [Dependency] private ISharedFactionManager _factions = default!; // Far Horizons
 
     private static readonly ProtoId<TagPrototype> WriteIgnoreStampsTag = "WriteIgnoreStamps";
     private static readonly ProtoId<TagPrototype> WriteTag = "Write";
@@ -494,16 +497,16 @@ public sealed partial class PaperSystem : EntitySystem
         name = MetaData(identityEntity).EntityName;
         
         // Get role from mind system
+        // Far Horizons start - faction override
         if (TryComp<MindContainerComponent>(player, out var mindContainer) &&
-            mindContainer.Mind != null)
-        {
-            var roleSystem = EntityManager.System<SharedRoleSystem>();
-            var roleInfo = roleSystem.MindGetAllRoleInfo((mindContainer.Mind.Value, null));
-            if (roleInfo.Count > 0)
-            {
-                role = Loc.GetString(roleInfo[0].Name);
-            }
-        }
+            mindContainer.Mind != null &&
+            TryComp<MindComponent>(mindContainer.Mind, out var mind) &&
+            mind.MindRoleContainer.ContainedEntities.Count > 0 &&
+            mind.MindRoleContainer.ContainedEntities.First() is {} firstRole &&
+            TryComp<MindRoleComponent>(firstRole, out var firstRoleComp) &&
+            firstRoleComp.JobPrototype != null)
+                role = _factions.OverrideLocalizedJobName((firstRoleComp.FactionPrototype, firstRoleComp.JobPrototype.Value));
+        // Far Horizons end
         
         // Format: "Rank Name, Role" or fallback combinations
         var signature = string.Empty;
