@@ -79,6 +79,7 @@ namespace Content.Client.Access.UI
                 };
             }
 
+            //FH start
             // Wire up alert level presses -> submit list
             foreach (var (id, button) in _alertButtons.ButtonsList)
             {
@@ -90,6 +91,7 @@ namespace Content.Client.Access.UI
                             .ToList());
                 };
             }
+            //FH end
         }
 
         public void UpdateState(IPrototypeManager protoManager, AccessOverriderBoundUserInterfaceState state)
