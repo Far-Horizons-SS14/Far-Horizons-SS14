@@ -1,0 +1,17 @@
+- type: entity
+  parent: GlassBox
+  id: GlassBoxLibrary
+  suffix: Library, NT
+  components:
+  - type: ContainerFill
+    containers:
+      board: [DoorElectronicsLibrary]
+
+- type: entity
+  parent: GlassBox
+  id: GlassBoxLibraryNS
+  suffix: Library, NS
+  components:
+  - type: ContainerFill
+    containers:
+      board: [DoorElectronicsNSLibrary]
