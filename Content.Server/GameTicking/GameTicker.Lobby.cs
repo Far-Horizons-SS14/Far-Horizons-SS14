@@ -60,12 +60,18 @@ namespace Content.Server.GameTicking
                 EntityQueryEnumerator<StationJobsComponent, StationSpawningComponent, MetaDataComponent>();
 
             var foundOne = false;
+            var foundMany = false; // Far Horizons
 
             while (query.MoveNext(out _, out _, out var meta))
             {
                 foundOne = true;
                 if (stationNames.Length > 0)
-                    stationNames.Append('\n');
+                // Far Horizons start
+                {
+                    stationNames.Append(", ");
+                    foundMany = true;
+                }
+                // Far Horizons end
 
                 stationNames.Append(meta.EntityName);
             }
@@ -89,7 +95,8 @@ namespace Content.Server.GameTicking
                 ("gmTitle", string.IsNullOrWhiteSpace(GamemodeNameOverride) ? gmTitle : Loc.GetString(GamemodeNameOverride)), //Starlight edit: gamemode name override
                 ("desc", string.IsNullOrWhiteSpace(GamemodeDescOverride) ? desc : Loc.GetString(GamemodeDescOverride)), //Starlight edit: gamemode desc override
                 ("factionName", _factions.GetCurrentFaction() is null ? Loc.GetString("game-ticker-no-faction-selected") : _factions.GetCurrentFaction()!.Name), //Far Horizons edit: factions
-                ("factionColor", _factions.GetCurrentFaction() is null ? "yellow" : _factions.GetCurrentFaction()!.Color)); //Far Horizons edit: factions
+                ("factionColor", _factions.GetCurrentFaction() is null ? "yellow" : _factions.GetCurrentFaction()!.Color), //Far Horizons edit: factions
+                ("mapText", foundMany ? Loc.GetString("game-ticker-get-info-map-plural") : Loc.GetString("game-ticker-get-info-map-singular"))); //Far Horizons grammar
         }
 
         private TickerConnectionStatusEvent GetConnectionStatusMsg()
