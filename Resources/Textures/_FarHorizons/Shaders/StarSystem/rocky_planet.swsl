@@ -22,9 +22,11 @@ highp vec2 getTerrainUV(highp vec2 sphereCoord) {
 
     highp float c = cos(rotationAngle);
     highp float s = sin(rotationAngle);
-    highp vec2 surfaceCoord = mat2(c, -s, s, c) * sphereCoord;
+    highp mat2 rot = mat2(c, -s, s, c);
+    highp vec3 viewed = applyViewToSurface(sphereCoord, z);
+    highp vec2 surfaceCoord = rot * viewed.xy;
 
-    highp float longitude = atan(surfaceCoord.x, max(z, 0.001)); 
+    highp float longitude = atan(surfaceCoord.x, max(viewed.z, 0.001)); 
     highp float latitude = asin(clamp(surfaceCoord.y, -0.999, 0.999));
 
     highp float pitchScale = 1.0 + sin(axialPitch) * 0.8;
@@ -61,6 +63,7 @@ void fragment() {
     highp vec3 lightDir3D;
     highp vec3 incomingLight;
     calculateLightingSetup(lightDir2D, lightDir3D, incomingLight);
+    highp vec3 surfaceLightDir = applyViewToLight(lightDir3D);
 
     highp vec4 finalComposite = vec4(0.0);
     highp vec4 bgRing = vec4(0.0);
@@ -79,7 +82,7 @@ void fragment() {
     if (hasAtmosphere && dist > coreRadius) {
         highp vec2 sphereCoord = offset / coreRadius;
         highp vec4 halo = renderAtmosphereHalo(
-            sphereCoord, dist / coreRadius, lightDir3D, incomingLight,
+            sphereCoord, dist / coreRadius, surfaceLightDir, incomingLight,
             atmosphereColor, atmosphereThickness, atmosphereDensity, 
             atmosphereHeightFalloff, atmosphereSunScattering
         );
@@ -136,10 +139,10 @@ void fragment() {
         highp float liquidMask = smoothstep(liquidLevel + 0.005, liquidLevel - 0.005, carvedH);
         highp vec3 finalNormal = mix(terrainNormal, baseNormal, liquidMask);
 
-        highp float NdotL = dot(terrainNormal, lightDir3D); 
+        highp float NdotL = dot(terrainNormal, surfaceLightDir); 
         
         highp float slopeShadow = smoothstep(-shadowSoftness - 0.2, shadowSoftness + 0.3, NdotL);
-        highp float baseNdotL = dot(baseNormal, lightDir3D);
+        highp float baseNdotL = dot(baseNormal, surfaceLightDir);
         highp float terminatorMask = smoothstep(-shadowSoftness - 0.05, shadowSoftness + 0.05, baseNdotL);
         highp float shadowFactor = slopeShadow * terminatorMask;
 
@@ -153,7 +156,8 @@ void fragment() {
 
         highp vec3 landColor = samplePlanetPalette(paletteIndex);
         highp vec3 capColor = samplePlanetPalette(polarCapColor);
-        landColor = applyPolarCaps(landColor, capColor, sphereCoord, z, carvedH);
+        highp vec3 vp = applyViewToSurface(sphereCoord, z);
+        landColor = applyPolarCaps(landColor, capColor, vp.xy, vp.z, carvedH);
         landColor *= mix(0.7, 1.0, 1.0 - slope);
 
         landColor = applyColorShifts(
@@ -173,20 +177,20 @@ void fragment() {
         highp float liquidDepth = clamp((liquidLevel - carvedH) / max(0.01, liquidLevel), 0.0, 1.0);
         highp vec3 litLiquid = shadeLiquid(
             liquidDepth, finalNormal, viewDir, 
-            lightDir3D, incomingLight, shadowFactor
+            surfaceLightDir, incomingLight, shadowFactor
         );
 
         highp vec3 litColor = mix(litLand, litLiquid, liquidMask);
 
         if (hasAtmosphere) {
-            highp float cloudShadow = calculateCloudShadow(sphereCoord, z, lightDir3D);
+            highp float cloudShadow = calculateCloudShadow(sphereCoord, z, surfaceLightDir);
             litColor *= cloudShadow;
 
-            highp vec4 clouds = renderCloudLayer(sphereCoord, z, lightDir3D, incomingLight, baseNormal);
+            highp vec4 clouds = renderCloudLayer(sphereCoord, z, surfaceLightDir, incomingLight, baseNormal);
             litColor = mix(litColor, clouds.rgb, clouds.a);
 
             litColor = applySurfaceAtmosphere(
-                litColor, z, carvedH, lightDir3D, incomingLight,
+                litColor, z, carvedH, surfaceLightDir, incomingLight,
                 baseNormal, atmosphereColor, atmosphereDensity, atmosphereSunScattering
             );
         }

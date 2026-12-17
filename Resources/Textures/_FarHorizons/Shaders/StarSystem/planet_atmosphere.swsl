@@ -79,12 +79,13 @@ highp vec3 applySurfaceAtmosphere(
 
 highp vec2 getCloudUV(highp vec2 sphereCoord, highp float z) {
     highp vec2 elevatedCoord = sphereCoord * (1.0 + cloudHeight * (1.0 - z));
+    highp vec3 viewed = applyViewToSurface(elevatedCoord, z);
 
     highp float c = cos(rotationAngle);
     highp float s = sin(rotationAngle);
-    highp vec2 surfaceCoord = mat2(c, -s, s, c) * elevatedCoord;
+    highp vec2 surfaceCoord = mat2(c, -s, s, c) * viewed.xy;
 
-    highp float longitude = atan(surfaceCoord.x, max(z, 0.001)); 
+    highp float longitude = atan(surfaceCoord.x, max(viewed.z, 0.001));
     highp float latitude = asin(clamp(surfaceCoord.y, -0.999, 0.999));
 
     highp float pitchScale = 1.0 + sin(axialPitch) * 0.8;
