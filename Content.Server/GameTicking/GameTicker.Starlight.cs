@@ -11,7 +11,7 @@ using Robust.Shared.Localization;
 using static Content.Shared.Administration.Notes.AdminMessageEuiState;
 
 namespace Content.Server.GameTicking;
-public sealed partial class GameTicker //🌟Starlight🌟
+public sealed partial class GameTicker : IDisposable //🌟Starlight🌟
 {
 
     #region Starlight
@@ -149,7 +149,10 @@ public sealed partial class GameTicker //🌟Starlight🌟
 
 
         _timer = new(StarlightStatus, null, TimeSpan.Zero, TimeSpan.FromSeconds(1));
+        Subs.RegisterUnsubscription(Dispose);
     }
+
+    public void Dispose() => _timer?.Dispose();
 
     private void StarlightStatus(object? _)
     {
