@@ -333,7 +333,7 @@
   suffix: Security, Lawyer, NS, Locked
   components:
   - type: AccessReader
-    access: [["SecurityNS"], ["Lawyer"]]
+    access: [["SecurityNS"], ["LawyerNS"]]
 
 - type: entity
   parent: DoorElectronicsNS
@@ -357,7 +357,7 @@
   suffix: Courtroom, NS, Locked
   components:
   - type: AccessReader
-    access: [["Executive"], ["SecurityNS"], ["Lawyer"]]
+    access: [["Executive"], ["SecurityNS"], ["LawyerNS"]]
 
 #region Medical
 

@@ -100,7 +100,7 @@
     locked: false
   - type: LockVisuals
   - type: AccessReader
-    access: [["Medical"]]
+    access: [["Medical"], ["MedicalNS"]] # Far Horizons - add MedicalNS
   - type: Damageable
     damageModifierSet: Inflatable
   - type: Injurable

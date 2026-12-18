@@ -159,7 +159,7 @@
   - type: StaticPrice
     price: 200
   - type: AccessReader
-    access: [["Atmospherics"], ["Engineering"], ["Research"]]
+    access: [["Atmospherics"], ["Engineering"], ["Research"], ["AtmosphericsNS"], ["EngineeringNS"], ["ResearchNS"]] #FH - add NS accesses
   - type: Lock
     locked: false
   - type: GuideHelp
