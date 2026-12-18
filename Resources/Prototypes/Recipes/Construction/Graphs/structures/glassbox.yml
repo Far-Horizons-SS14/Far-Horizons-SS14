@@ -41,12 +41,21 @@
           conditions:
             - !type:EntityAnchored
           steps:
-            - tag: SignalTrigger
-              name: construction-graph-tag-signal-trigger
+# Far Horizons start - replace SignalTrigger with DoorElectronics
+            - component: DoorElectronics
+              store: board
+              name: construction-graph-component-door-electronics-circuit-board
               icon:
-                sprite: Objects/Devices/signaltrigger.rsi
-                state: signaltrigger
-              doAfter: 0.5
+                sprite: Objects/Misc/module.rsi
+                state: door_electronics
+              doAfter: 1
+#            - tag: SignalTrigger
+#              name: construction-graph-tag-signal-trigger
+#              icon:
+#                sprite: Objects/Devices/signaltrigger.rsi
+#                state: signaltrigger
+#              doAfter: 0.5
+# Far Horizons end
 
         - to: boxMissingWires
           conditions:
@@ -75,11 +84,17 @@
             - tool: Prying
               doAfter: 0.5
           completed:
-            - !type:SpawnPrototype
-              prototype: SignalTrigger
-              amount: 1
+# Far Horizons start - replace SignalTrigger with DoorElectronics
+          - !type:EmptyContainer
+            container: board
+            pickup: true
+#           - !type:SpawnPrototype
+#              prototype: SignalTrigger
+#              amount: 1
+# Far Horizons end
 
     - node: boxMissingRGlass
+      entity: GlassBoxFrame # Far Horizons
       edges:
         - to: boxRGlassUnsecured
           conditions:
@@ -97,6 +112,7 @@
               doAfter: 0.5
 
     - node: boxRGlassUnsecured
+      entity: GlassBoxFrame # Far Horizons
       edges:
         - to: glassBox
           conditions:
@@ -124,14 +140,17 @@
             - tool: Prying
               doAfter: 2
           completed:
+            - !type:EmptyAllContainers
             - !type:SpawnPrototype
               prototype: ShardGlassReinforced
               amount: 1
 
     - node: glassBox
-      entity: GlassBoxLaser
+      entity: GlassBox # Far Horizons - start from GlassBox instead of GlassBoxLaser
       edges:
         - to: boxMissingWires
+          conditions:
+            - !type:Locked
           steps:
             - tool: Screwing
               doAfter: 4
@@ -152,9 +171,29 @@
             - !type:SpawnPrototype
               prototype: CableApcStack1
               amount: 2
-            - !type:SpawnPrototype
-              prototype: SignalTrigger
-              amount: 1
+# Far Horizons - the original door electronics are ejected by EmptyAllContainers
+#            - !type:SpawnPrototype
+#              prototype: SignalTrigger
+#              amount: 1
             - !type:SpawnPrototype
               prototype: SheetRGlass1
               amount: 5
+
+# Far Horizons start - reversible deconstruction for unlocked cases
+        - to: boxMissingRGlass
+          conditions:
+            - !type:Open
+            - !type:Locked
+              locked: false
+            - !type:ContainerEmpty
+              container: ItemCabinet
+          steps:
+            - tool: Prying
+              doAfter: 3
+          completed:
+            - !type:EmptyContainer
+              container: ItemCabinet
+            - !type:SpawnPrototype
+              prototype: SheetRGlass1
+              amount: 5
+# Far Horizons end

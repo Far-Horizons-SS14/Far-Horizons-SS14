@@ -64,6 +64,11 @@ public static partial class GameDataScrounger
     /// </summary>
     private static Dictionary<string, EntityMetadata>? _entitiesMetaIndex = null;
 
+    /// <summary>
+    /// Far Horizons - Map pool to map id index
+    /// </summary>
+    private static readonly Dictionary<string, string[]> MapPoolIndex = new();
+
     private sealed class EntityMetadata
     {
         public required string Id;
@@ -102,6 +107,21 @@ public static partial class GameDataScrounger
             Scrounge();
 
             return _prototypeIndex[kind].ToArray();
+        }
+    }
+
+    /// <summary>
+    /// Far Horizons - Gets the game-map prototype IDs listed in a gameMapPool prototype.
+    /// </summary>
+    public static string[] MapsInPool(string pool)
+    {
+        if (NoScrounging)
+            return Array.Empty<string>();
+
+        lock (DataLock)
+        {
+            Scrounge();
+            return MapPoolIndex[pool].ToArray();
         }
     }
 
@@ -237,6 +257,15 @@ public static partial class GameDataScrounger
 
                 if (!@abstract)
                     yield return (((YamlScalarNode)type).Value!, ((YamlScalarNode)id).Value!);
+
+                // Far Horizons start - Keep an index of the map pools and their contents so we can use that to define
+                // test lists based on "maps currently in the pool"
+                if (!@abstract && type is YamlScalarNode { Value: "gameMapPool" })
+                {
+                    MapPoolIndex.Add(id.AsString(),
+                        ((YamlSequenceNode)entryMapping["maps"]).Children.Select(map => map.AsString()).ToArray());
+                }
+                // Far Horizons end
 
                 // If we're an entity prototype..
                 if (type is not YamlScalarNode { Value: "entity" })

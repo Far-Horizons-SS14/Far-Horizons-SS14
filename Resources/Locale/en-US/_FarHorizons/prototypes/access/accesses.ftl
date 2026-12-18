@@ -1,6 +1,8 @@
 #NanoTrasen
 id-card-access-level-ntrep-fh = NanoTrasen Representive
 
+id-card-access-level-library = Library
+
 ##NeoSol
 #Executive
 id-card-access-level-executive = Executive

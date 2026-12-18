@@ -42,7 +42,9 @@ void fragment() {
 
         highp float c = cos(rotationAngle);
         highp float s = sin(rotationAngle);
-        highp vec2 surfaceCoord = mat2(c, -s, s, c) * sphereCoord;
+        highp mat2 rot = mat2(c, -s, s, c);
+        highp vec3 viewed = applyViewToSurface(sphereCoord, z);
+        highp vec2 surfaceCoord = rot * viewed.xy;
 
         highp float longitude = atan(surfaceCoord.x, max(z, 0.001)); 
         
@@ -76,7 +78,7 @@ void fragment() {
             hueShiftMultiplier, saturationShiftMultiplier
         );
 
-        highp vec3 normal = vec3(sphereCoord, z); 
+        highp vec3 normal = viewed; 
         highp float NdotL = dot(normal, lightDir3D); 
         
         highp float safeAtmo = clamp(atmosphereDepth, 0.0, 1.0);

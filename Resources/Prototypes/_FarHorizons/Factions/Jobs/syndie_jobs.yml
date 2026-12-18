@@ -137,6 +137,7 @@
     - TheatreNS
     - KitchenNS
     - ChapelNS
+    - LibraryNS
     - HydroponicsNS
     - ExternalNS
     - CryogenicsNS
@@ -155,7 +156,7 @@
     - Mining 
     - SalvageLead 
     - Salvage
-    - Lawyer
+    - LawyerNS
     - Cargo
     special: *neosol_command_mindshield
 
@@ -221,7 +222,7 @@
       - BrigmedicNS
       - SurgeryNS
       - ParamedicNS
-      - Lawyer
+      - LawyerNS
       - Salvage
       - Mining
       - SalvageLead
@@ -391,6 +392,7 @@
     access:
     - ServiceNS
     - MaintenanceNS
+    - LibraryNS
 
 - type: factionJobAssignment
   id: SyndieMime
