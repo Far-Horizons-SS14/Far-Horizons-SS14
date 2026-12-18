@@ -733,7 +733,7 @@
 
 - type: entity
   name: pill
-  suffix: Tricordrazine 40u # Far Horizons
+  suffix: Tricordrazine 20u
   parent: Pill
   id: PillTricordrazine
   components:
@@ -742,21 +742,21 @@
   - type: Sprite
     state: pill3
   - type: Label
-    currentLabel: tricordrazine 40u # Far Horizons
+    currentLabel: tricordrazine 20u
   - type: Solution
     solution:
       reagents:
       - ReagentId: Tricordrazine
-        Quantity: 40 # Far Horizons
+        Quantity: 20
 
 - type: entity
   name: pill canister
   parent: PillCanister
   id: PillCanisterTricordrazine
-  suffix: Tricordrazine 40u, 10 # Far Horizons - more pills
+  suffix: Tricordrazine 20u, 10 # Far Horizons - more pills
   components:
   - type: Label
-    currentLabel: tricordrazine 40u
+    currentLabel: tricordrazine 20u
   - type: EntityTableContainerFill
     containers:
       storagebase:
