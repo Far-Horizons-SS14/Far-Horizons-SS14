@@ -15,6 +15,9 @@
   components:
   - type: AccessReader
     access: [["Robotics"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 # Freelance
 - type: entity
@@ -33,6 +36,9 @@
   components:
   - type: AccessReader
     access: [["Surgery"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 # Paramedic
 - type: entity
@@ -42,19 +48,28 @@
   components:
   - type: AccessReader
     access: [["Paramedic"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsMining
   suffix: Mining, Locked
   components:
-    - type: AccessReader
-      access: [["Mining"]]
+  - type: AccessReader
+    access: [["Mining"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity # Combination door for salvage and mining access
   parent: DoorElectronics
   id: DoorElectronicsSalvageMining
   suffix: Salvage, Mining, Locked
   components:
-    - type: AccessReader
-      access: [["Salvage"], ["Mining"]]
+  - type: AccessReader
+    access: [["Salvage"], ["Mining"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end

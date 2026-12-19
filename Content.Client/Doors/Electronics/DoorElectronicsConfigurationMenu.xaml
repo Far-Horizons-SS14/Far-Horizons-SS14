@@ -1,12 +1,24 @@
 <!-- Starlight edit Start: Access Groups for Door electronics -->
 <DefaultWindow xmlns="https://spacestation14.io"
             xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
+            xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
             MinSize="500 200">
     <BoxContainer Orientation="Vertical">
         <BoxContainer Orientation="Horizontal">
             <Control Name="AccessGroupControlContainer" />
             <cc:VSeparator Color="#a88b5e" Margin="5 0 5 0" />
             <Control Name="AccessLevelControlContainer" />
+            <!-- FH start: Alert Level Access -->
+            <cc:VSeparator Color="#a88b5e" Margin="5 0 5 0" Name="AlertLevelMargin"/>
+            <!-- Separator -->
+            <BoxContainer Orientation="Vertical" Name="AlertLevelBox">
+                <controls:StripeBack HorizontalExpand="True">
+                    <Label Text="Emergency Access" HorizontalAlignment="Center"/>
+                </controls:StripeBack>
+                <Control Name="AlertLevelAccessControlContainer"/>
+                <!-- Alert Level Buttons -->
+            </BoxContainer>
+            <!-- FH start: Alert Level Access -->
         </BoxContainer>
     </BoxContainer>
 </DefaultWindow>

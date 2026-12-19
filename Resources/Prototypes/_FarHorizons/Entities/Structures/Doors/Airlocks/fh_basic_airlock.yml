@@ -2,6 +2,7 @@
 # - add FHDoor so it rotates on spawn to fit walls
 # - add StructureOcclusion so it occludes sound
 # - add fixVacuum to Airtight so it doesn't flicker you to suffocating if you walk through them quickly
+# - add AlertLevelAccess so some airlocks can be automatically EAed during certain alerts based on their DoorElectronics
 # - use FH construction graph and paint group
 # From RMC:
 # - override the sprite setup using the RMC sprite layers, except as noted for emags
@@ -28,7 +29,7 @@
       map: ["enum.DoorVisualLayers.BaseBolted"]
     - state: spark
       shader: unshaded
-      map: ["enum.DoorVisualLayers.BaseEmergencyAccess", "enum.DoorVisualLayers.BaseEmagging"] # FH - Added BaseEmagging so emag animations show up
+      map: ["enum.DoorVisualLayers.BaseEmergencyAccess"] # removed the EMAG mapping from this so EA animations would play normally, better this than EA lights not working
     - state: panel_open
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
     - state: electrified_ai
@@ -74,6 +75,8 @@
   - type: IconSmooth # From RMC, makes walls show as connected to the airlock when adjacent
     key: walls
     mode: NoSprite
+  - type: AlertLevelAccess
+    containerAlertLevelsProvider: board
 
 - type: entity
   id: FHAirlockGlass

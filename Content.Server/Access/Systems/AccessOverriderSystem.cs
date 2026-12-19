@@ -1,5 +1,8 @@
 using System.Linq;
+using Content.Server._FarHorizons.AlertLevelAccess;
+using Content.Server.AlertLevel;
 using Content.Server.Popups;
+using Content.Shared._FarHorizons.AlertLevelAccess;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -9,11 +12,10 @@ using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
-using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
-using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using static Content.Shared._FarHorizons.AlertLevelAccess.AlertLevelAccessComponent;
 using static Content.Shared.Access.Components.AccessOverriderComponent;
 
 namespace Content.Server.Access.Systems;
@@ -29,6 +31,7 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
     [Dependency] private SharedAudioSystem _audioSystem = default!;
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!; // Starlight-edit
+    [Dependency] private AlertLevelAccessSystem _alertLevelAccessSystem = default!; //FH
 
     public override void Initialize()
     {
@@ -47,6 +50,7 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
             subs.Event<BoundUIOpenedEvent>(UpdateUserInterface);
             subs.Event<BoundUIClosedEvent>(OnClose);
             subs.Event<WriteToTargetAccessReaderIdMessage>(OnWriteToTargetAccessReaderIdMessage);
+            subs.Event<WriteToTargetAlertLevelAccessIdMessage>(OnWriteToTargetAlertLevelAccessIdMessage); //FH
         });
     }
 
@@ -100,6 +104,19 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
 
         UpdateUserInterface(uid, component, args);
     }
+
+    //FH start
+    // duplicate of above, modified for alertlevelaccess
+    private void OnWriteToTargetAlertLevelAccessIdMessage(EntityUid uid, AccessOverriderComponent component, WriteToTargetAlertLevelAccessIdMessage args)
+    {
+        if (args.Actor is not { Valid: true } player)
+            return;
+
+        TryWriteToTargetAlertLevelAccessId(uid, args.AlertList, player, component);
+
+        UpdateUserInterface(uid, component, args);
+    }
+    //FH end
 
     // Starlight-edit: Start
     private void OnAccessGroupSelected(EntityUid uid, AccessOverriderComponent component, AccessGroupSelectedMessage args)
@@ -247,6 +264,19 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
         }
         var groupsArray = availableGroups.ToArray();
         // Starlight edit End
+
+        //FH start
+        var hasalertcomp = false;
+        List<string>? alertlevels = [];
+        var stationalertlevels = _prototypeManager.Index<AlertLevelPrototype>(AlertLevelSystem.DefaultAlertLevelSet).Levels.Keys.ToList();
+
+        if (TryComp<AlertLevelAccessComponent>(component.TargetAccessReaderId, out var alertcomp))
+        {
+            hasalertcomp = true;
+            alertlevels = _alertLevelAccessSystem.GetAlertLevelsProvider(component.TargetAccessReaderId, alertcomp).Comp.AlertLevels;
+        }
+        //FH end
+
         var newState = new AccessOverriderBoundUserInterfaceState(
             component.PrivilegedIdSlot.HasItem,
             PrivilegedIdIsAuthorized(uid, component),
@@ -260,6 +290,11 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
             targetLabelColor,
             groupsArray,
             component.CurrentAccessGroup, // Starlight
+            //FH start
+            hasalertcomp,
+            alertlevels,
+            stationalertlevels,
+            //FH end
             component.ShowPrivilegedId);
 
         _userInterface.SetUiState(uid, AccessOverriderUiKey.Key, newState);
@@ -368,6 +403,53 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
         var ev = new OnAccessOverriderAccessUpdatedEvent(player);
         RaiseLocalEvent(component.TargetAccessReaderId, ref ev);
     }
+
+    //FH start
+    // duplicate of above, modified for alertlevelaccess
+    /// <summary>
+    /// Called whenever an alert level button is pressed, adding or removing that alert level.
+    /// </summary>
+    private void TryWriteToTargetAlertLevelAccessId(EntityUid uid,
+        List<string> newAlertList,
+        EntityUid player,
+        AccessOverriderComponent? component = null)
+    {
+        if (!Resolve(uid, ref component) || component.TargetAccessReaderId is not { Valid: true })
+            return;
+
+        if (!PrivilegedIdIsAuthorized(uid, component))
+            return;
+
+        if (!_interactionSystem.InRangeUnobstructed(player, component.TargetAccessReaderId))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("access-overrider-out-of-range"), player, player);
+
+            return;
+        }
+
+        if (!TryComp<AlertLevelAccessComponent>(component.TargetAccessReaderId, out var alertaccesscomp))
+            return;
+
+        var primaryalert = _alertLevelAccessSystem.GetAlertLevelsProvider(component.TargetAccessReaderId, alertaccesscomp);
+        var oldAlerts = primaryalert.Comp.AlertLevels;
+
+        if (oldAlerts.SequenceEqual(newAlertList))
+            return;
+
+        var addedTags = newAlertList.Except(oldAlerts).Select(tag => "+" + tag).ToList();
+        var removedTags = oldAlerts.Except(newAlertList).Select(tag => "-" + tag).ToList();
+
+        _adminLogger.Add(LogType.Action, LogImpact.High,
+            $"{ToPrettyString(player):player} has modified {ToPrettyString(primaryalert):entity} with the following allowed access level holders: [{string.Join(", ", addedTags.Union(removedTags))}] [{string.Join(", ", newAlertList)}]");
+
+        //no need to be fancy, just set the component
+        primaryalert.Comp.AlertLevels = newAlertList;
+
+        var ev = new OnAccessOverriderAccessUpdatedEvent(player);
+        RaiseLocalEvent(component.TargetAccessReaderId, ref ev);
+    }
+
+    //FH end
 
     /// <summary>
     /// Returns true if there is an ID in <see cref="AccessOverriderComponent.PrivilegedIdSlot"/> and said ID satisfies the requirements of <see cref="AccessReaderComponent"/>.

@@ -34,6 +34,9 @@
   components:
   - type: AccessReader
     access: [["Command"], ["Security"], ["Lawyer"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 #NTR Office
 - type: entity
@@ -70,6 +73,9 @@
   components:
   - type: AccessReader
     access: [["Security"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 #region Lambda Squadron
 - type: entity
@@ -152,6 +158,9 @@
   components:
   - type: AccessReader
     access: [["Executive"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -160,6 +169,9 @@
   components:
   - type: AccessReader
     access: [["SecurityNS"], ["Executive"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 #region Service
 - type: entity
@@ -177,6 +189,9 @@
   components:
   - type: AccessReader
     access: [["BarNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -185,6 +200,9 @@
   components:
   - type: AccessReader
     access: [["BarNS"], ["KitchenNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -193,6 +211,9 @@
   components:
   - type: AccessReader
     access: [["HydroponicsNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -201,6 +222,9 @@
   components:
   - type: AccessReader
     access: [["ChapelNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -209,6 +233,9 @@
   components:
   - type: AccessReader
     access: [["TheatreNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -217,6 +244,9 @@
   components:
   - type: AccessReader
     access: [["KitchenNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -225,6 +255,9 @@
   components:
   - type: AccessReader
     access: [["KitchenNS"], ["HydroponicsNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -233,6 +266,9 @@
   components:
   - type: AccessReader
     access: [["JanitorNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -241,6 +277,9 @@
   components:
   - type: AccessReader
     access: [["ServiceNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -249,6 +288,9 @@
   components:
   - type: AccessReader
     access: [["ServiceNS"], ["TheatreNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 #region Engineering
 
@@ -259,6 +301,9 @@
   components:
   - type: AccessReader
     access: [["AtmosphericsNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -267,6 +312,9 @@
   components:
   - type: AccessReader
     access: [["EngineeringNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 #region Science
 - type: entity
@@ -276,6 +324,9 @@
   components:
   - type: AccessReader
     access: [["MedicalNS"], ["DetectiveNS"], ["ChapelNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -284,6 +335,9 @@
   components:
   - type: AccessReader
     access: [["ResearchNS"], ["MedicalNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -292,6 +346,9 @@
   components:
   - type: AccessReader
     access: [["ResearchNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -300,6 +357,9 @@
   components:
   - type: AccessReader
     access: [["RoboticsNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 # region Security
 
@@ -318,6 +378,9 @@
   components:
   - type: AccessReader
     access: [["DetectiveNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -326,6 +389,9 @@
   components:
   - type: AccessReader
     access: [["SecurityNS"], ["CadetNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -334,6 +400,9 @@
   components:
   - type: AccessReader
     access: [["SecurityNS"], ["LawyerNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -342,6 +411,9 @@
   components:
   - type: AccessReader
     access: [["BrigNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -350,6 +422,9 @@
   components:
   - type: AccessReader
     access: [["SecurityNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -358,6 +433,9 @@
   components:
   - type: AccessReader
     access: [["Executive"], ["SecurityNS"], ["LawyerNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 #region Medical
 
@@ -368,6 +446,9 @@
   components:
   - type: AccessReader
     access: [["ChemistryNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -376,6 +457,9 @@
   components:
   - type: AccessReader
     access: [["MedicalNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -384,6 +468,9 @@
   components:
   - type: AccessReader
     access: [["SurgeryNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 - type: entity
   parent: DoorElectronicsNS
@@ -392,6 +479,9 @@
   components:
   - type: AccessReader
     access: [["ParamedicNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
 
 # region Representatives
 - type: entity
@@ -419,6 +509,10 @@
   components:
   - type: AccessReader
     access: [["ExternalNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta
+    - orange
 
 - type: entity
   parent: DoorElectronicsNS
@@ -427,6 +521,12 @@
   components:
   - type: AccessReader
     access: [["MaintenanceNS"]]
+  - type: AlertLevelAccess
+    alertLevels:
+    - delta 
+    - yellow
+    - red
+    - orange
 
 - type: entity
   parent: BaseDoorElectronicsHighCommand 
