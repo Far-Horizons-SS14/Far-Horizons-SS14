@@ -101,7 +101,7 @@ jobs:
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ github.token }}
-          commit-message: "Update changelog for ${{ steps.included.outputs.label }} [skip ci]"
+          commit-message: "Update changelog for ${{ steps.included.outputs.label }}"
           committer: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
           author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
           branch: ci/update-changelog
