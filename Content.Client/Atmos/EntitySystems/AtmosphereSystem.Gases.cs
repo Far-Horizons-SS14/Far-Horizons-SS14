@@ -46,10 +46,10 @@ public sealed partial class AtmosphereSystem
     public override float GetMass(float[] moles)
     {
         var tmp = new float[moles.Length];
-        NumericsHelpers.Multiply(moles, GasMolarMasses, tmp);
+        TensorPrimitives.Multiply(moles, GasMolarMasses, tmp);
 
         // Conversion of grams to kilograms.
-        return NumericsHelpers.HorizontalAdd(tmp) * Atmospherics.gToKg;
+        return TensorPrimitives.Sum(tmp) * Atmospherics.gToKg;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
