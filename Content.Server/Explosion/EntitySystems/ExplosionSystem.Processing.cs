@@ -444,7 +444,7 @@ public sealed partial class ExplosionSystem
 
                 // Far Horizons
                 if (_limbDamageableQuery.TryComp(entity, out var damageableLimb))
-                    _limbDamage.ChangeDamageRandom((entity, damageableLimb), damage * LIMB_DAMAGE_MULTIPLIER, ignoreResistances: true, ignoreGlobalModifiers: true);
+                    _limbDamage.ChangeDamageRandom((entity, damageableLimb), damage * LIMB_DAMAGE_MULTIPLIER, ignoreGlobalModifiers: true);
                 
                 // TODO EXPLOSIONS turn explosions into entities, and pass the the entity in as the damage origin.
                 _damageableSystem.ChangeDamage((entity, damageable), damage);
