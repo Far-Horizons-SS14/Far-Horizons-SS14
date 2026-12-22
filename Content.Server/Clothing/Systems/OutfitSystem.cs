@@ -83,7 +83,16 @@ public sealed partial class OutfitSystem : EntitySystem
                 continue;
 
             if (!_invSystem.TryGetSlotEntity(target, slotName, out var slotEnt))
+            {
+                // Far Horizons start
+                if (_container.TryGetContainer(target, slotName, out var container))
+                {
+                    foreach (var entProto in storageContainers)
+                        _container.Insert(SpawnAtPosition(entProto, coords), container);
+                }
+                // Far Horizons end
                 continue;
+            }
 
             if (TryComp<StorageComponent>(slotEnt, out var storage))
             {
