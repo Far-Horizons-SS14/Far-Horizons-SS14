@@ -19,7 +19,7 @@ public abstract partial class SharedSalvageSystem
     private SalvageWeatherMod _fallbackWeatherProto => 
         _proto.Index<SalvageWeatherMod>(FallbackWeather);
 
-    public SalvageMissionObjectivePrototype GetMissionObjective(System.Random rand, ProtoId<SalvageDifficultyPrototype> difficulty, ProtoId<SalvageBiomeModPrototype> biome, ProtoId<SalvageFactionPrototype> faction, ProtoId<SalvageDungeonModPrototype> dungeon)
+    public SalvageMissionObjectivePrototype GetMissionObjective(IRobustRandom rand, ProtoId<SalvageDifficultyPrototype> difficulty, ProtoId<SalvageBiomeModPrototype> biome, ProtoId<SalvageFactionPrototype> faction, ProtoId<SalvageDungeonModPrototype> dungeon)
     {
         var objectives = _proto.EnumeratePrototypes<SalvageMissionObjectivePrototype>()
                             .Where(p => 
@@ -41,7 +41,7 @@ public abstract partial class SharedSalvageSystem
         return objectives[0];
     }
 
-    public SalvageWeatherMod GetWeatherMod(System.Random rand, ProtoId<SalvageDifficultyPrototype> difficulty, ProtoId<SalvageBiomeModPrototype> biome, ref float rating)
+    public SalvageWeatherMod GetWeatherMod(IRobustRandom rand, ProtoId<SalvageDifficultyPrototype> difficulty, ProtoId<SalvageBiomeModPrototype> biome, ref float rating)
     {
         var searchRating = rating;
         var weathers = _proto.EnumeratePrototypes<SalvageWeatherMod>()

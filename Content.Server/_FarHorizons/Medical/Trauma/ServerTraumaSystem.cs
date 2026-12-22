@@ -28,9 +28,15 @@ public sealed partial class ServerTraumaSystem : TraumaSystem
     }
 
     [SubscribeLocalEvent(before: [typeof(VocalSystem)])]
-    private void OnScreamAction(Entity<SurgeryLimbStatusMuteComponent> ent, ref ScreamActionEvent args)
+    private void OnEmoteAction(Entity<SurgeryLimbStatusMuteComponent> ent, ref EmoteActionEvent args)
     {
         if (args.Handled)
+            return;
+
+        if (!ProtoMan.Resolve(args.Emote, out var emote))
+            return;
+
+        if (emote.Category.HasFlag(EmoteCategory.Vocal))
             return;
 
         _popup.PopupEntity(Loc.GetString("speech-muted"), ent, ent);

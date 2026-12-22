@@ -218,6 +218,8 @@
       FootLeft: {}
   - type: ToggleableClothing
     slot: head
+    verbText: toggle-clothing-verb-helmet
+    action: ActionToggleSuitPiece
   - type: Clothing #FH
     equipSound: /Audio/Mecha/mechmove03.ogg 
     unequipSound: /Audio/Mecha/mechmove03.ogg
@@ -297,6 +299,7 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHatHoodWinterDefault
     slot: head
+    verbText: toggle-clothing-verb-hood
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot {}
