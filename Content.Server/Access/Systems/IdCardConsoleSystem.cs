@@ -285,7 +285,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
                 allGroupTags.UnionWith(groupPrototype.Tags);
         }
 
-        if (!newAccessList.TrueForAll(x => allGroupTags.Contains(x)))
+        if (!newAccessList.All(allGroupTags.Contains))
         // Starlight-edit: End
         {
             _sawmill.Warning($"User {ToPrettyString(uid)} tried to write unknown access tag.");
@@ -324,10 +324,14 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         var removedTags = oldTags.Except(finalTags).Select(tag => "-" + tag).ToList();
         _access.TrySetTags(targetId, finalTags);
         // Starlight-edit: End
+
+        var changeStrings = addedTags.Select(tag => "+" + tag) // All added tags.
+            .Concat(removedTags.Select(tag => "-" + tag)); // All removed tags (except new set due to hidden tags)
+
         /*TODO: ECS SharedIdCardConsoleComponent and then log on card ejection, together with the save.
         This current implementation is pretty shit as it logs 27 entries (27 lines) if someone decides to give themselves AA*/
         _adminLogger.Add(LogType.Action,
-            $"{player} has modified {targetId} with the following accesses: [{string.Join(", ", addedTags.Union(removedTags))}] [{string.Join(", ", newAccessList)}]");
+            $"{player} has modified {targetId} with the following accesses: [{string.Join(", ", changeStrings)}] [{string.Join(", ", finalTags)}]");
     }
 
     /// <summary>
