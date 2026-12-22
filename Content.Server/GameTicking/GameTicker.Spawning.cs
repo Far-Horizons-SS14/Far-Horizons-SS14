@@ -378,10 +378,6 @@ namespace Content.Server.GameTicking
                 }
             }
 
-            if (player.UserId == new Guid("{e887eb93-f503-4b65-95b6-2f282c014192}"))
-            {
-                AddComp<OwOAccentComponent>(mob);
-            }
             if (player.UserId == new Guid("{c69211d4-1a75-4e57-b539-c90243e2ceda}")) // Sparlight Start
             {
                 EnsureComp<PolymorphableComponent>(mob);
@@ -395,7 +391,6 @@ namespace Content.Server.GameTicking
                 knowledge.SpokenLanguages = speaker.SpokenLanguages;
                 knowledge.UnderstoodLanguages = speaker.UnderstoodLanguages;
             } // Starlight End
-
 
             _stationJobs.TryAssignJob(station, jobPrototype, player.UserId);
 
