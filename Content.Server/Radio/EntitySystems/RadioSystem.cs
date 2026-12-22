@@ -2,7 +2,9 @@ using System.Linq;
 using Content.Server._Starlight.Language;
 using Content.Server._Starlight.Radio.Systems;
 using Content.Server.Administration.Logs;
+using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
+using Content.Server.Ghost;
 using Content.Server.Power.Components;
 using Content.Server.Starlight.TTS;
 using Content.Server.VoiceMask;
@@ -49,6 +51,8 @@ public sealed partial class RadioSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private RadioChimeSystem _chime = default!; //🌟Starlight🌟
     [Dependency] private LanguageSystem _language = default!; // Starlight
@@ -77,25 +81,41 @@ public sealed partial class RadioSystem : EntitySystem
 
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)
     {
-        if (TryComp(uid, out ActorComponent? actor))
+        if (!TryComp(uid, out ActorComponent? actor))
+            return;
+
+        var msg = args.OriginalChatMsg; // SL - ChatMsg -> OriginalChatMsg
+        if (_ghost.CanGhostWarp(actor.PlayerSession, out _))
         {
-            // Starlight - Start
-            var listener = component.Owner;
-            var msg = args.OriginalChatMsg;
-
-            // Far Horizons - When its a subdermal radio, we should also send the message to the sender, as they dont get local TTS message
-            var shouldSendMessageToSelf = args.MessageSource == uid
-                && TryComp<IntrinsicRadioTransmitterComponent>(uid, out var selfTransmitter)
-                && selfTransmitter.Channels.Contains(args.Channel.ID);
-
-            if (!_language.CanUnderstand(listener, args.Language.ID))
-                msg = args.LanguageObfuscatedChatMsg;
-            else if (args.MessageSource != uid || shouldSendMessageToSelf)
-                args.Receivers.Add(uid);
-
-            _netMan.ServerSendMessage(new MsgChatMessage { Message = msg }, actor.PlayerSession.Channel);
-            // Starlight - End
+            // Far Horizons - I munged the below block a bit to get the types to work out - upstream has a MsgChatMessage for msg, but we only want a ChatMessage.
+            //msg = new MsgChatMessage
+            //{
+            msg =
+                new ChatMessage(args.OriginalChatMsg)
+                {
+                    WrappedMessage = _chatManager.PrependFollowButtonIfAppropriate(
+                        args.OriginalChatMsg.WrappedMessage,
+                        args.MessageSource,
+                        actor.PlayerSession.Channel),
+            //    },
+            };
         }
+
+        // Starlight - Start
+        var listener = component.Owner;
+
+        // Far Horizons - When its a subdermal radio, we should also send the message to the sender, as they dont get local TTS message
+        var shouldSendMessageToSelf = args.MessageSource == uid
+            && TryComp<IntrinsicRadioTransmitterComponent>(uid, out var selfTransmitter)
+            && selfTransmitter.Channels.Contains(args.Channel.ID);
+
+        if (!_language.CanUnderstand(listener, args.Language.ID))
+            msg = args.LanguageObfuscatedChatMsg;
+        else if (args.MessageSource != uid || shouldSendMessageToSelf)
+            args.Receivers.Add(uid);
+
+        _netMan.ServerSendMessage(new MsgChatMessage { Message = msg }, actor.PlayerSession.Channel);
+        // Starlight - End
     }
 
     /// <summary>
