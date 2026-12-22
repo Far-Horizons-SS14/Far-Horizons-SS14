@@ -284,7 +284,7 @@
 
 #region Service
 - type: chameleonOutfit
-  id: BoxerChameleonOutfit
+  id: BoxerNSChameleonOutfit
   job: Boxer
   faction: FactionSyndicate
   equipment:
@@ -448,3 +448,15 @@
     neck: ClothingNeckScarfStripedBrown
     belt: ClothingBeltStorageWaistbag
     gloves: ClothingHandsGlovesColorBrown
+
+- type: chameleonOutfit
+  id: JanitorNSChameleonOutfit
+  job: Janitor
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatJanitorNS
+    eyes: ClothingEyesGlassesCheapSunglasses
+    mask: ClothingMaskJanitorNS
+    neck: ClothingNeckScarfStripedSyndieRed
+    outerClothing: ClothingOuterWinterColorBrown
+    gloves: ClothingHandsGlovesJanitorNS
