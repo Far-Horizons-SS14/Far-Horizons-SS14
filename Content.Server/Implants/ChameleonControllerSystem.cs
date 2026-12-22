@@ -81,25 +81,28 @@ public sealed partial class ChameleonControllerSystem : SharedChameleonControlle
         jobStartingGearPrototype = null;
 
         _proto.Resolve(factionJobPrototype?.Override?.StartingGear ?? jobPrototype?.StartingGear, out jobStartingGearPrototype); //FH-Edit
-        if(jobStartingGearPrototype == null) //FH-Edit
+
+        //FH-Start
+        string? loadoutId = null;
+        if (factionJobPrototype != null)
+            loadoutId = _factionManager.OverrideJobLoadout(factionJobPrototype).Id;
+        else if (jobPrototype != null)
+            loadoutId = LoadoutSystem.GetJobPrototype(jobPrototype.ID);
+
+        if (loadoutId == null)
             return;
 
-        if (!TryComp<HumanoidCharacterProfileComponent>(user, out var profileComp))
+        if (!TryComp<HumanoidCharacterProfileComponent>(user, out var profileComp) ||
+            profileComp.Profile is not { } profile)
             return;
 
-        var profile = profileComp.Profile;
-
-        if (profile is null)
+        if (!_proto.HasIndex<RoleLoadoutPrototype>(loadoutId))
             return;
 
-        var jobProtoId = factionJobPrototype?.ID ?? LoadoutSystem.GetJobPrototype(jobPrototype?.ID); //FH-Edit
+        profile.Loadouts.TryGetValue(loadoutId, out customRoleLoadout);
 
-        profile.Loadouts.TryGetValue(jobProtoId, out customRoleLoadout);
-
-        if (!_proto.HasIndex<RoleLoadoutPrototype>(factionJobPrototype?.Override?.Loadout.ToString() ?? jobProtoId)) //FH-Edit
-            return;
-
-        defaultRoleLoadout = new RoleLoadout(factionJobPrototype?.Override?.Loadout.ToString() ?? jobProtoId); //FH-Edit
+        defaultRoleLoadout = new RoleLoadout(loadoutId);
+        //FH-End
         defaultRoleLoadout.SetDefault(profile, null, _proto); // only sets the default if the player has no loadout
     }
 

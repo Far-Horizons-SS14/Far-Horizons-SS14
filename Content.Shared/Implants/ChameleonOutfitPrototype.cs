@@ -66,5 +66,8 @@ public sealed partial class ChameleonOutfitPrototype : IPrototype
     //FH Start
     [DataField]
     public ProtoId<FactionPrototype>? Faction;
+
+    [DataField]
+    public string? DepartmentOverride;
     //FH End
 }
