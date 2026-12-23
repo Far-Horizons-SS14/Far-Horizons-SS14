@@ -305,10 +305,16 @@
   startNode: start
   targetNode: ventpump
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
   conditions:
   - !type:NoUnstackableInTile
+  # Far Horizons start
+  alternativePrototypes:
+  - GasVentPump
+  - GasVentPumpAlt1
+  - GasVentPumpAlt2
+  # Far Horizons end
 
 - type: construction
   id: GasPassiveVent
@@ -316,10 +322,16 @@
   startNode: start
   targetNode: passivevent
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
   conditions:
   - !type:NoUnstackableInTile
+  # Far Horizons start
+  alternativePrototypes:
+  - GasPassiveVent
+  - GasPassiveVentAlt1
+  - GasPassiveVentAlt2
+  # Far Horizons end
 
 - type: construction
   id: GasVentScrubber
@@ -327,10 +339,16 @@
   startNode: start
   targetNode: ventscrubber
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
   conditions:
   - !type:NoUnstackableInTile
+  # Far Horizons start
+  alternativePrototypes:
+  - GasVentScrubber
+  - GasVentScrubberAlt1
+  - GasVentScrubberAlt2
+  # Far Horizons end
 
 - type: construction
   id: GasOutletInjector
@@ -338,10 +356,16 @@
   startNode: start
   targetNode: outletinjector
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
   conditions:
   - !type:NoUnstackableInTile
+  # Far Horizons start
+  alternativePrototypes:
+  - GasOutletInjector
+  - GasOutletInjectorAlt1
+  - GasOutletInjectorAlt2
+  # Far Horizons end
 
   # ATMOS BINARY
 - type: construction
@@ -632,10 +656,16 @@
   startNode: start
   targetNode: port
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
   conditions:
   - !type:NoUnstackableInTile
+  # Far Horizons start
+  alternativePrototypes:
+  - GasPort
+  - GasPortAlt1
+  - GasPortAlt2
+  # Far Horizons end
 
 - type: construction
   id: GasDualPortVentPump
@@ -643,8 +673,14 @@
   startNode: start
   targetNode: dualportventpump
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
+  # Far Horizons start
+  alternativePrototypes:
+  - GasDualPortVentPump
+  - GasDualPortVentPumpAlt1
+  - GasDualPortVentPumpAlt2
+  # Far Horizons end
 
 - type: construction
   id: HeatExchanger
@@ -672,11 +708,17 @@
   startNode: start
   targetNode: filter
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
   mirror: GasFilterFlipped
   conditions:
   - !type:NoUnstackableInTile
+  # Far Horizons start
+  alternativePrototypes:
+  - GasFilter
+  - GasFilterAlt1
+  - GasFilterAlt2
+  # Far Horizons end
 
 - type: construction
   id: GasFilterFlipped
@@ -685,11 +727,17 @@
   startNode: start
   targetNode: filterflipped
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
   mirror: GasFilter
   conditions:
   - !type:NoUnstackableInTile
+  # Far Horizons start
+  alternativePrototypes:
+  - GasFilterFlipped
+  - GasFilterFlippedAlt1
+  - GasFilterFlippedAlt2
+  # Far Horizons end
 
 - type: construction
   id: GasMixer
@@ -697,11 +745,17 @@
   startNode: start
   targetNode: mixer
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
   mirror: GasMixerFlipped
   conditions:
   - !type:NoUnstackableInTile
+  # Far Horizons start
+  alternativePrototypes:
+  - GasMixer
+  - GasMixerAlt1
+  - GasMixerAlt2
+  # Far Horizons end
 
 - type: construction
   id: GasMixerFlipped
@@ -710,11 +764,17 @@
   startNode: start
   targetNode: mixerflipped
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
   mirror: GasMixer
   conditions:
   - !type:NoUnstackableInTile
+  # Far Horizons start
+  alternativePrototypes:
+  - GasMixerFlipped
+  - GasMixerFlippedAlt1
+  - GasMixerFlippedAlt2
+  # Far Horizons end
 
 - type: construction
   id: PressureControlledValve
@@ -722,7 +782,13 @@
   startNode: start
   targetNode: pneumaticvalve
   category: construction-category-atmospherics
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # Far Horizons
   canBuildInImpassable: false
   conditions:
   - !type:NoUnstackableInTile
+  # Far Horizons start
+  alternativePrototypes:
+  - PressureControlledValve
+  - PressureControlledValveAlt1
+  - PressureControlledValveAlt2
+  # Far Horizons end
