@@ -14,7 +14,6 @@ namespace Content.Shared.Salvage;
 public abstract partial class SharedSalvageSystem : EntitySystem
 {
     [Dependency] protected IConfigurationManager CfgManager = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
 
     /// <summary>
     /// Main loot table for salvage expeditions.
@@ -44,7 +43,7 @@ public abstract partial class SharedSalvageSystem : EntitySystem
         var temp = GetBiomeMod<SalvageTemperatureMod>(biome.ID, rand, ref modifierBudget, difficulty.ID);
         var air = GetBiomeMod<SalvageAirMod>(biome.ID, rand, ref modifierBudget, difficulty.ID);
         var dungeon = GetBiomeMod<SalvageDungeonModPrototype>(biome.ID, rand, ref modifierBudget, difficulty.ID);
-        var factionProtos = _proto.EnumeratePrototypes<SalvageFactionPrototype>()
+        var factionProtos = ProtoMan.EnumeratePrototypes<SalvageFactionPrototype>()
             .Where(x => x.Difficulties.Contains(difficulty.ID) && (x.Biomes == null || x.Biomes.Contains(biome.ID)))  // 🌟Starlight🌟
             .ToList();
         factionProtos.Sort((x, y) => string.Compare(x.ID, y.ID, StringComparison.Ordinal)); //bullshit
@@ -81,7 +80,7 @@ public abstract partial class SharedSalvageSystem : EntitySystem
 
     public T GetBiomeMod<T>(string biome, IRobustRandom rand, ref float rating, string difficultyId) where T : class, IPrototype, IBiomeSpecificMod
     {
-        var mods = _proto.EnumeratePrototypes<T>().Where(x => x.Difficulties == null || x.Difficulties.Contains(difficultyId)).ToList();
+        var mods = ProtoMan.EnumeratePrototypes<T>().Where(x => x.Difficulties == null || x.Difficulties.Contains(difficultyId)).ToList();
         mods.Sort((x, y) => string.Compare(x.ID, y.ID, StringComparison.Ordinal));
         rand.Shuffle(mods);
 
@@ -99,7 +98,7 @@ public abstract partial class SharedSalvageSystem : EntitySystem
 
     public T GetMod<T>(IRobustRandom rand, ref float rating, string difficultyId) where T : class, IPrototype, ISalvageMod
     {
-        var mods = _proto.EnumeratePrototypes<T>().Where(x => x.Difficulties == null || x.Difficulties.Contains(difficultyId)).ToList();
+        var mods = ProtoMan.EnumeratePrototypes<T>().Where(x => x.Difficulties == null || x.Difficulties.Contains(difficultyId)).ToList();
         mods.Sort((x, y) => string.Compare(x.ID, y.ID, StringComparison.Ordinal));
         rand.Shuffle(mods);
 

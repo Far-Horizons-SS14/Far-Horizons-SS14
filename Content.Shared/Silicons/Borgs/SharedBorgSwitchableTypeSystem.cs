@@ -21,7 +21,6 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
 
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
-    [Dependency] protected IPrototypeManager Prototypes = default!;
     [Dependency] private InteractionPopupSystem _interactionPopup = default!;
     [Dependency] private ISharedPlayersRoleManager _playerRoles = default!; // Starlight-edit
 
@@ -75,12 +74,12 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
         if (ent.Comp.SelectedBorgType != null)
             return;
 
-        if (!Prototypes.HasIndex(args.Prototype))
+        if (!ProtoMan.HasIndex(args.Prototype))
             return;
 
         // Starlight-start: Handle subtype cost
         if (TryComp<BorgSwitchableSubtypeComponent>(ent, out var subtypeComp) && subtypeComp.BorgSubtype != null
-            && Prototypes.Index(subtypeComp.BorgSubtype.Value).TryGetComponent<BorgSubtypeDefinitionComponent>(out var subtype) && subtype.Price is not null and > 0)
+            && ProtoMan.Index(subtypeComp.BorgSubtype.Value).TryGetComponent<BorgSubtypeDefinitionComponent>(out var subtype) && subtype.Price is not null and > 0)
         {
             if (_playerRoles.GetPlayerData(ent.Owner) is not PlayerData playerData
                 || playerData.Balance < subtype.Price)
@@ -119,7 +118,7 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
 
     protected void UpdateEntityAppearance(Entity<BorgSwitchableTypeComponent> entity)
     {
-        if (!Prototypes.Resolve(entity.Comp.SelectedBorgType, out var proto))
+        if (!ProtoMan.Resolve(entity.Comp.SelectedBorgType, out var proto))
             return;
 
         UpdateEntityAppearance(entity, proto);

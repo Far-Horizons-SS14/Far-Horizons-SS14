@@ -35,7 +35,6 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IServerPreferencesManager _preferencesManager = default!;
-    [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
     [Dependency] private PlayTimeTrackingManager _tracking = default!;
     [Dependency] private ISharedFactionManager _factions = default!; // Far Horizons
@@ -111,7 +110,7 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
             if (string.IsNullOrWhiteSpace(role.PlayTimeTrackerId))
                 continue;
 
-            yield return _prototypes.Index<PlayTimeTrackerPrototype>(role.PlayTimeTrackerId).ID;
+            yield return ProtoMan.Index<PlayTimeTrackerPrototype>(role.PlayTimeTrackerId).ID;
         }
     }
 
@@ -285,8 +284,8 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
 
         // Starlight start
         // If this is a non-profile-selectable antag, don't check profiles
-        if (!_prototypes.Index<JobPrototype>(job).SetPreference)
-            return JobRequirements.TryRequirementsMet(requirements, player, playTimes, out _, EntityManager, _prototypes, null);
+        if (!ProtoMan.Index<JobPrototype>(job).SetPreference)
+            return JobRequirements.TryRequirementsMet(requirements, player, playTimes, out _, EntityManager, ProtoMan, null);
         // Starlight end
 
         var allProfilesForJob = _preferencesManager.GetPreferences(player.UserId).GetAllEnabledProfilesForJob(faction, job);
@@ -296,7 +295,7 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
                     playTimes,
                     out _,
                     EntityManager,
-                    _prototypes,
+                    ProtoMan,
                     profile)
                 );
     }
@@ -325,8 +324,8 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
 
         // Starlight start
         // If this is a non-profile-selectable antag, don't check profiles
-        if (!_prototypes.Index<AntagPrototype>(antag).SetPreference)
-            return JobRequirements.TryRequirementsMet(requirements, player, playTimes, out _, EntityManager, _prototypes, null);
+        if (!ProtoMan.Index<AntagPrototype>(antag).SetPreference)
+            return JobRequirements.TryRequirementsMet(requirements, player, playTimes, out _, EntityManager, ProtoMan, null);
         // Starlight end
 
         var allProfilesForAntag = _preferencesManager.GetPreferences(player.UserId).GetAllEnabledProfilesForAntag(antag);
@@ -336,7 +335,7 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
                     playTimes,
                     out _,
                     EntityManager,
-                    _prototypes,
+                    ProtoMan,
                     profile)
                 );
     }
@@ -350,7 +349,7 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
 
         var preferences = _preferencesManager.GetPreferences(player.UserId);
         var spawnableFactions = _factions.ListSpawnableFactionIDs().ToHashSet();
-        var assignments = _prototypes.EnumeratePrototypes<FactionJobAssignmentPrototype>()
+        var assignments = ProtoMan.EnumeratePrototypes<FactionJobAssignmentPrototype>()
             .Where(assignment => spawnableFactions.Contains(assignment.Faction))
             .GroupBy(assignment => assignment.Job);
 
@@ -359,7 +358,7 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
         {
             if (!jobAssignments.Any(assignment =>
                     preferences.GetAllEnabledProfilesForJob(assignment.Faction, assignment.Job).Values.Any(profile =>
-                        JobRequirements.TryRequirementsMet(assignment.Job, player, playTimes, out _, EntityManager, _prototypes, profile))))
+                        JobRequirements.TryRequirementsMet(assignment.Job, player, playTimes, out _, EntityManager, ProtoMan, profile))))
                 roles.Add(jobAssignments.Key);
         }
         // Far Horizons end
@@ -376,12 +375,12 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
 
         foreach (var (faction, job) in jobs.ShallowClone())
         {
-            if(!_prototypes.Resolve(job, out var jobToRemove) ||
-               !_prototypes.Resolve(faction, out var factionToRemove))
+            if(!ProtoMan.Resolve(job, out var jobToRemove) ||
+               !ProtoMan.Resolve(faction, out var factionToRemove))
                 continue;
             var allProfilesForJob = _preferencesManager.GetPreferences(player.UserId).GetAllEnabledProfilesForJob(faction, job);
             if (allProfilesForJob.Values.All(profile =>
-                    !JobRequirements.TryRequirementsMet(jobToRemove, player, playTimes, out _, EntityManager, _prototypes, profile)))
+                    !JobRequirements.TryRequirementsMet(jobToRemove, player, playTimes, out _, EntityManager, ProtoMan, profile)))
                 jobs.Remove((faction, job));
         }
     }
@@ -408,7 +407,7 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
         foreach (var job in jobs)
         {
             var requirements = _roles.GetRoleRequirements(job);
-            if (!JobRequirements.TryRequirementsMet(requirements, player, playTimes, out _, EntityManager, _prototypes, null))
+            if (!JobRequirements.TryRequirementsMet(requirements, player, playTimes, out _, EntityManager, ProtoMan, null))
                 return false;
         }
 
@@ -431,7 +430,7 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
         foreach (var antag in antags)
         {
             var requirements = _roles.GetRoleRequirements(antag);
-            if (!JobRequirements.TryRequirementsMet(requirements, player, playTimes, out _, EntityManager, _prototypes, null))
+            if (!JobRequirements.TryRequirementsMet(requirements, player, playTimes, out _, EntityManager, ProtoMan, null))
                 return false;
         }
 

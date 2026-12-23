@@ -21,7 +21,6 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
 {
     [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private INetManager _net = default!; // Starlight-edit
     [Dependency] private SharedGunSystem _gun = default!;
@@ -50,7 +49,7 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
         {
             if (ammoProvider is BatteryAmmoProviderComponent projectileAmmo)
             {
-                if (!_prototypeManager.TryIndex<EntityPrototype>(fireMode.Prototype, out var projectile))
+                if (!ProtoMan.TryIndex<EntityPrototype>(fireMode.Prototype, out var projectile))
                     return;
 
                 args.PushMarkup(Loc.GetString("gun-set-fire-mode", ("mode", projectile.Name)));
@@ -86,7 +85,7 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
             // Starlight-start
             if (ammoProvider is BatteryAmmoProviderComponent projectileAmmo)
             {
-                var entProto = _prototypeManager.Index<EntityPrototype>(fireMode.Prototype);
+                var entProto = ProtoMan.Index<EntityPrototype>(fireMode.Prototype);
 
                 var v = new Verb
                 {
@@ -167,7 +166,7 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
         {
             if (ammoProvider is BatteryAmmoProviderComponent projectileAmmo)
             {
-                if (!_prototypeManager.TryIndex<EntityPrototype>(fireMode.Prototype, out var prototype))
+                if (!ProtoMan.TryIndex<EntityPrototype>(fireMode.Prototype, out var prototype))
                     return;
 
                 var oldFireCost = projectileAmmo.FireCost;

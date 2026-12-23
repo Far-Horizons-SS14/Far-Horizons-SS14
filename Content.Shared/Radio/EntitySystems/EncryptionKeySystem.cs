@@ -10,10 +10,8 @@ using Content.Shared.Tools.Components;
 using Content.Shared.Wires;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
-using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
-using Robust.Shared.Timing;
 using SharedToolSystem = Content.Shared.Tools.Systems.SharedToolSystem;
 
 #region Starlight
@@ -27,7 +25,6 @@ namespace Content.Shared.Radio.EntitySystems;
 /// </summary>
 public sealed partial class EncryptionKeySystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _protoManager = default!;
     [Dependency] private SharedToolSystem _tool = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -184,7 +181,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
                 AddChannelsExamine(component.Channels,
                     component.DefaultChannel,
                     args,
-                    _protoManager,
+                    ProtoMan,
                     "examine-encryption-channel");
             }
         }
@@ -198,7 +195,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
         if(component.Channels.Count > 0)
         {
             args.PushMarkup(Loc.GetString("examine-encryption-channels-prefix"));
-            AddChannelsExamine(component.Channels, component.DefaultChannel, args, _protoManager, "examine-encryption-channel");
+            AddChannelsExamine(component.Channels, component.DefaultChannel, args, ProtoMan, "examine-encryption-channel");
         }
     }
 
@@ -211,7 +208,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
     public void AddChannelsExamine(HashSet<ProtoId<RadioChannelPrototype>> channels, string? defaultChannel, ExaminedEvent examineEvent, IPrototypeManager protoManager, string channelFTLPattern)
     {
         // Far Horizons start
-        var radioChannels = channels.Select(id => _protoManager.Index(id)).ToHashSet();
+        var radioChannels = channels.Select(id => ProtoMan.Index(id)).ToHashSet();
         var keyCodes = SharedChatSystem.GetIndexedKeycodes(radioChannels);
 
         foreach (var channel in radioChannels)
@@ -234,7 +231,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
         }
         // Far Horizons end
 
-        if (defaultChannel != null && _protoManager.TryIndex(defaultChannel, out RadioChannelPrototype? proto))
+        if (defaultChannel != null && ProtoMan.TryIndex(defaultChannel, out RadioChannelPrototype? proto))
         {
             if (HasComp<HeadsetComponent>(examineEvent.Examined))
             {

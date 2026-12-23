@@ -9,7 +9,6 @@ using Content.Shared.Humanoid;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Configuration;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Client.Body;
@@ -17,7 +16,6 @@ namespace Content.Client.Body;
 public sealed partial class VisualBodySystem : SharedVisualBodySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private DisplacementMapSystem _displacement = default!;
     [Dependency] private MarkingManager _marking = default!;
     [Dependency] private SpriteSystem _sprite = default!;
@@ -184,7 +182,7 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
         if (!censorNudity)
             yield break;
 
-        var group = _prototype.Index(ent.Comp.MarkingData.Group);
+        var group = ProtoMan.Index(ent.Comp.MarkingData.Group);
         foreach (var layer in ent.Comp.MarkingData.Layers)
         {
             if (!group.Limits.TryGetValue(layer, out var layerLimits))
@@ -250,17 +248,17 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
                 {
                     if(marking.IsGlowing)
                     {
-                        var shader = _prototype.Index(SpriteSystem.UnshadedId);
+                        var shader = ProtoMan.Index(SpriteSystem.UnshadedId);
                         
                         if(_sprite.TryGetLayer(target, proto.BodyPart, out var protoLayer, true) && protoLayer.ShaderPrototype != null
-                            && _prototype.TryIndex<ShaderPrototype>($"{protoLayer.ShaderPrototype}_unshaded", out var unshadedShader))
+                            && ProtoMan.TryIndex<ShaderPrototype>($"{protoLayer.ShaderPrototype}_unshaded", out var unshadedShader))
                             shader = unshadedShader;
 
                         markingLayer.Shader = shader.Instance();
                     }
                     else if(_sprite.TryGetLayer(target, proto.BodyPart, out var protoLayer, true) && protoLayer.ShaderPrototype != null)
                     {
-                        var shader = _prototype.Index(protoLayer.ShaderPrototype);
+                        var shader = ProtoMan.Index<ShaderPrototype>(protoLayer.ShaderPrototype!);
                         markingLayer.Shader = shader.Instance();
                     }
                 }

@@ -44,7 +44,7 @@ public sealed partial class AntagGhostRoleTest : AntagTest
     public void TestAntagGhostRoles(string ruleId)
     {
         var rule = SProtoMan.Index<EntityPrototype>(ruleId);
-        Assert.That(rule.TryGetComponent<AntagSelectionComponent>(out var antag, SEntMan.ComponentFactory), Is.True);
+        Assert.That(rule.TryComp<AntagSelectionComponent>(out var antag, SEntMan.ComponentFactory), Is.True);
 
         Assert.That(STicker.StartGameRule(ruleId, out var gameRule), Is.True); // Far Horizons - actually assert that the rule started
 
@@ -111,7 +111,7 @@ public sealed partial class AntagGhostRoleTest : AntagTest
         {
             // Far Horizons start - this block is largely rewritten
             var rule = SProtoMan.Index<EntityPrototype>(ruleId);
-            Assert.That(rule.TryGetComponent<AntagSelectionComponent>(out var antag, SEntMan.ComponentFactory), Is.True);
+            Assert.That(rule.TryComp<AntagSelectionComponent>(out var antag, SEntMan.ComponentFactory), Is.True);
             Assert.That(STicker.StartGameRule(ruleId, out var gameRule), Is.True); // Far Horizons edit - assert that the rule actually started
 
             // This is what WizDen had inside the parent block originally.

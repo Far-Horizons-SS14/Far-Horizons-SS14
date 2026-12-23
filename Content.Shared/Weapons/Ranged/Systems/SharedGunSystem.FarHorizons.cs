@@ -26,7 +26,7 @@ public abstract partial class SharedGunSystem
         DamageSpecifier? dmg = null;
 
         if (ent.Comp.UnspawnedCount > 0 && ent.Comp.Proto != null &&
-            ProtoManager.TryIndex(ent.Comp.Proto, out var cartrige) &&
+            ProtoMan.TryIndex(ent.Comp.Proto, out var cartrige) &&
             cartrige.TryGetComponent<CartridgeAmmoComponent>(out var cartrigeComp, Factory))
             dmg = GetProjectileDamage(cartrigeComp.Prototype) ?? GetHitscanDamage(cartrigeComp.Prototype);
         
@@ -38,7 +38,7 @@ public abstract partial class SharedGunSystem
 
     private DamageSpecifier? GetHitscanDamage(EntProtoId proto)
     {
-        if (!ProtoManager.TryIndex(proto, out var entityProto))
+        if (!ProtoMan.TryIndex(proto, out var entityProto))
             return null;
 
         if (!entityProto.TryGetComponent<HitscanBasicDamageComponent>(out var hitscan, Factory))

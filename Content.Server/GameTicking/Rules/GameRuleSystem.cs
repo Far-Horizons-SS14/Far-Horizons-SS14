@@ -1,9 +1,8 @@
 using Content.Server._FarHorizons.Factions;
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Chat.Managers;
+using Content.Server.Chat.Managers; // FH
 using Content.Shared.GameTicking.Components;
 using Robust.Server.GameObjects;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 

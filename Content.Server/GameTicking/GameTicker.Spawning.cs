@@ -149,7 +149,7 @@ namespace Content.Server.GameTicking
                         null,
                         out _,
                         EntityManager,
-                        _prototypeManager,
+                        ProtoMan,
                         profile)
                 );
 
@@ -244,7 +244,7 @@ namespace Content.Server.GameTicking
                 {
                     var roundStart = new List<ProtoId<SpeciesPrototype>>();
 
-                    var speciesPrototypes = _prototypeManager.EnumeratePrototypes<SpeciesPrototype>();
+                    var speciesPrototypes = ProtoMan.EnumeratePrototypes<SpeciesPrototype>();
                     foreach (var proto in speciesPrototypes)
                     {
                         if (proto.RoundStart)
@@ -257,7 +257,7 @@ namespace Content.Server.GameTicking
                 }
                 else
                 {
-                    var weights = _prototypeManager.Index<WeightedRandomSpeciesPrototype>(weightId);
+                    var weights = ProtoMan.Index<WeightedRandomSpeciesPrototype>(weightId);
                     speciesId = weights.Pick(_robustRandom);
                 }
 
@@ -454,7 +454,7 @@ namespace Content.Server.GameTicking
 
             DebugTools.AssertNotNull(data);
 
-            jobPrototype = _prototypeManager.Index<JobPrototype>(jobId);
+            jobPrototype = ProtoMan.Index<JobPrototype>(jobId);
 
 
             var mobMaybe = _stationSpawning.SpawnPlayerCharacterOnStation(station, faction, jobId, character);
@@ -474,7 +474,7 @@ namespace Content.Server.GameTicking
 
             if (siliconSymspeech is null)
             {
-                var defaultSiliconVoice = _prototypeManager.Index<VoicePrototype>(Symspeech.DefaultSiliconVoice);
+                var defaultSiliconVoice = ProtoMan.Index<VoicePrototype>(Symspeech.DefaultSiliconVoice);
                 siliconSymspeech = new Symspeech(
                     defaultSiliconVoice.ID,
                     defaultSiliconVoice.DefaultPitch,

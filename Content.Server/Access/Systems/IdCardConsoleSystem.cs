@@ -32,7 +32,6 @@ namespace Content.Server.Access.Systems;
 public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
 {
     [Dependency] private IConfigurationManager _cfgManager = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private StationRecordsSystem _record = default!;
     [Dependency] private UserInterfaceSystem _userInterface = default!;
     [Dependency] private AccessReaderSystem _accessReader = default!;
@@ -110,7 +109,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
 
         if (possibleAccess.Count > 0)
         {
-            var allPossibleAccess = _prototype.EnumeratePrototypes<AccessLevelPrototype>()
+            var allPossibleAccess = ProtoMan.EnumeratePrototypes<AccessLevelPrototype>()
                 .Where(a => a.CanAddToIdCard)
                 .Select(a => a.ID)
                 .ToHashSet();
@@ -119,11 +118,11 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
 
             foreach (var groupId in component.AccessGroups.ToList())
             {
-                if (!_prototype.TryIndex<AccessGroupPrototype>(groupId, out var groupPrototype))
+                if (!ProtoMan.TryIndex<AccessGroupPrototype>(groupId, out var groupPrototype))
                     continue;
 
                 var groupTags = groupPrototype.Tags.Where(tag =>
-                    _prototype.TryIndex<AccessLevelPrototype>(tag, out var accessProto) &&
+                    ProtoMan.TryIndex<AccessLevelPrototype>(tag, out var accessProto) &&
                     accessProto.CanAddToIdCard).ToList();
 
                 if (groupTags.Count == 0)
@@ -254,9 +253,9 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         _idCard.TryChangeJobTitle(targetId, newJobTitle, player: player);
 
         //FH start
-        if (_prototype.TryIndex(newJobProto, out var jobfactionproto)
-            &&_prototype.TryIndex(jobfactionproto.Job, out var job)
-            && _prototype.Resolve(_factions.OverrideJobIcon((jobfactionproto.Faction, job)), out var jobIcon))
+        if (ProtoMan.TryIndex(newJobProto, out var jobfactionproto)
+            && ProtoMan.TryIndex(jobfactionproto.Job, out var job)
+            && ProtoMan.Resolve(_factions.OverrideJobIcon((jobfactionproto.Faction, job)), out var jobIcon))
         {
             _idCard.TryChangeJobIcon(targetId, jobIcon, player: player);
             _idCard.TryChangeJobDepartment(targetId, job);
@@ -281,7 +280,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         var allGroupTags = new HashSet<ProtoId<AccessLevelPrototype>>();
         foreach (var group in component.AccessGroups.ToList())
         {
-            if (_prototype.TryIndex<AccessGroupPrototype>(group, out var groupPrototype))
+            if (ProtoMan.TryIndex<AccessGroupPrototype>(group, out var groupPrototype))
                 allGroupTags.UnionWith(groupPrototype.Tags);
         }
 
@@ -299,7 +298,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         var finalTags = oldTags.Except(allGroupTags).ToHashSet(); // preserve tags not in any group
         foreach (var group in component.AccessGroups.ToList())
         {
-            if (!_prototype.TryIndex<AccessGroupPrototype>(group, out var groupPrototype))
+            if (!ProtoMan.TryIndex<AccessGroupPrototype>(group, out var groupPrototype))
                 continue;
             var groupTags = groupPrototype.Tags.ToHashSet();
             var newGroupTags = newAccessList.Intersect(groupTags).ToHashSet();
@@ -363,7 +362,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         record.JobTitle = newJobTitle;
 
         //FH start
-        if (newJobProto != null && _prototype.TryIndex(newJobProto.Job, out var job))
+        if (newJobProto != null && ProtoMan.TryIndex(newJobProto.Job, out var job))
         {
             record.JobPrototype = job.ID;
             record.JobIcon = _factions.OverrideJobIcon((newJobProto.Faction, newJobProto.Job));
