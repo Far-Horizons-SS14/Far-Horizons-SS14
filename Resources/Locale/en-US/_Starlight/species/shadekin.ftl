@@ -28,6 +28,7 @@ shadekin-noenergy = Not enough energy to perform that action.
 shadekin-fail-generic = I cant use my energy!
 phase-fail-generic = I can't phase!
 hubportal-rejuvenate = You can't use this so soon after an emergency warp!
+hubportal-no-destination = There are no safe destinations for this portal.
 shadekin-rejuvenate-compleated = You feel like you can leave the Dark again
 shadekin-shunt = Something resonates with your core and brings you to your knees.
 

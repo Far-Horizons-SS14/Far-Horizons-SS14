@@ -15,6 +15,11 @@ public sealed partial class DarkHubSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+
+    // Far Horizons: use teleport-scroll eligibility instead of the removed per-warp blacklist.
+    private readonly EntityWhitelist _warpWhitelist = new() { Tags = ["TeleportScrollWarp"] };
+    private readonly EntityWhitelist _warpBlacklist = new() { Tags = ["TeleportScrollWarpBlacklist"] };
+
     public override void Initialize()
     {
         base.Initialize();
@@ -56,10 +61,20 @@ public sealed partial class DarkHubSystem : EntitySystem
         var query = EntityQueryEnumerator<WarpPointComponent>();
         while (query.MoveNext(out var warpEnt, out var warpPointComp))
         {
-            if (_whitelist.IsWhitelistPass(warpPointComp.Blacklist, warpEnt) || string.IsNullOrWhiteSpace(warpPointComp.Location))
+            if (string.IsNullOrWhiteSpace(warpPointComp.Location))
+                continue;
+
+            if (!_whitelist.CheckBoth(warpEnt, _warpBlacklist, _warpWhitelist))
                 continue;
 
             warps.Add(warpEnt);
+        }
+
+        if (warps.Count == 0)
+        {
+            _popup.PopupClient(Loc.GetString("hubportal-no-destination"), args.Subject, args.Subject, PopupType.LargeCaution);
+            args.Cancel();
+            return;
         }
 
         var target = _random.Pick(warps);
