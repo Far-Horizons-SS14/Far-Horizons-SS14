@@ -17,8 +17,9 @@ public sealed partial class DarkHubSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
 
     // Far Horizons: use teleport-scroll eligibility instead of the removed per-warp blacklist.
-    private readonly EntityWhitelist _warpWhitelist = new() { Tags = ["TeleportScrollWarp"] };
-    private readonly EntityWhitelist _warpBlacklist = new() { Tags = ["TeleportScrollWarpBlacklist"] };
+    // Collection expressions here emit CollectionsMarshal.SetCount, which the client sandbox forbids.
+    private readonly EntityWhitelist _warpWhitelist = new() { Tags = new() { "TeleportScrollWarp" } };
+    private readonly EntityWhitelist _warpBlacklist = new() { Tags = new() { "TeleportScrollWarpBlacklist" } };
 
     public override void Initialize()
     {
