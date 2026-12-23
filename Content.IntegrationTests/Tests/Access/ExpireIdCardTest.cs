@@ -39,6 +39,9 @@ namespace Content.IntegrationTests.Tests.Access
         public async Task TestExpireIdCardResetsAccessTagsWhenExpiring()
         {
             EntityUid ent = default;
+
+            await Pair.RunSeconds(3.0f); // Far Horizons - let server settle if we're reusing a pair
+
             ExpireIdCardComponent expireComp = default!;
             AccessComponent accessComp = default!;
             var expirationTimeInSeconds = 2.0f;
@@ -62,6 +65,8 @@ namespace Content.IntegrationTests.Tests.Access
                 Assert.That(expireComp.ExpireMessage, Is.EqualTo(new LocId("genpop-prisoner-id-expire")));
             }
 
+            expireTime += SGameTiming.CurTime; // Far Horizons - add the current server time to the expiration time, rather than assuming that we got a fresh pair and can start from zero...
+
             // Set the expire time to the future
             _sharedIdCardSystem.SetExpireTime(ent, expireTime);
             using (Assert.EnterMultipleScope())
@@ -81,7 +86,7 @@ namespace Content.IntegrationTests.Tests.Access
             }
 
             // Ensure that after expiry, the card has expired and the access has been replaced
-            await Pair.RunSeconds(1.0f);
+            await Pair.RunSeconds(1.1f); // Far Horizons - 1.0f -> 1.1f to avoid rounding issues
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(expireComp.Expired, Is.True);
