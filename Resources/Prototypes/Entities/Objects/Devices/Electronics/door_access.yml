@@ -22,6 +22,9 @@
   components:
   - type: AccessReader
     access: [["Command"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 # Service
 - type: entity
@@ -31,6 +34,9 @@
   components:
   - type: AccessReader
     access: [["Bar"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -39,6 +45,9 @@
   components:
   - type: AccessReader
     access: [["Bar"], ["Kitchen"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -47,6 +56,9 @@
   components:
   - type: AccessReader
     access: [["Hydroponics"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -55,6 +67,9 @@
   components:
   - type: AccessReader
     access: [["Chapel"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -63,6 +78,9 @@
   components:
   - type: AccessReader
     access: [["Theatre"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -71,6 +89,9 @@
   components:
   - type: AccessReader
     access: [["Kitchen"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -79,6 +100,9 @@
   components:
   - type: AccessReader
     access: [["Kitchen"], ["Hydroponics"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -87,6 +111,9 @@
   components:
   - type: AccessReader
     access: [["Janitor"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -95,6 +122,9 @@
   components:
   - type: AccessReader
     access: [["Lawyer"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -103,6 +133,9 @@
   components:
   - type: AccessReader
     access: [["Service"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -111,6 +144,9 @@
   components:
   - type: AccessReader
     access: [["Service"], ["Theatre"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 # Cargo
 - type: entity
@@ -128,6 +164,9 @@
   components:
   - type: AccessReader
     access: [["Salvage"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -136,6 +175,9 @@
   components:
   - type: AccessReader
     access: [["Cargo"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 # Engineering
 - type: entity
@@ -153,6 +195,9 @@
   components:
   - type: AccessReader
     access: [["Atmospherics"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -161,6 +206,9 @@
   components:
   - type: AccessReader
     access: [["Engineering"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 # Science
 - type: entity
@@ -170,6 +218,9 @@
   components:
   - type: AccessReader
     access: [["Medical"], ["Detective"], ["Chapel"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -186,6 +237,9 @@
   components:
   - type: AccessReader
     access: [["Research"], ["Medical"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -194,6 +248,9 @@
   components:
   - type: AccessReader
     access: [["Research"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 # Security
 - type: entity
@@ -219,6 +276,9 @@
   components:
   - type: AccessReader
     access: [["Detective"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -227,6 +287,9 @@
   components:
   - type: AccessReader
     access: [["Security"], ["Cadet"]] # Starlight: add cadet
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -235,6 +298,9 @@
   components:
   - type: AccessReader
     access: [["Security"], ["Lawyer"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -243,6 +309,9 @@
   components:
   - type: AccessReader
     access: [["Brig"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 # Medical
 - type: entity
@@ -252,6 +321,9 @@
   components:
   - type: AccessReader
     access: [["ChiefMedicalOfficer"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -260,6 +332,9 @@
   components:
   - type: AccessReader
     access: [["Chemistry"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -268,6 +343,9 @@
   components:
   - type: AccessReader
     access: [["Medical"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 # Syndicate
 - type: entity
@@ -302,6 +380,10 @@
   components:
   - type: AccessReader
     access: [["External"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta
+    - orange #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -310,6 +392,13 @@
   components:
   - type: AccessReader
     access: [["Maintenance"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta 
+    - yellow
+    - red
+    - orange
+    #FH end
 
 - type: entity
   parent: DoorElectronics
@@ -318,6 +407,9 @@
   components:
   - type: AccessReader
     access: [["Security"], ["Command"]]
+  - type: AlertLevelAccess #FH start
+    alertLevels:
+    - delta #FH end
 
 - type: entity
   parent: BaseDoorElectronicsXenoborg

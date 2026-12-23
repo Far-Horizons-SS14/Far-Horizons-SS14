@@ -22,7 +22,7 @@ highp vec3 transformToWorld3DRingSpace(highp vec2 offset, highp float tilt, high
     highp mat2 unrot = mat2(cosR, sinR, -sinR, cosR);
 
     highp vec2 p = unrot * offset;
-    highp vec2 view = unrot * getRingsViewOffset();
+    highp vec2 view = unrot * getRingsViewOffset() * 2.0;
 
     highp vec3 forward = normalize(vec3(tan(view.x), tan(view.y), 1.0));
     highp vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), forward));

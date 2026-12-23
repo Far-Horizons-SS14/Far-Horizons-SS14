@@ -39,7 +39,7 @@ jobs:
   integration-tests:
     if: "!contains(github.event.pull_request.labels.*.name, 'automated pr') && github.actor != 'github-actions[bot]' && github.event.pull_request.draft == false"
     runs-on: ubuntu-26.04
-    timeout-minutes: 25 # if it's stuck for so long - it's not completing 
+    timeout-minutes: 45 # if it's stuck for so long - it's not completing 
 
     steps:
       - uses: actions/checkout@v4

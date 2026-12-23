@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.Doors.Electronics;
+using Content.Shared._FarHorizons.AlertLevelAccess;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -9,7 +10,8 @@ using Content.Shared.Doors;
 using Content.Shared.Interaction;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
-using Content.Shared.Emag.Systems; // Starlight
+using Content.Shared.Emag.Systems;
+using Content.Server.AlertLevel; // Starlight
 
 namespace Content.Server.Doors.Electronics;
 
@@ -17,6 +19,7 @@ public sealed partial class DoorElectronicsSystem : EntitySystem
 {
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
     [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!; // Starlight-edit
     [Dependency] private EmagSystem _emag = default!; // Starlight
 
     public override void Initialize()
@@ -48,7 +51,16 @@ public sealed partial class DoorElectronicsSystem : EntitySystem
             foreach (var accessList in accessReader.AccessLists)
                 pressedAccesses.AddRange(accessList);
         }
-        var state = new DoorElectronicsConfigurationState(possibleAccesses, component.AccessGroups, pressedAccesses);
+
+        //FH start
+        List<string> currentAlertAccess = [];
+        if (TryComp<AlertLevelAccessComponent>(uid, out var alertcomp)) 
+            currentAlertAccess = alertcomp.AlertLevels;
+
+        var alertLevels = _prototypeManager.Index<AlertLevelPrototype>(AlertLevelSystem.DefaultAlertLevelSet).Levels.Keys.ToList();
+        //FH end
+
+        var state = new DoorElectronicsConfigurationState(possibleAccesses, component.AccessGroups, pressedAccesses, alertLevels, currentAlertAccess);
         _uiSystem.SetUiState(uid, DoorElectronicsConfigurationUiKey.Key, state);
         // Starlight edit End
     }

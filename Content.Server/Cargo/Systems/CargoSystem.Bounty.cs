@@ -175,7 +175,9 @@ public sealed partial class CargoSystem
             if (!TryGetBountyLabel(sold, out _, out var component))
                 continue;
 
-            if (component.AssociatedStationId is not { } station || !TryGetBountyFromId(station, component.Id, out var bounty))
+            if (component.AssociatedStationId is not { } station ||
+                GetStationMapEnt(station) is not {} map || // Far Horizons map wide bounties
+                !TryGetBountyFromId(map, component.Id, out var bounty)) // Far Horizons map wide bounties
             {
                 continue;
             }
@@ -185,8 +187,8 @@ public sealed partial class CargoSystem
                 continue;
             }
 
-            TryRemoveBounty(station, bounty.Value, false);
-            FillBountyDatabase(station);
+            TryRemoveBounty(map, bounty.Value, false); // Far Horizons map wide bounties
+            FillBountyDatabase(map); // Far Horizons map wide bounties
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"Bounty \"{bounty.Value.Bounty}\" (id:{bounty.Value.Id}) was fulfilled");
         }
     }

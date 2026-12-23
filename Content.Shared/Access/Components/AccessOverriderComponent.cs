@@ -60,7 +60,7 @@ public sealed partial class AccessOverriderComponent : Component
             AccessList = accessList;
         }
     }
-
+    
     // Starlight-edit: Start
     [Serializable, NetSerializable]
     public sealed class AccessGroupSelectedMessage : BoundUserInterfaceMessage
@@ -92,6 +92,12 @@ public sealed partial class AccessOverriderComponent : Component
         public readonly ProtoId<AccessGroupPrototype>? CurrentAccessGroup;
         // Starlight-edit: End
 
+        //FH start
+        public readonly bool HasAlertLevelAccess;
+        public readonly List<string>? CurrentAlertAccess;
+        public readonly List<string> Alertlevels;
+        //FH end
+
         public AccessOverriderBoundUserInterfaceState(
             bool isPrivilegedIdPresent,
             bool isPrivilegedIdAuthorized,
@@ -105,6 +111,11 @@ public sealed partial class AccessOverriderComponent : Component
             ProtoId<AccessGroupPrototype>[]? accessGroups,
             ProtoId<AccessGroupPrototype>? currentAccessGroup,
             // Starlight-edit: End
+            //FH start
+            bool hasAlertLevelAccess,
+            List<string>? currentAlertAccess,
+            List<string> alertLevels,
+            //FH end
             bool showPrivilegedIdGrid)
         {
             IsPrivilegedIdPresent = isPrivilegedIdPresent;
@@ -123,6 +134,11 @@ public sealed partial class AccessOverriderComponent : Component
             AccessGroups = accessGroups;
             CurrentAccessGroup = currentAccessGroup;
             // Starlight-edit: End
+            //FH start
+            HasAlertLevelAccess = hasAlertLevelAccess; 
+            CurrentAlertAccess = currentAlertAccess;
+            Alertlevels = alertLevels;
+            //FH end
             ShowPrivilegedIdGrid = showPrivilegedIdGrid;
         }
     }

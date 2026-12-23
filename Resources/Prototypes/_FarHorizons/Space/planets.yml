@@ -1,8 +1,9 @@
 # Gas Giant
 - type: planetType
   id: PlanetTypeGasGiant
-  orbit: [ OuterWarm]
+  orbit: [ OuterWarm ]
   shader: GasGiant
+  parallaxFactor: 0.05
   basePrettiness: 25
   ringProbability: 0.45
   earthMass:
@@ -17,6 +18,13 @@
     - PaletteGasGiantToxic
   rings:
     - StandardRings
+  maxMoons: 4
+  moonTypes: &standard_moons
+    - PlanetTypeVolcanic
+    - PlanetTypeBarren
+    - PlanetTypeDesert
+    - PlanetTypeIce
+    - PlanetTypeHabitable
   customData:
     floats:
       bandFrequency:
@@ -37,6 +45,7 @@
   id: PlanetTypeIceGiant
   orbit: [ OuterCold ]
   shader: IceGiant
+  parallaxFactor: 0.05
   basePrettiness: 25
   ringProbability: 0.45
   earthMass:
@@ -52,6 +61,8 @@
     - PaletteIceGiantAmber
   rings:
     - StandardRings
+  maxMoons: 5
+  moonTypes: *standard_moons
   customData:
     floats:
       cloudScale:
@@ -69,6 +80,8 @@
   id: PlanetTypeVolcanic
   orbit: [ InnerHot ]
   shader: RockyPlanet
+  parallaxFactor: 0.1
+  visualRadiusFactor: 5.0
   basePrettiness: 10
   ringProbability: 0.05
   earthMass:
@@ -120,6 +133,8 @@
   id: PlanetTypeBarren
   orbit: [ InnerHabitable, InnerCold ]
   shader: RockyPlanet
+  parallaxFactor: 0.1
+  visualRadiusFactor: 5.0
   basePrettiness: -10 # Lame boring rock
   ringProbability: 0.05
   earthMass:
@@ -139,6 +154,8 @@
   id: PlanetTypeDesert
   orbit: [ InnerHot, InnerHabitable ]
   shader: RockyPlanet
+  parallaxFactor: 0.1
+  visualRadiusFactor: 5.0
   basePrettiness: 10
   ringProbability: 0.05
   earthMass:
@@ -160,6 +177,8 @@
   id: PlanetTypeIce
   orbit: [ InnerHabitable, InnerCold ]
   shader: RockyPlanet
+  parallaxFactor: 0.1
+  visualRadiusFactor: 5.0
   basePrettiness: 15
   ringProbability: 0.15
   earthMass:
@@ -183,6 +202,8 @@
   id: PlanetTypeHabitable
   orbit: [ InnerHabitable ]
   shader: RockyPlanet
+  parallaxFactor: 0.1
+  visualRadiusFactor: 5.0
   basePrettiness: 15
   ringProbability: 0.10
   earthMass:

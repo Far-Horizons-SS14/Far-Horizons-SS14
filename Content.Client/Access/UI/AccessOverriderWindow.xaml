@@ -1,5 +1,6 @@
 <DefaultWindow xmlns="https://spacestation14.io"
             xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls" 
+            xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
             MinSize="650 290">
     <BoxContainer Orientation="Vertical">
         <GridContainer Columns="2">
@@ -16,6 +17,15 @@
             <Control Name="AccessGroupControlContainer" /> <!-- Access Groups Buttons -->
             <cc:VSeparator Color="#a88b5e" Margin="5 0 5 0" /> <!-- Separator -->
             <Control Name="AccessLevelControlContainer" /> <!-- Access Level Buttons -->
+            <!-- FH start: Alert Level Access -->
+            <cc:VSeparator Color="#a88b5e" Margin="5 0 5 0" Name="AlertLevelMargin"/> <!-- Separator -->
+            <BoxContainer Orientation="Vertical" Name="AlertLevelBox">
+                <controls:StripeBack HorizontalExpand="True">
+                    <Label Text="Emergency Access" HorizontalAlignment="Center"/>
+                </controls:StripeBack>
+                <Control Name="AlertLevelAccessControlContainer" /> <!-- Alert Level Buttons -->
+            </BoxContainer>
+            <!-- FH start: Alert Level Access -->
         </BoxContainer>
         <!-- Starlight-end: Access Groups -->
         <Control MinSize="0 8"/>

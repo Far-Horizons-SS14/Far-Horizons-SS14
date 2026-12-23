@@ -43,6 +43,7 @@
   - ChemistryNS
   - KitchenNS
   - ChapelNS
+  - LibraryNS
   - HydroponicsNS
   - AtmosphericsNS
   - GenpopEnterNS
@@ -290,6 +291,10 @@
   id: LawyerNS
   name: id-card-access-level-lawyer
 
+- type: accessLevel
+  id: LibraryNS
+  name: id-card-access-level-library
+
 - type: accessGroup
   id: ServiceNS
   name: id-card-access-group-service
@@ -303,6 +308,7 @@
   - TheatreNS
   - ChapelNS
   - LawyerNS
+  - LibraryNS
 
 #region Silicons
 

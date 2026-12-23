@@ -36,13 +36,28 @@ public sealed class DoorElectronicsConfigurationState : BoundUserInterfaceState
     public List<ProtoId<AccessGroupPrototype>> AccessGroups;
     public List<ProtoId<AccessLevelPrototype>> PressedAccessList;
     // Starlight End
-    public DoorElectronicsConfigurationState(List<ProtoId<AccessLevelPrototype>> accessList, List<ProtoId<AccessGroupPrototype>> accessGroups, List<ProtoId<AccessLevelPrototype>> pressedAccessList) // Starlight edit
+
+    //FH start
+    public readonly List<string>? CurrentAlertAccess;
+    public readonly List<string> Alertlevels;
+    //FH end
+    public DoorElectronicsConfigurationState(
+        List<ProtoId<AccessLevelPrototype>> accessList, 
+        List<ProtoId<AccessGroupPrototype>> accessGroups, 
+        List<ProtoId<AccessLevelPrototype>> pressedAccessList,
+        List<string> alertLevels,
+        List<string> currentAlertAccess
+        ) // Starlight edit - FH, split into multiple lines for readability, also added AlertLevelAccess
     {
         AccessList = accessList;
         // Starlight Start
         AccessGroups = accessGroups;
         PressedAccessList = pressedAccessList;
         // Starlight End
+        //FH start
+        Alertlevels = alertLevels;
+        CurrentAlertAccess = currentAlertAccess;
+        //FH end
     }
 }
 

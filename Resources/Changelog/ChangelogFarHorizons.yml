@@ -25152,5 +25152,224 @@ Entries:
   id: 205652
   time: '2026-12-13T11:19:27.000000+00:00'
   url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2056
+- author: Penguinwizzard
+  changes:
+  - message: Pick up a RT security patch so that we still have a Service department.
+    type: Fix
+  id: 206300
+  time: '2026-12-14T17:07:56.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2063
+- author: Abby, AthenaAI
+  changes:
+  - message: Adds the sprites from Abby for APC, Air Alarm and Turret controls.
+    type: Add
+  id: 206400
+  time: '2026-12-14T23:21:07.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2064
+- author: Penguinwizzard
+  changes:
+  - message: Glass Boxes (like the captain's antique laser pistol box) can now hold
+      any single item, not just the pistol.
+    type: Add
+  id: 207200
+  time: '2026-12-17T20:23:47.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2072
+- author: Penguinwizzard
+  changes:
+  - message: You now craft Glass Boxes with door electronics configured for the desired
+      access, rather than a signal trigger.
+    type: Add
+  id: 207201
+  time: '2026-12-17T20:23:47.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2072
+- author: Penguinwizzard
+  changes:
+  - message: Added NT and NS variants of Library access, granted to the Librarian
+      and their command chain.
+    type: Add
+  id: 207202
+  time: '2026-12-17T20:23:47.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2072
+- author: princess_gurchi
+  changes:
+  - message: Sold bounties now properly disappear from the list
+    type: Fix
+  id: 206900
+  time: '2026-12-17T21:56:30.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2069
+- author: princess_gurchi
+  changes:
+  - message: Lobby UI has betterer grammar when showing multiple stations in round
+    type: Fix
+  id: 206901
+  time: '2026-12-17T21:56:30.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2069
+- author: princess_gurchi
+  changes:
+  - message: Using [signature] tag on papers will now correctly write NeoSol job titles
+    type: Fix
+  id: 206902
+  time: '2026-12-17T21:56:30.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2069
+- author: princess_gurchi
+  changes:
+  - message: Gas and ice giants now may spawn with moons. Any rocky planet can be
+      a moon (barren, desert, frozen, lava, habitable), just a bit smaller and can't
+      have their own rings
+    type: Add
+  id: 206700
+  time: '2026-12-17T23:41:58.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2067
+- author: princess_gurchi
+  changes:
+  - message: Station can spawn at a planet's moon if the moon is pretty enough
+    type: Tweak
+  id: 206701
+  time: '2026-12-17T23:41:58.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2067
+- author: princess_gurchi
+  changes:
+  - message: Planets look a bit less flat
+    type: Tweak
+  id: 206702
+  time: '2026-12-17T23:41:58.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2067
+- author: princess_gurchi
+  changes:
+  - message: Distance between orbits is now capped at 2000. This doesn't guarantee
+      planets will generate this close to each other, but it should make outer system
+      more compact
+    type: Tweak
+  id: 206703
+  time: '2026-12-17T23:41:58.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2067
+- author: Penguinwizzard
+  changes:
+  - message: Fixed a memory leak in the tests.
+    type: Fix
+  id: 207400
+  time: '2026-12-18T08:28:34.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2074
+- author: Penguinwizzard
+  changes:
+  - message: Fixed labels on tricordrazine pills
+    type: Fix
+  id: 207300
+  time: '2026-12-18T08:56:53.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2073
+- author: Penguinwizzard
+  changes:
+  - message: Enabled present anomaly.
+    type: Add
+  id: 207500
+  time: '2026-12-18T09:00:08.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2075
+- author: Penguinwizzard
+  changes:
+  - message: Added test to avoid adding NT accesses on NS stations and vice-versa.
+    type: Add
+  id: 206100
+  time: '2026-12-18T16:29:51.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2061
+- author: Penguinwizzard
+  changes:
+  - message: Body bag locks now work for NT and NS medical access alike.
+    type: Fix
+  id: 206101
+  time: '2026-12-18T16:29:51.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2061
+- author: Penguinwizzard
+  changes:
+  - message: Gas Canisters now equivalently list NT and NS access for niche cases
+      where they could spawn with just NT access.
+    type: Fix
+  id: 206102
+  time: '2026-12-18T16:29:51.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2061
+- author: Penguinwizzard
+  changes:
+  - message: Engineering lockboxes now have NT and NS access instead of NT and NT
+      access.
+    type: Fix
+  id: 206103
+  time: '2026-12-18T16:29:51.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2061
+- author: Penguinwizzard
+  changes:
+  - message: NS Foremen now have an NS door remote in their lockers instead of the
+      NT one.
+    type: Fix
+  id: 206104
+  time: '2026-12-18T16:29:51.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2061
+- author: Penguinwizzard
+  changes:
+  - message: NS courtroom doors now allow NS Lawyers instead of NT ones.
+    type: Fix
+  id: 206105
+  time: '2026-12-18T16:29:51.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2061
+- author: Penguinwizzard
+  changes:
+  - message: NS Constables now have an NS armory remote in their lockers instead of
+      the NT one.
+    type: Fix
+  id: 206106
+  time: '2026-12-18T16:29:51.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2061
+- author: Penguinwizzard
+  changes:
+  - message: NS Personnel Managers and High Command now have NS Lawyer access instead
+      of NT Lawyer access.
+    type: Fix
+  id: 206107
+  time: '2026-12-18T16:29:51.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2061
+- author: KarusKardin
+  changes:
+  - message: Added a system for automatically EAing certain airlocks depending on
+      alert levels
+    type: Add
+  id: 206600
+  time: '2026-12-19T05:41:18.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2066
+- author: KarusKardin
+  changes:
+  - message: Externals will now be EAed during Orange Alert
+    type: Tweak
+  id: 206601
+  time: '2026-12-19T05:41:18.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2066
+- author: KarusKardin
+  changes:
+  - message: Maintenance will now be EAed during Yellow, Orange, and Red
+    type: Tweak
+  id: 206602
+  time: '2026-12-19T05:41:18.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2066
+- author: KarusKardin
+  changes:
+  - message: All access levels will now be EAed during Delta (Special accesses and
+      heads are excluded)
+    type: Tweak
+  id: 206603
+  time: '2026-12-19T05:41:18.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2066
+- author: KarusKardin
+  changes:
+  - message: Fixed a layer issue which made the access breaker animation disable EA
+      visuals. (The animation has been disabled in favor of EA being visible)
+    type: Fix
+  id: 206604
+  time: '2026-12-19T05:41:18.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2066
+- author: Penguinwizzard
+  changes:
+  - message: Increased the minimum number of turns before automatic disposal ejection
+      starts rolling from 20 to 40 to handle our larger stations better.
+    type: Tweak
+  id: 207800
+  time: '2026-12-20T15:51:03.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2078
 Order: -1
 

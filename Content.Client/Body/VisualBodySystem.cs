@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client._FarHorizons.Body;
 using Content.Client.DisplacementMap;
 using System.Numerics;
 using Content.Shared._FarHorizons.Body;
@@ -94,8 +95,9 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
         _sprite.LayerSetData(target, index, ent.Comp.Data);
         // Far Horizons scale start
         if (!ent.Comp.ScaleSource) return;
-        Vector2 scale = new(ent.Comp.Profile.Width * ent.Comp.Profile.Height, ent.Comp.Profile.Height);
-        _sprite.SetScale(target, scale);
+        var ev = new GetBodyVisualScaleEvent(new Vector2(ent.Comp.Profile.Width * ent.Comp.Profile.Height, ent.Comp.Profile.Height));
+        RaiseLocalEvent(target, ref ev);
+        _sprite.SetScale(target, ev.Scale);
         // Far Horizons scale end
     }
 
@@ -107,7 +109,9 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
         _sprite.LayerSetRsiState(target, index, RSI.StateId.Invalid);
         // Far Horizons scale start
         if (!ent.Comp.ScaleSource) return;
-        _sprite.SetScale(target, Vector2.One);
+        var ev = new GetBodyVisualScaleEvent(Vector2.One);
+        RaiseLocalEvent(target, ref ev);
+        _sprite.SetScale(target, ev.Scale);
         // Far Horizons scale end
     }
 

@@ -12,6 +12,7 @@ using FancyWindow = Content.Client.UserInterface.Controls.FancyWindow;
 // Starlight Start
 using Content.Client._Starlight.Access.UI;
 using System.Collections.Generic;
+using Content.Client._FarHorizons.AlertLevelAccess;
 // Starlight End
 
 namespace Content.Client.Doors.Electronics;
@@ -33,6 +34,11 @@ public sealed partial class DoorElectronicsConfigurationMenu : DefaultWindow
     public event Action<ProtoId<AccessGroupPrototype>>? OnGroupSelected;
     // Starlight End
 
+    //FH start
+    private readonly AlertLevelAccessControl _alertButtons = new();
+    public event Action<List<string>>? OnSubmitAlert;
+    //FH end
+
     public DoorElectronicsConfigurationMenu()
     {
         RobustXamlLoader.Load(this);
@@ -41,6 +47,7 @@ public sealed partial class DoorElectronicsConfigurationMenu : DefaultWindow
         AccessGroupControlContainer.AddChild(_accessGroups);
         AccessLevelControlContainer.AddChild(_accessButtons);
         // Starlight edit End
+        AlertLevelAccessControlContainer.AddChild(_alertButtons); //FH
     }
 
     public void Reset(IPrototypeManager protoManager, List<ProtoId<AccessLevelPrototype>> accessLevels)
@@ -49,7 +56,11 @@ public sealed partial class DoorElectronicsConfigurationMenu : DefaultWindow
         _accessButtons.Populate(accessLevels, protoManager);
     }
 
-    public void UpdateState(List<ProtoId<AccessLevelPrototype>> possibleAccessList, List<ProtoId<AccessGroupPrototype>> accessGroups, List<ProtoId<AccessLevelPrototype>>? pressedAccessList = null)
+    public void UpdateState(List<ProtoId<AccessLevelPrototype>> possibleAccessList, //FH start
+        List<ProtoId<AccessGroupPrototype>> accessGroups,
+        List<string> alertLevels, 
+        List<string>? currentAlertAccess = null, 
+        List<ProtoId<AccessLevelPrototype>>? pressedAccessList = null) //FH end
     {
         _groups = accessGroups;
         if (_selectedGroup == null || !_groups.Contains(_selectedGroup.Value))
@@ -79,6 +90,18 @@ public sealed partial class DoorElectronicsConfigurationMenu : DefaultWindow
                     button.Pressed = true;
             };
         }
+        //FH start
+        _alertButtons.UpdateState(alertLevels, currentAlertAccess);
+
+        foreach (var (id, button) in _alertButtons.ButtonsList)
+            button.OnPressed += _ =>
+            {
+                OnSubmitAlert?.Invoke(
+                    _alertButtons.ButtonsList.Where(x => x.Value.Pressed)
+                        .Select(x => x.Key)
+                        .ToList());
+            };
+        //FH endCurrentAlertAccess
 
         _pressedLevels = (pressedAccessList ?? new List<ProtoId<AccessLevelPrototype>>()).ToHashSet();
         UpdateAccessButtons();

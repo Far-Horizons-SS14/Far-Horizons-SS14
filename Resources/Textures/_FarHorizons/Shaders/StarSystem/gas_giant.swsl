@@ -43,8 +43,9 @@ void fragment() {
 
         highp float c = cos(rotationAngle);
         highp float s = sin(rotationAngle);
-        highp mat2 rot = mat2(c, -s, s, c); 
-        highp vec2 surfaceCoord = rot * sphereCoord;
+        highp mat2 rot = mat2(c, -s, s, c);
+        highp vec3 viewed = applyViewToSurface(sphereCoord, z);
+        highp vec2 surfaceCoord = rot * viewed.xy;
 
         highp float pitchScale = 1.0 + sin(axialPitch) * 0.8;
         
@@ -87,7 +88,7 @@ void fragment() {
             saturationShiftMultiplier
         );
 
-        highp vec3 normal = vec3(sphereCoord, z);
+        highp vec3 normal = viewed;
         highp float NdotL = dot(normal, lightDir3D);
         highp float shadowFactor = smoothstep(-shadowSoftness, shadowSoftness, NdotL);
 
@@ -99,7 +100,8 @@ void fragment() {
 
         highp float rim = 1.0 - z;
 
-        highp float rimGlow = pow(rim, 3.0) * max(0.0, dot(lightDir2D, sphereCoord)) * rimGlowStrength;
+        highp vec2 rimLightDir = normalize(applyViewToLight(lightDir3D).xy);
+        highp float rimGlow = pow(rim, 3.0) * max(0.0, dot(rimLightDir, sphereCoord)) * rimGlowStrength;
         litColor += color3 * rimGlow * incomingLight;
 
         highp float glowThreshold = 0.25; 
