@@ -48,7 +48,6 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
     [Dependency] private IdentitySystem _identity = default!;
     [Dependency] private MetaDataSystem _metaSystem = default!;
     [Dependency] private PdaSystem _pdaSystem = default!;
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private MindSystem _mindSystem = default!;
     [Dependency] private IServerFactionManager _factions = default!; // Far Horizons
     [Dependency] private ContainerSystem _container = default!; // Far Horizons
@@ -70,7 +69,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
     public override void Initialize()
     {
         base.Initialize();
-        _allCybernetics = CyberneticImplant.GetAllCybernetics(_prototypeManager);
+        _allCybernetics = CyberneticImplant.GetAllCybernetics(ProtoMan);
     }
 
     /// <summary>
@@ -121,8 +120,8 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         EntityUid? station,
         EntityUid? entity = null)
     {
-        _prototypeManager.TryIndex(faction, out var factionProto); // Far Horizons
-        _prototypeManager.TryIndex(job, out var prototype);
+        ProtoMan.TryIndex(faction, out var factionProto); // Far Horizons
+        ProtoMan.TryIndex(job, out var prototype);
         RoleLoadout? loadout = null;
 
         // Need to get the loadout up-front to handle names if we use an entity spawn override.
@@ -130,7 +129,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         var jobLoadout = faction is null || job is null ? string.Empty : 
                             (string)_factions.OverrideJobLoadout((faction.Value, job.Value));
 
-        if (_prototypeManager.TryIndex(jobLoadout, out RoleLoadoutPrototype? roleProto))
+        if (ProtoMan.TryIndex(jobLoadout, out RoleLoadoutPrototype? roleProto))
         {
             profile?.Loadouts.TryGetValue(jobLoadout, out loadout);
 
@@ -138,7 +137,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             if (loadout == null)
             {
                 loadout = new RoleLoadout(jobLoadout);
-                loadout.SetDefault(profile, _actors.GetSession(entity), _prototypeManager);
+                loadout.SetDefault(profile, _actors.GetSession(entity), ProtoMan);
             }
         }
 
@@ -169,7 +168,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 
         string speciesId = profile != null ? profile.Species : HumanoidCharacterProfile.DefaultSpecies;
 
-        if (!_prototypeManager.TryIndex<SpeciesPrototype>(speciesId, out var species))
+        if (!ProtoMan.TryIndex<SpeciesPrototype>(speciesId, out var species))
             throw new ArgumentException($"Invalid species prototype was used: {speciesId}");
 
         entity ??= Spawn(species.Prototype, coordinates);
@@ -197,12 +196,12 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         // make it more consistent and equip things in a more effective order.
         if (loadout != null)
         {
-            var startingGear = prototype?.StartingGear != null ? [_prototypeManager.Index<StartingGearPrototype>(_factions.OverrideJobStartingGear((factionProto?.ID, prototype))!)] : Array.Empty<IEquipmentLoadout>(); //FH-Edit
+            var startingGear = prototype?.StartingGear != null ? [ProtoMan.Index<StartingGearPrototype>(_factions.OverrideJobStartingGear((factionProto?.ID, prototype))!)] : Array.Empty<IEquipmentLoadout>(); //FH-Edit
             StarlightEquipRoleLoadout(entity.Value, loadout, startingGear, roleProto!);
         }
         else if (prototype?.StartingGear != null)
         {
-            var startingGear = _prototypeManager.Index<StartingGearPrototype>(_factions.OverrideJobStartingGear((factionProto?.ID, prototype))!); //FH-Edit
+            var startingGear = ProtoMan.Index<StartingGearPrototype>(_factions.OverrideJobStartingGear((factionProto?.ID, prototype))!); //FH-Edit
             EquipStartingGear(entity.Value, startingGear, raiseEvent: false);
         }
         // Starlight end
@@ -213,7 +212,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         // }
 
         // Far Horizons species loadouts
-        if (species.Loadout != null && _prototypeManager.TryIndex(species.Loadout.Value, out var speciesLoadoutProto) && profile != null && profile.SpeciesLoadout != null)
+        if (species.Loadout != null && ProtoMan.TryIndex(species.Loadout.Value, out var speciesLoadoutProto) && profile != null && profile.SpeciesLoadout != null)
             EquipRoleLoadout(entity.Value, profile.SpeciesLoadout, speciesLoadoutProto);
 
         var gearEquippedEv = new StartingGearEquippedEvent(entity.Value);
@@ -231,15 +230,15 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         #region StarlightStats
         if (entity.HasValue)
         {
-            if (!_prototypeManager.TryIndex(profile?.Species, out SpeciesPrototype? speciesProto))
+            if (!ProtoMan.TryIndex(profile?.Species, out SpeciesPrototype? speciesProto))
             {
-                speciesProto = _prototypeManager.Index(FallbackSpecies);
+                speciesProto = ProtoMan.Index(FallbackSpecies);
                 Log.Warning($"Unable to find species {profile?.Species}, falling back to {FallbackSpecies}");
             }
 
-            if (!_prototypeManager.TryIndex(job, out JobPrototype? jobProto))
+            if (!ProtoMan.TryIndex(job, out JobPrototype? jobProto))
             {
-                jobProto = _prototypeManager.Index(FallbackJob);
+                jobProto = ProtoMan.Index(FallbackJob);
                 Log.Warning($"Unable to find job {job}, falling back to {FallbackJob}");
             }
 
@@ -257,7 +256,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 
     private void DoJobSpecials(ProtoId<FactionPrototype>? faction, ProtoId<JobPrototype>? job, EntityUid entity) // Far Horizons factions
     {
-        if (!_prototypeManager.Resolve(job, out JobPrototype? prototype))
+        if (!ProtoMan.Resolve(job, out JobPrototype? prototype))
             return;
 
         foreach (var jobSpecial in _factions.OverrideJobSpecial((faction, prototype.ID))) // Far Horizons factions
@@ -283,7 +282,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         var installedCyberlimbs = _allCybernetics.Where(p => cybernetics.Contains(p.Id)).ToList();
         
         foreach (var implant in installedCyberlimbs){
-            var implantEnt = _prototypeManager.Index<EntityPrototype>(implant.Id);
+            var implantEnt = ProtoMan.Index<EntityPrototype>(implant.Id);
 
             var newPart = Spawn(implantEnt.ID, body.Comp1.Coordinates);
             if(!TryComp(newPart, out OrganComponent? organComp)){
@@ -343,7 +342,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         _cardSystem.TryChangeJobTitle(cardId, jobTitle, card);
 
         // Far Horizons - faction icon override
-        if (_prototypeManager.Resolve(_factions.OverrideJobIcon((factionPrototype, jobPrototype)), out var jobIcon))
+        if (ProtoMan.Resolve(_factions.OverrideJobIcon((factionPrototype, jobPrototype)), out var jobIcon))
             _cardSystem.TryChangeJobIcon(cardId, jobIcon, card);
 
         var extendedAccess = false;

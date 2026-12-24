@@ -1,14 +1,15 @@
 using Content.Shared.Eye.Blinding.Components;
+using Content.Shared.Flash.Components;
+using Content.Shared.Inventory.Events;
 using Content.Shared.Mech.Components;
 using Content.Shared.Mech;
+using Content.Shared.Overlays;
+using Content.Shared.Starlight.Overlay;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Player;
-using Content.Shared.Flash.Components;
 using Robust.Shared.Prototypes;
-using Content.Shared.Inventory.Events;
-using Content.Shared.Starlight.Overlay;
 
 namespace Content.Client._Starlight.Overlay;
 
@@ -24,7 +25,7 @@ public sealed partial class NightVisionSystem : EntitySystem
     [ViewVariables]
     private EntityUid? _effect = null;
 
-    private const string NvShader = "ModernNightVisionShader";
+    private static readonly ProtoId<ShaderPrototype> NvShader = "ModernNightVisionShader";
 
     public override void Initialize()
     {
@@ -38,7 +39,7 @@ public sealed partial class NightVisionSystem : EntitySystem
 
         SubscribeLocalEvent<NightVisionComponent, FlashImmunityCheckEvent>(OnFlashImmunityChanged);
 
-        _overlay = new(_prototypeManager.Index<ShaderPrototype>(NvShader));
+        _overlay = new(_prototypeManager.Index(NvShader));
     }
 
     private void OnFlashImmunityChanged(Entity<NightVisionComponent> ent, ref FlashImmunityCheckEvent args)
@@ -81,7 +82,7 @@ public sealed partial class NightVisionSystem : EntitySystem
         if (_flashImmunity.HasFlashImmunityVisionBlockers(uid)) return;
 
         //only add if its active
-        if (!TryComp<NightVisionComponent>(uid, out var nightVision) || !nightVision.Active) return;
+        if (!TryComp<NightVisionComponent>(uid, out var nightVision) || !nightVision.Enabled) return;
 
         //only add if effect isnt already used
         if (_effect != null) return;

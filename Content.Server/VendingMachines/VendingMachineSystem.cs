@@ -5,7 +5,6 @@ using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Vocalization.Systems;
 using Content.Shared.Cargo;
-using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Emp;
 using Content.Shared.Power;
@@ -69,7 +68,7 @@ namespace Content.Server.VendingMachines
 
             foreach (var entry in component.Inventory.Values)
             {
-                if (!PrototypeManager.TryIndex<EntityPrototype>(entry.ID, out var proto))
+                if (!ProtoMan.TryIndex<EntityPrototype>(entry.ID, out var proto))
                 {
                     Log.Error($"Unable to find entity prototype {entry.ID} on {ToPrettyString(uid)} vending.");
                     continue;
@@ -309,11 +308,11 @@ namespace Content.Server.VendingMachines
             {
                 double total = 0;
 
-                if (PrototypeManager.TryIndex(vendingInventory, out VendingMachineInventoryPrototype? inventoryPrototype))
+                if (ProtoMan.TryIndex(vendingInventory, out VendingMachineInventoryPrototype? inventoryPrototype))
                 {
                     foreach (var (item, amount) in inventoryPrototype.StartingInventory)
                     {
-                        if (PrototypeManager.TryIndex(item, out EntityPrototype? entity))
+                        if (ProtoMan.TryIndex(item, out EntityPrototype? entity))
                             total += _pricing.GetEstimatedPrice(entity) * amount;
                     }
                 }
@@ -363,7 +362,7 @@ namespace Content.Server.VendingMachines
                         continue;
                     }
 
-                    if (PrototypeManager.TryIndex<EntityPrototype>(entry.ID, out var proto) &&
+                    if (ProtoMan.TryIndex<EntityPrototype>(entry.ID, out var proto) &&
                         proto.TryGetComponent<ItemPriceComponent>(out var priceComponent, _componentFactory))
                     {
                         var categoryPrice = _itemPriceManager.GetPriceForPrototype(entry.ID, priceComponent.PriceCategory);
@@ -371,7 +370,7 @@ namespace Content.Server.VendingMachines
                     }
                     else
                     {
-                        if (PrototypeManager.TryIndex<EntityPrototype>(entry.ID, out var p2))
+                        if (ProtoMan.TryIndex<EntityPrototype>(entry.ID, out var p2))
                         {
                             var guessed = GuessCategory(p2);
                             if (guessed != null)
@@ -415,7 +414,7 @@ namespace Content.Server.VendingMachines
                     continue;
                 }
 
-                if (!PrototypeManager.TryIndex<EntityPrototype>(entry.ID, out var proto))
+                if (!ProtoMan.TryIndex<EntityPrototype>(entry.ID, out var proto))
                 {
                     entry.Price = 1;
                     continue;
@@ -515,7 +514,7 @@ namespace Content.Server.VendingMachines
             // compute and persist the price now so payment logic can run
             if (!isEmagged && component.ShowPrices && entry.Price <= 0)
             {
-                if (PrototypeManager.TryIndex<EntityPrototype>(itemId, out var proto) &&
+                if (ProtoMan.TryIndex<EntityPrototype>(itemId, out var proto) &&
                     proto.TryGetComponent<ItemPriceComponent>(out var priceComponent, _componentFactory))
                 {
                     var categoryPrice = _itemPriceManager.GetPriceForPrototype(itemId, priceComponent.PriceCategory);
@@ -523,7 +522,7 @@ namespace Content.Server.VendingMachines
                 }
                 else
                 {
-                    if (PrototypeManager.TryIndex<EntityPrototype>(itemId, out var p2))
+                    if (ProtoMan.TryIndex<EntityPrototype>(itemId, out var p2))
                     {
                         var guessed = GuessCategory(p2);
                         if (guessed != null)

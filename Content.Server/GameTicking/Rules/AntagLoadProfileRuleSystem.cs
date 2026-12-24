@@ -1,7 +1,6 @@
 using Content.Server._Starlight.Traits;
 using Content.Server.Antag;
 using Content.Server.GameTicking.Rules.Components;
-using Content.Server.Humanoid;
 using Content.Server.Preferences.Managers;
 using Content.Server.Traits;
 using Content.Shared._Starlight.Character.Info;
@@ -16,7 +15,6 @@ namespace Content.Server.GameTicking.Rules;
 public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfileRuleComponent>
 {
     [Dependency] private HumanoidProfileSystem _humanoidProfile = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IServerPreferencesManager _prefs = default!;
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
     [Dependency] private TraitSystem _traitSystem = default!;
@@ -40,16 +38,16 @@ public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoa
             profile = prefs.SelectProfileForAntag(args.Antag.PrefRoles);
         }
 
-        var species = _proto.Index(HumanoidCharacterProfile.DefaultSpecies);
+        var species = ProtoMan.Index(HumanoidCharacterProfile.DefaultSpecies);
         if (profile is not null)
-            species = _proto.Index(profile.Species);
+            species = ProtoMan.Index(profile.Species);
 
         if (ent.Comp.SpeciesHardOverride is not null)
-            species = _proto.Index(ent.Comp.SpeciesHardOverride.Value);
+            species = ProtoMan.Index(ent.Comp.SpeciesHardOverride.Value);
         else if (ent.Comp.SpeciesOverride is not null
                  && (ent.Comp.SpeciesOverrideBlacklist?.Contains(new ProtoId<SpeciesPrototype>(species.ID)) ?? false))
         {
-            species = _proto.Index(ent.Comp.SpeciesOverride.Value);
+            species = ProtoMan.Index(ent.Comp.SpeciesOverride.Value);
         }
 
         profile ??= HumanoidCharacterProfile.RandomWithSpecies(species.ID);

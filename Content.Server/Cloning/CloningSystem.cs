@@ -41,7 +41,6 @@ public sealed partial class CloningSystem : SharedCloningSystem
 {
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -62,7 +61,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
         [NotNullWhen(true)] out EntityUid? clone)
     {
         clone = null;
-        if (!_prototype.Resolve(settingsId, out var settings))
+        if (!ProtoMan.Resolve(settingsId, out var settings))
             return false; // invalid settings
 
         //FarHorizons Start
@@ -84,7 +83,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
 
         if (humanoid != null)
         {
-            if (!_prototype.Resolve(humanoid.Species, out var speciesPrototype))
+            if (!ProtoMan.Resolve(humanoid.Species, out var speciesPrototype))
                 return false; // invalid species
 
             clone = coords == null ? Spawn(speciesPrototype.Prototype) : Spawn(speciesPrototype.Prototype, coords.Value);
@@ -118,7 +117,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
         {
             var profile = hcpComp.Profile;
 
-            if (!_prototype.Resolve(profile.Species, out var speciesPrototype))
+            if (!ProtoMan.Resolve(profile.Species, out var speciesPrototype))
                 return false; // invalid species
 
             clone = coords == null ? Spawn(speciesPrototype.Prototype) : Spawn(speciesPrototype.Prototype, coords.Value);
@@ -151,7 +150,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
         EntityUid clone,
         ProtoId<CloningSettingsPrototype> settings)
     {
-        if (!_prototype.Resolve(settings, out var proto))
+        if (!ProtoMan.Resolve(settings, out var proto))
             return;
 
         CloneComponents(original, clone, proto);
@@ -340,7 +339,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
         || !TryComp(target, out BodyComponent? targetBody) || targetBody.Organs == null)
             return;
 
-        if (!_prototype.Resolve((ProtoId<CloningSettingsPrototype>)"BaseClone", out var settings))
+        if (!ProtoMan.Resolve((ProtoId<CloningSettingsPrototype>)"BaseClone", out var settings))
             return; // invalid settings
 
         var originalOrgans = originalBody.Organs.ContainedEntities;

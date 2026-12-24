@@ -19,13 +19,11 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Storage;
 using Robust.Server.Containers;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server.Clothing.Systems;
 
 public sealed partial class OutfitSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private HandsSystem _handSystem = default!;
     [Dependency] private InventorySystem _invSystem = default!;
     [Dependency] private SharedStationSpawningSystem _spawningSystem = default!;
@@ -39,7 +37,7 @@ public sealed partial class OutfitSystem : EntitySystem
         if (!TryComp(target, out InventoryComponent? inventoryComponent))
             return false;
 
-        if (!_prototypeManager.TryIndex<StartingGearPrototype>(gear, out var startingGear))
+        if (!ProtoMan.TryIndex<StartingGearPrototype>(gear, out var startingGear))
             return false;
 
         #region Starlight
@@ -125,15 +123,15 @@ public sealed partial class OutfitSystem : EntitySystem
         // Far horizons, find outfits from faction jobs
         foreach (var jobAssignment in _factions.ListFactionJobs(true))
         {
-            if (!_prototypeManager.TryIndex(jobAssignment.Job, out var job) ||
-                !_prototypeManager.TryIndex(jobAssignment.Faction, out var faction))
+            if (!ProtoMan.TryIndex(jobAssignment.Job, out var job) ||
+                !ProtoMan.TryIndex(jobAssignment.Faction, out var faction))
                 continue;
 
             if (job.StartingGear != gear)
                 continue;
 
             var jobProtoId = _factions.OverrideJobLoadout(jobAssignment); // Far Horizons
-            if (!_prototypeManager.TryIndex<RoleLoadoutPrototype>(jobProtoId, out var jobProto))
+            if (!ProtoMan.TryIndex<RoleLoadoutPrototype>(jobProtoId, out var jobProto))
                 break;
 
 
@@ -152,7 +150,7 @@ public sealed partial class OutfitSystem : EntitySystem
                 #endregion
                 // If they don't have a loadout for the role, make a default one
                 roleLoadout = new RoleLoadout(jobProtoId);
-                roleLoadout.SetDefault(profile, session, _prototypeManager);
+                roleLoadout.SetDefault(profile, session, ProtoMan);
             }
 
             // Equip the target with the job loadout

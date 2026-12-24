@@ -27,7 +27,7 @@ public abstract partial class SharedGunSystem
             : Loc.GetString("gun-cartridge-unspent"));
         
         // Far Horizons start
-        var proto = ProtoManager.Index(ent.Comp.Prototype);
+        var proto = ProtoMan.Index(ent.Comp.Prototype);
         if (!proto.Components.TryGetValue("EmpOnTrigger", out var empReg) ||
             empReg.Component is not EmpOnTriggerComponent empComp)
             return;
@@ -49,10 +49,10 @@ public abstract partial class SharedGunSystem
 
     private DamageSpecifier? GetProjectileDamage(EntProtoId proto)
     {
-        if (!ProtoManager.TryIndex(proto, out var entityProto))
+        if (!ProtoMan.TryIndex(proto, out var entityProto))
             return null;
 
-        if (!entityProto.TryGetComponent<ProjectileComponent>(out var projectile, Factory))
+        if (!entityProto.TryComp<ProjectileComponent>(out var projectile, Factory))
             return null;
 
         if (!projectile.Damage.Empty)

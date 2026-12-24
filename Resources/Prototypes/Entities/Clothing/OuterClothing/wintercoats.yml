@@ -46,6 +46,7 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHatHoodWinterDefault
     slot: head
+    verbText: toggle-clothing-verb-hood
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot {}
@@ -496,7 +497,7 @@
       left:
       - state: JANI-inhand-left
       right:
-      - state: JANI-inhand-right #Far Horizons - Why was this CHEF and not JANI??
+      - state: JANI-inhand-right
   - type: Clothing
     sprite: _FarHorizons/Clothing/OuterClothing/WinterCoats/janitor.rsi #Far Horizons
     clothingVisuals:
@@ -969,7 +970,7 @@
     sprite: Clothing/OuterClothing/WinterCoats/coatnomi.rsi
 
 - type: entity
-  parent: ClothingOuterWinterCoatToggleable
+  parent: [ClothingOuterWinterCoatToggleable, BaseSlicingRefinable]
   id: ClothingOuterWinterWeb
   name: web winter coat
   description: Feels like the inside of a cocoon, not that this would make you less afraid of being in one.
@@ -992,8 +993,8 @@
   - type: Construction
     graph: WebObjects
     node: coat
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: MaterialWebSilk1
       amount: 5
   - type: FlavorProfile

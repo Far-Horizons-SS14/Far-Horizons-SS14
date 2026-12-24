@@ -203,8 +203,6 @@
       ArmLeft: {}
       LegRight: {}
       LegLeft: {}
-  - type: ExplosionResistance
-    damageCoefficient: 0.65
   - type: GroupExamine
 
 - type: entity
@@ -306,8 +304,6 @@
       ArmLeft: {}
       LegRight: {}
       LegLeft: {}
-  - type: ExplosionResistance
-    damageCoefficient: 0.5
   - type: FireProtection
     reduction: 0.85
   - type: StaticPrice
@@ -386,8 +382,6 @@
       ArmLeft: {}
       LegRight: {}
       LegLeft: {}
-  - type: ExplosionResistance
-    damageCoefficient: 0.35
   # Far Horizons removed double stam resist
   # - type: StaminaResistance # do not add these to other equipment or mobs, we don't want to microbalance these everywhere
   #   damageCoefficient: 0.45
@@ -617,7 +611,7 @@
     sprintModifier: 0.65
   - type: HeldSpeedModifier
   - type: ExplosionResistance
-    damageCoefficient: 0.5
+    damageCoefficient: 0.75
   - type: GroupExamine
   - type: ProtectedFromStepTriggers
     slots: WITHOUT_POCKET
@@ -653,7 +647,7 @@
     sprintModifier: 0.8
   - type: HeldSpeedModifier
   - type: ExplosionResistance
-    damageCoefficient: 0.4
+    damageCoefficient: 0.6
   - type: GroupExamine
   - type: Construction
     graph: BoneArmor
