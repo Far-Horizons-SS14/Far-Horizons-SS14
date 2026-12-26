@@ -1,9 +1,8 @@
 using Content.Server.Clothing.Systems;
-using Content.Server.Preferences.Managers;
 using Content.Shared._FarHorizons.Body;
+using Content.Shared._FarHorizons.Factions;
 using Content.Shared.Clothing;
 using Content.Shared.Clothing.Components;
-using Content.Shared.Humanoid;
 using Content.Shared.Implants;
 using Content.Shared.Implants.Components;
 using Content.Shared.Inventory;
@@ -22,7 +21,7 @@ public sealed partial class ChameleonControllerSystem : SharedChameleonControlle
     [Dependency] private SharedStationSpawningSystem _stationSpawningSystem = default!;
     [Dependency] private ChameleonClothingSystem _chameleonClothingSystem = default!;
     [Dependency] private UseDelaySystem _delay = default!;
-
+    [Dependency] private ISharedFactionManager _factionManager = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -47,10 +46,16 @@ public sealed partial class ChameleonControllerSystem : SharedChameleonControlle
     {
         var outfitPrototype = _proto.Index(outfit);
 
+        //FH-Start
+        FactionJobAssignmentPrototype? factionJobPrototype = null;
+        if (outfitPrototype.Faction is { } faction && outfitPrototype.Job is { } job)
+            _factionManager.TryGetJobAssignment((faction, job), out factionJobPrototype);
+        //FH-End
+        
         _proto.Resolve(outfitPrototype.Job, out var jobPrototype);
         _proto.Resolve(outfitPrototype.StartingGear, out var startingGearPrototype);
 
-        GetJobEquipmentInformation(jobPrototype, user, out var customRoleLoadout, out var defaultRoleLoadout, out var jobStartingGearPrototype);
+        GetJobEquipmentInformation(factionJobPrototype, jobPrototype, user, out var customRoleLoadout, out var defaultRoleLoadout, out var jobStartingGearPrototype); //FH-Edit
 
         var ev = new ChameleonControllerOutfitSelectedEvent(
             outfitPrototype,
@@ -66,6 +71,7 @@ public sealed partial class ChameleonControllerSystem : SharedChameleonControlle
     // This gets as much information from the job as it can.
     // E.g. the players profile, the default equipment for that job etc...
     private void GetJobEquipmentInformation(
+        FactionJobAssignmentPrototype? factionJobPrototype, //FH-Edit
         JobPrototype? jobPrototype,
         EntityUid user,
         out RoleLoadout? customRoleLoadout,
@@ -76,27 +82,29 @@ public sealed partial class ChameleonControllerSystem : SharedChameleonControlle
         defaultRoleLoadout = null;
         jobStartingGearPrototype = null;
 
-        if (jobPrototype == null)
+        _proto.Resolve(factionJobPrototype?.Override?.StartingGear ?? jobPrototype?.StartingGear, out jobStartingGearPrototype); //FH-Edit
+
+        //FH-Start
+        string? loadoutId = null;
+        if (factionJobPrototype != null)
+            loadoutId = _factionManager.OverrideJobLoadout(factionJobPrototype).Id;
+        else if (jobPrototype != null)
+            loadoutId = LoadoutSystem.GetJobPrototype(jobPrototype.ID);
+
+        if (loadoutId == null)
             return;
 
-        _proto.Resolve(jobPrototype.StartingGear, out jobStartingGearPrototype);
-
-        if (!TryComp<HumanoidCharacterProfileComponent>(user, out var profileComp))
+        if (!TryComp<HumanoidCharacterProfileComponent>(user, out var profileComp) ||
+            profileComp.Profile is not { } profile)
             return;
 
-        var profile = profileComp.Profile;
-
-        if (profile is null)
+        if (!_proto.HasIndex<RoleLoadoutPrototype>(loadoutId))
             return;
 
-        var jobProtoId = LoadoutSystem.GetJobPrototype(jobPrototype.ID);
+        profile.Loadouts.TryGetValue(loadoutId, out customRoleLoadout);
 
-        profile.Loadouts.TryGetValue(jobProtoId, out customRoleLoadout);
-
-        if (!_proto.HasIndex<RoleLoadoutPrototype>(jobProtoId))
-            return;
-
-        defaultRoleLoadout = new RoleLoadout(jobProtoId);
+        defaultRoleLoadout = new RoleLoadout(loadoutId);
+        //FH-End
         defaultRoleLoadout.SetDefault(profile, null, _proto); // only sets the default if the player has no loadout
     }
 

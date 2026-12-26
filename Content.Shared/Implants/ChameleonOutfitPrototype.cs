@@ -1,3 +1,4 @@
+using Content.Shared._FarHorizons.Factions;
 using Content.Shared.Roles;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Prototypes;
@@ -61,4 +62,12 @@ public sealed partial class ChameleonOutfitPrototype : IPrototype
     /// </summary>
     [DataField]
     public Dictionary<string, EntProtoId> Equipment { get; set; } = new();
+
+    //FH Start
+    [DataField]
+    public ProtoId<FactionPrototype>? Faction;
+
+    [DataField]
+    public string? DepartmentOverride;
+    //FH End
 }

@@ -1,0 +1,462 @@
+#region Command
+- type: chameleonOutfit
+  id: CommandantChameleonOutfit
+  job: Captain
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    head: ClothingHeadHatCapcapSyndi
+    eyes: ClothingEyesGlassesCommandSyndi
+    mask: ClothingMaskGasCaptainSyndi
+    neck: ClothingNeckCloakCapSyndi
+
+- type: chameleonOutfit
+  id: PersonnelManagerChameleonOutfit
+  job: HeadOfPersonnel
+  hasMindShield: true
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatHopcapSyndi
+    eyes: ClothingEyesHudCommandSyndi
+    mask: ClothingMaskNeckGaiterRed
+    neck: ClothingNeckMantleHOPSyndi
+    outerClothing: ClothingOuterCoatHoPSyndi
+
+- type: chameleonOutfit
+  id: MarshalChameleonOutfit
+  job: HeadOfSecurity
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    neck: ClothingNeckCloakHosSyndi
+
+- type: chameleonOutfit
+  id: ForemanChameleonOutfit
+  job: ChiefEngineer
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    head: ClothingHeadHatBeretCESyndi
+    mask: ClothingMaskBreath
+    neck: ClothingNeckMantleCESyndi
+    outerClothing: ClothingOuterVestHazard
+    gloves: ClothingHandsGlovesColorYellow
+    shoes: ClothingShoesBootsMagAdvSyndi
+
+- type: chameleonOutfit
+  id: MedicalDirectorChameleonOutfit
+  job: ChiefMedicalOfficer
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    head: ClothingHeadHatBeretCmoSyndi
+    eyes: ClothingEyesHudMedicalSyndi
+    mask: ClothingMaskSterile
+    outerClothing: ClothingOuterCoatLabCmoSyndi
+    gloves: ClothingHandsGlovesNitrile
+
+- type: chameleonOutfit
+  id: EpistemicsProvostChameleonOutfit
+  job: ResearchDirector
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    head: ClothingHeadHatBeretRND
+    eyes: ClothingEyesGlasses
+    mask: ClothingMaskGas
+    outerClothing: ClothingOuterCoatRndSyndi
+    gloves: ClothingHandsGlovesColorPurple
+
+#region NeoSol High Command
+- type: chameleonOutfit
+  id: NeoSolRepresentativeChameleonOutfit
+  job: NanoTrasenRepresentative
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    outerClothing: ClothingOuterCoatNSR
+
+- type: chameleonOutfit
+  id: RedSwordChameleonOutfit
+  job: BlueShield
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    head: ClothingHeadHatBeretRedSword
+    gloves: ClothingHandsGlovesCombat
+
+#region Engineering
+- type: chameleonOutfit
+  id: AtmosphericTechnicianNSChameleonOutfit
+  job: AtmosphericTechnician
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHelmetAtmosFire
+    mask: ClothingMaskGasAtmos
+    neck: ClothingNeckScarfStripedLightBlue
+    outerClothing: ClothingOuterSuitAtmosFire
+    gloves: ClothingHandsGlovesColorYellow
+
+- type: chameleonOutfit
+  id: StationEngineerNSChameleonOutfit
+  job: StationEngineer
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatHardhatYellow
+    mask: ClothingMaskBreath
+    neck: ClothingNeckScarfStripedOrange
+    outerClothing: ClothingOuterWinterEngi
+    gloves: ClothingHandsGlovesColorYellow
+    shoes: ClothingShoesBootsMagSyndi
+
+- type: chameleonOutfit
+  id: TechnicalAssistantNSChameleonOutfit
+  job: TechnicalAssistant
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatHardhatOrangeSyndi
+    eyes: ClothingEyesGlassesMesonSyndi
+    mask: ClothingMaskBreath
+    neck: ClothingNeckScarfStripedOrange
+    outerClothing: ClothingOuterVestHazard
+    gloves: ClothingHandsGlovesColorYellow
+
+#region Medical
+- type: chameleonOutfit
+  id: SurgeonNSChameleonOutfit
+  job: Surgeon
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadNurseHatSyndi
+    eyes: ClothingEyesHudMedicalSyndi
+    mask: ClothingMaskSterile
+    neck: ClothingNeckStethoscope
+    outerClothing: ClothingOuterCoatLabSyndi
+    gloves: ClothingHandsGlovesLatex
+
+- type: chameleonOutfit
+  id: PharmacistChameleonOutfit
+  job: Chemist
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatBeretMedicSyndi
+    mask: ClothingMaskSterile
+    neck: ClothingNeckStethoscope
+    outerClothing: ClothingOuterCoatLabChemSyndi
+    gloves: ClothingHandsGlovesLatex
+
+- type: chameleonOutfit
+  id: ParamedicNSChameleonOutfit
+  job: Paramedic
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatParamedicsoftSyndi
+    eyes: ClothingEyesHudMedicalSyndi
+    mask: ClothingMaskSterile
+    neck: ClothingNeckStethoscope
+    outerClothing: ClothingOuterHardsuitVoidParamedSyndi
+    gloves: ClothingHandsGlovesLatex
+
+- type: chameleonOutfit
+  id: MedicalDoctorNSChameleonOutfit
+  job: MedicalDoctor
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadNurseHatSyndi
+    eyes: ClothingEyesHudMedicalSyndi
+    mask: ClothingMaskSterile
+    neck: ClothingNeckStethoscope
+    outerClothing: ClothingOuterCoatLabSyndi
+    gloves: ClothingHandsGlovesLatex
+
+- type: chameleonOutfit
+  id: MedicalInternNSChameleonOutfit
+  job: MedicalIntern
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatBeretMedicSyndi
+    eyes: ClothingEyesHudMedicalSyndi
+    mask: ClothingMaskSterile
+    neck: ClothingNeckStethoscope
+    outerClothing: ClothingOuterCoatLabSyndiOpened
+    gloves: ClothingHandsGlovesLatex
+
+#region Research
+- type: chameleonOutfit
+  id: MechanistChameleonOutfit
+  job: Roboticist
+  faction: FactionSyndicate
+  equipment: {}
+
+- type: chameleonOutfit
+  id: AcademicChameleonOutfit
+  job: Scientist
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadBandSkull
+    eyes: ClothingEyesGlassesCheapSunglasses
+    mask: ClothingMaskGas
+    neck: ClothingNeckTieRed
+    outerClothing: ClothingOuterCoatRndSyndi
+    gloves: ClothingHandsGlovesLatex
+
+- type: chameleonOutfit
+  id: LabTechnicianChameleonOutfit
+  job: ResearchAssistant
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatCardborg
+    eyes: ClothingEyesGlasses
+    mask: ClothingMaskGas
+    neck: ClothingNeckScarfStripedSyndieRed
+    outerClothing: ClothingOuterCoatLabSyndi
+    gloves: ClothingHandsGlovesLatex
+
+#region Security
+- type: chameleonOutfit
+  id: ConstableChameleonOutfit
+  job: Warden
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    head: ClothingHeadHatConstableCap
+    mask: ClothingMaskGasSecurity
+    outerClothing: ClothingOuterCoatWardenSyndi
+    jumpsuit: ClothingUniformJumpsuitWardenSyndi
+    neck: Dinkystar
+    belt: ClothingBeltSecuritySyndi
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJackSyndi
+
+- type: chameleonOutfit
+  id: CorpsmanNSChameleonOutfit
+  job: Corpsman
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatBeretCorpsman
+    eyes: ClothingEyesGlassesCorpsman
+    mask: ClothingMaskGasCorpsman
+    outerClothing: ClothingOuterCoatCorpsmanFH
+    gloves: ClothingHandsGlovesBlackNitrile
+    
+- type: chameleonOutfit
+  id: BrigmedicNSChameleonOutfit
+  job: Brigmedic
+  faction: FactionSyndicate
+  equipment:
+    mask: ClothingMaskBreathMedicalSecurity
+    neck: ClothingNeckTieRed
+
+- type: chameleonOutfit
+  id: InspectorChameleonOutfit
+  job: Detective
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    head: ClothingHeadHatFedoraBrown
+    mask: ClothingMaskGasSecurity
+    neck: ClothingNeckTieDetSyndi
+    gloves: ClothingHandsGlovesForensic
+
+- type: chameleonOutfit
+  id: EnforcerChameleonOutfit
+  job: SecurityOfficer
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    head: ClothingHeadHatBeretSecuritySyndi
+    mask: ClothingMaskGasSecurity
+    neck: Dinkystar
+    gloves: ClothingHandsGlovesColorBlack
+
+- type: chameleonOutfit
+  id: RecruitChameleonOutfit
+  job: SecurityCadet
+  faction: FactionSyndicate
+  hasMindShield: true
+  equipment:
+    head: ClothingHeadHelmetBasic
+    eyes: ClothingEyesHudSecuritySyndi
+    mask: ClothingMaskGasSecurity
+    neck: ClothingNeckScarfStripedSyndieRed
+    belt: ClothingBeltSecuritySyndi
+    gloves: ClothingHandsGlovesColorBlack
+
+#region Service
+- type: chameleonOutfit
+  id: BoxerNSChameleonOutfit
+  job: Boxer
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatBlacksoft
+    eyes: ClothingEyesGlassesCheapSunglasses
+    mask: ClothingMaskBreath
+    outerClothing: ClothingOuterWinterColorGray
+    jumpsuit: UniformShortsRedWithTop
+    neck: ClothingNeckScarfStripedRed
+
+- type: chameleonOutfit
+  id: AssistantNSChameleonOutfit
+  job: Assistant
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatWelding
+    eyes: ClothingEyesGlassesCheapSunglasses
+    mask: ClothingMaskGas
+    neck: ClothingNeckMantle
+    outerClothing: ClothingOuterWinterCoat
+    gloves: ClothingHandsGlovesColorYellowBudget
+
+- type: chameleonOutfit
+  id: BartenderNSChameleonOutfit
+  job: Bartender
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatTophat
+    eyes: ClothingEyesGlassesSunglasses
+    mask: ClothingMaskBreath
+    neck: ClothingNeckScarfStripedBlack
+    outerClothing: ClothingOuterArmorBasicSlimSyndi
+    gloves: ClothingHandsGlovesColorBlack
+
+- type: chameleonOutfit
+  id: BotanistNSChameleonOutfit
+  job: Botanist
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadBandBotanyNS
+    eyes: ClothingEyesGlassesCheapSunglasses
+    mask: ClothingMaskBreath
+    neck: ClothingNeckScarfStripedSyndieGreen
+    outerClothing: ClothingOuterApronBotanist
+    gloves: ClothingHandsGlovesLeather
+
+- type: chameleonOutfit
+  id: ChaplainNSChameleonOutfit
+  job: Chaplain
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatPlaguedoctor
+    eyes: ClothingEyesGlasses
+    mask: ClothingMaskPlague
+    neck: ClothingNeckStoleChaplain
+    outerClothing: ClothingOuterPlagueSuit
+    gloves: ClothingHandsGlovesColorBlack
+
+- type: chameleonOutfit
+  id: ChefNSChameleonOutfit
+  job: Chef
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatChef
+    eyes: ClothingEyesGlassesCheapSunglasses
+    mask: ClothingMaskItalianMoustache
+    neck: ClothingNeckScarfStripedBrown
+    outerClothing: ClothingOuterJacketChef
+    gloves: ClothingHandsGlovesColorWhite
+    shoes: ClothingShoesChef
+
+- type: chameleonOutfit
+  id: ClownNSChameleonOutfit
+  job: Clown
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatXmasCrown
+    eyes: ClothingEyesGlassesCheapSunglasses
+    neck: ClothingHeadHatFlowerWreath
+    outerClothing: ClothingOuterClownPriest
+    gloves: ClothingHandsGlovesColorYellowBudget
+
+- type: chameleonOutfit
+  id: LibrarianNSChameleonOutfit
+  job: Librarian
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatCanadaBeanie
+    eyes: ClothingEyesGlassesJamjar
+    mask: ClothingMaskGas
+    neck: ClothingNeckScarfStripedGreen
+    outerClothing: ClothingOuterWinterColorGreen
+    gloves: ClothingHandsGlovesColorBlack
+
+- type: chameleonOutfit
+  id: MimeNSChameleonOutfit
+  job: Mime
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatMimesoft
+    eyes: ClothingEyesGlassesCheapSunglasses
+    neck: ClothingNeckScarfStripedZebra
+    outerClothing: ClothingOuterWinterMime
+
+- type: chameleonOutfit
+  id: MusicianNSChameleonOutfit
+  job: Musician
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatTophat
+    mask: ClothingMaskBreath
+    neck: ClothingMultipleHeadphones
+    outerClothing: ClothingOuterWinterMusician
+    gloves: ClothingHandsGlovesColorBlack
+
+- type: chameleonOutfit
+  id: ServiceWorkerNSChameleonOutfit
+  job: ServiceWorker
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatBowlerHat
+    eyes: ClothingEyesGlassesSunglasses
+    mask: ClothingMaskGas
+    neck: ClothingNeckScarfStripedBrown
+    outerClothing: ClothingOuterVest
+    gloves: ClothingHandsGlovesColorBlack
+
+- type: chameleonOutfit
+  id: PsychologistNSChameleonOutfit
+  job: Psychologist
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatBeretMedic
+    eyes: ClothingEyesHudMedical
+    mask: ClothingMaskSterile
+    outerClothing: ClothingOuterCoatLab
+    neck: ClothingNeckStethoscope
+    belt: ClothingBeltMedical
+    gloves: ClothingHandsGlovesLatex
+
+- type: chameleonOutfit
+  id: ReporterNSChameleonOutfit
+  job: Reporter
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatFedoraGrey
+    eyes: ClothingEyesGlassesCheapSunglasses
+    mask: ClothingMaskBreath
+    outerClothing: ClothingOuterCoatTrench
+    neck: ClothingNeckTieRed
+    gloves: ClothingHandsGlovesFingerless
+
+- type: chameleonOutfit
+  id: ZookeeperNSChameleonOutfit
+  job: Zookeeper
+  faction: FactionSyndicate
+  equipment:
+    eyes: ClothingEyesGlassesCheapSunglasses
+    mask: ClothingMaskBreath
+    outerClothing: ClothingOuterWinterColorLightBrown
+    neck: ClothingNeckScarfStripedBrown
+    belt: ClothingBeltStorageWaistbag
+    gloves: ClothingHandsGlovesColorBrown
+
+- type: chameleonOutfit
+  id: JanitorNSChameleonOutfit
+  job: Janitor
+  faction: FactionSyndicate
+  equipment:
+    head: ClothingHeadHatJanitorNS
+    eyes: ClothingEyesGlassesCheapSunglasses
+    mask: ClothingMaskJanitorNS
+    neck: ClothingNeckScarfStripedSyndieRed
+    outerClothing: ClothingOuterWinterColorBrown
+    gloves: ClothingHandsGlovesJanitorNS

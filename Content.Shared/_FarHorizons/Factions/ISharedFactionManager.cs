@@ -32,6 +32,9 @@ public interface ISharedFactionManager
 
     public FactionJobAssignmentPrototype? GetJobAssignment((ProtoId<FactionPrototype> faction, ProtoId<JobPrototype> job) factionJob);
     public bool TryGetJobAssignment((ProtoId<FactionPrototype> faction, ProtoId<JobPrototype> job) factionJob, out FactionJobAssignmentPrototype? assignment);
+
+    public FactionDepartmentAssignmentPrototype? GetDepartmentAssignment((ProtoId<FactionPrototype> faction, ProtoId<DepartmentPrototype> department) factionDepartment);
+    public bool TryGetDepartmentAssignment((ProtoId<FactionPrototype> faction, ProtoId<DepartmentPrototype> department) factionDepartment, out FactionDepartmentAssignmentPrototype? assignment);
     
 
     public string? GetMapPool();

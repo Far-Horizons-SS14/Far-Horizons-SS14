@@ -9,7 +9,6 @@
   setPreference: false
   startingGear: HighCommandGear
   icon: "JobIconHighCommand"
-  supervisors: job-supervisors-marshal
   accessGroups:
   - AllAccessNS
   access:
@@ -38,6 +37,8 @@
   id: HighCommansOfficialOutfit
   job: HighCommandOfficial
   hasMindShield: true
+  faction: FactionSyndicate
+  departmentOverride: High Command 
   equipment:
     neck: ClothingNeckScarfStripedCentcom
     mask: ClothingMaskGasCentcom

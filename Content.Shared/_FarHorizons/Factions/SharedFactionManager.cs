@@ -246,6 +246,14 @@ public abstract partial class SharedFactionManager : ISharedFactionManager
         return assignment != null;
     }
 
+    public FactionDepartmentAssignmentPrototype? GetDepartmentAssignment((ProtoId<FactionPrototype> faction, ProtoId<DepartmentPrototype> department) factionDepartment) =>
+        ListFactionDepartments().FirstOrDefault(p => p.Faction == factionDepartment.faction && p.Department == factionDepartment.department);
+
+    public bool TryGetDepartmentAssignment((ProtoId<FactionPrototype> faction, ProtoId<DepartmentPrototype> department) factionDepartment, out FactionDepartmentAssignmentPrototype? assignment){
+        assignment = GetDepartmentAssignment(factionDepartment);
+        return assignment != null;
+    }
+
     public string GetAnnouncerSender(ProtoId<FactionPrototype> faction) => 
         _locMan.TryGetString($"chat-announcer-sender-{faction}", out var sender)
             ? sender

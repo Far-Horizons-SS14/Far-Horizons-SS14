@@ -1426,7 +1426,7 @@
 #region NeoSol Base
 
 - type: entity
-  parent: Clothing
+  parent: IDCardStandard
   id: IDCardNeoSolStandard
   name: Identification Card 
   description: A card necessary to access various areas aboard the station.
@@ -1436,24 +1436,9 @@
   - type: Sprite
     sprite: _FarHorizons/Objects/Misc/neosol_id_cards.rsi
   - type: Clothing
-    slots:
-    - idcard
     sprite: _FarHorizons/Objects/Misc/neosol_id_cards.rsi
-  - type: Item
-    size: Small
-    heldPrefix: default
-    storedRotation: -90
-  - type: Access
-  - type: IdCard
-  - type: StationRecordKeyStorage
-  - type: Tag
-    tags:
-    - DoorBumpOpener
-  - type: StealTarget
-    stealGroup: IDCard
   - type: PresetIdCard
     faction: FactionSyndicate
-  - type: NanoChatCard
 
 #endregion
 
