@@ -60,9 +60,9 @@ public sealed partial class ChameleonControllerMenu : FancyWindow
     /// <param name="disabled">Set to true to disable all the buttons.</param>
     public void UpdateGrid(bool disabled = false)
     {
-        Body.RemoveAllChildren();
-
         //FH Start - Basically re did the entire thing
+        Body.RemoveAllChildren();
+        
         Body.AddChild(new Label
         {
             Text = "Factions:",
@@ -179,6 +179,7 @@ public sealed partial class ChameleonControllerMenu : FancyWindow
         //FH End
     }
 
+    //FH - Start
     private Button CreateFactionButton(string name, string id, ButtonGroup factionGroup, bool disabled)
     {
         var words = name.Split(' ').Where(w => w.Length > 0).ToArray();
@@ -259,10 +260,11 @@ public sealed partial class ChameleonControllerMenu : FancyWindow
 
         return departmentContainer;
     }
+    //FH - End
 
     private BoxContainer CreateOutfitButton(bool disabled, string name, JobIconPrototype jobIconProto, ProtoId<ChameleonOutfitPrototype> outfitProto)
     {
-        var outfitButton = new BoxContainer { HorizontalExpand = true };
+        var outfitButton = new BoxContainer { HorizontalExpand = true }; //FH - Edit
 
         var button = new Button
         {
@@ -272,7 +274,7 @@ public sealed partial class ChameleonControllerMenu : FancyWindow
             Disabled = disabled,
         };
 
-        button.AddChild(new Label
+        button.AddChild(new Label //FH - Edit
         {
             Text = Loc.GetString(name),
             Align = Label.AlignMode.Left,

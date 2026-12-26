@@ -46,10 +46,12 @@ public sealed partial class ChameleonControllerSystem : SharedChameleonControlle
     {
         var outfitPrototype = _proto.Index(outfit);
 
+        //FH-Start
         FactionJobAssignmentPrototype? factionJobPrototype = null;
         if (outfitPrototype.Faction is { } faction && outfitPrototype.Job is { } job)
             _factionManager.TryGetJobAssignment((faction, job), out factionJobPrototype);
-
+        //FH-End
+        
         _proto.Resolve(outfitPrototype.Job, out var jobPrototype);
         _proto.Resolve(outfitPrototype.StartingGear, out var startingGearPrototype);
 

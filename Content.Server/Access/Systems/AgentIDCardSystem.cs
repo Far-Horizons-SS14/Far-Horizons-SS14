@@ -57,12 +57,14 @@ namespace Content.Server.Access.Systems
 
             _prototypeManager.Resolve(args.Args.ChameleonOutfit.Job, out var jobProto);
 
+            //FH-Start
             FactionJobAssignmentPrototype? factionJob = null;
             if (args.Args.ChameleonOutfit.Faction is { } faction && args.Args.ChameleonOutfit.Job is { } job)
                 factionJob = _factionManager.GetJobAssignment((faction, job));
 
             var jobIcon = args.Args.ChameleonOutfit.Icon ?? factionJob?.Override?.Icon ?? jobProto?.Icon;
             var jobName = args.Args.ChameleonOutfit.Name ?? factionJob?.Override?.Name ?? jobProto?.Name ?? "";
+            //FH-End
 
             if (jobIcon != null)
                 _cardSystem.TryChangeJobIcon(ent, _prototypeManager.Index(jobIcon.Value), idCardComp);
