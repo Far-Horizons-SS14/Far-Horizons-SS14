@@ -25371,5 +25371,375 @@ Entries:
   id: 207800
   time: '2026-12-20T15:51:03.000000+00:00'
   url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2078
+- author: Penguinwizzard
+  changes:
+  - message: (mostly for admins) setoutfit now properly handles implanters again
+    type: Fix
+  id: 207900
+  time: '2026-12-22T04:16:13.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2079
+- author: KarusKardin
+  changes:
+  - message: Disabled BreakOnMove for BallisticAmmoProvider reload doafter
+    type: Tweak
+  id: 208000
+  time: '2026-12-22T15:37:14.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2080
+- author: Penguinwizzard
+  changes:
+  - message: Pick up another RobustToolbox denial-of-service fix
+    type: Fix
+  id: 208100
+  time: '2026-12-22T17:24:11.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2081
+- author: AthenaAI
+  changes:
+  - message: Added faction support to the chameleon outs.
+    type: Add
+  id: 208400
+  time: '2026-12-26T22:46:59.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2084
+- author: AthenaAI
+  changes:
+  - message: Added the chameleon belt a small leather waist bag that can help with
+      blending in.
+    type: Add
+  id: 208401
+  time: '2026-12-26T22:46:59.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2084
+- author: AthenaAI
+  changes:
+  - message: Changed the hud for the chameleon controller.
+    type: Tweak
+  id: 208402
+  time: '2026-12-26T22:46:59.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2084
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Things travelling long distances through the disposal network should
+      no longer cause disposal pipes to spontaneously unanchor, unless they are genuinely
+      trapped in a loop.
+    type: Fix
+  id: 208300
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Added recipe history to the construction menu.
+    type: Add
+  id: 208301
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Fixed a bug which prevented departments from canceling their own orders
+      from their departments request console
+    type: Fix
+  id: 208302
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Fixed modifier color for plant metabolism effects
+    type: Fix
+  id: 208303
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Force gun's sprite now changes on use
+    type: Fix
+  id: 208304
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: The approval section on order labels will now be filled out correctly.
+    type: Fix
+  id: 208305
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Removed the action from winter coats. You can still use the verb to toggle
+      them.
+    type: Remove
+  id: 208306
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Ambient music should now play in their proper locations
+    type: Fix
+  id: 208307
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Scarves now help insulate from cold temperatures. This is equivalent
+      to the protection of winter boots.
+    type: Tweak
+  id: 208308
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Handheld Mortars and Juicers now work again.
+    type: Fix
+  id: 208309
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Borgs no long destroy their posi when engaging martyr module.
+    type: Fix
+  id: 208310
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Atmospheric entities have been given their own category in the construction
+      menu filter.
+    type: Add
+  id: 208311
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: The Wand of Entrance is no longer in the random magic item spell pool,
+      note the Staff of Entrance is.
+    type: Tweak
+  id: 208312
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Directional arrows were added to recyclers
+    type: Add
+  id: 208313
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Fixed janitorial winter coat in-hand sprite.
+    type: Fix
+  id: 208314
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: When slicing something inside a container, the resultant slices will
+      now fill out the space where the whole food item used to be instead of dropping
+      onto the floor
+    type: Tweak
+  id: 208315
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Virtual items can not longer be ejected from cryo
+    type: Fix
+  id: 208316
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Fixed bug where APCs could turn on during a station power-off event
+    type: Fix
+  id: 208317
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Made Sprite Fade only happen when there is something there.
+    type: Tweak
+  id: 208318
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Various aggressive mobs and critters now can see in the dark.
+    type: Add
+  id: 208319
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Explosive resistance now stacks with other damage resistances.
+    type: Tweak
+  id: 208320
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Holoparasites and their injectors are now predicted.
+    type: Tweak
+  id: 208321
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: You can now electrolyze Ammonia!
+    type: Add
+  id: 208322
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Ammonia now needs heat to synthesize!
+    type: Tweak
+  id: 208323
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Player zombies become ghost roles too.
+    type: Tweak
+  id: 208324
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: The Wand of Entrance is no longer in the random magic item spell pool,
+      note the Staff of Entrance is.
+    type: Tweak
+  id: 208325
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Tether Guns and Force Guns are now crafted without a pre-installed battery
+    type: Tweak
+  id: 208326
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Construction ghosts of pipes and some other things should display correctly
+      again.
+    type: Fix
+  id: 208327
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Popup messages for welders and lighters show the correct item name
+    type: Fix
+  id: 208328
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Filled foolboxes have slightly less items in them, as there was a chance
+      to overfill the box and spawn an item outside of it.
+    type: Tweak
+  id: 208329
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Fixed janitorial winter coat in-hand sprite.
+    type: Fix
+  id: 208330
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Organs are edible again
+    type: Fix
+  id: 208331
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Banana cream pies now stun targets that already have pie on their face.
+    type: Fix
+  id: 208332
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: You can no longer generate infinite items from constructing toilets.
+    type: Fix
+  id: 208333
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: A couple of broken messages related to meatspiking have been fixed.
+    type: Fix
+  id: 208334
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Cotton buns, web winter coats, and web winter boots are now sliceable
+      again.
+    type: Fix
+  id: 208335
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: A bunch of mobs that erroneously required a meat spike no longer need
+      to do so. The only mobs that should need meatspiking to butcher are humanoid
+      species, monkeys, kobolds, scurrets, and xenos.
+    type: Fix
+  id: 208336
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: The "Crit Anomalies" objective will now correctly randomize the number
+      of anomalies to crit.
+    type: Fix
+  id: 208337
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Updated Traitor guidebook to properly describe uplinks.
+    type: Tweak
+  id: 208338
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Ghosts can now click a follow button next to chat messages to jump there
+      immediately! Can be turned off in settings.
+    type: Add
+  id: 208339
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Fixed an inconsistent lighter outline coloring on the HOP's job icon.
+    type: Fix
+  id: 208340
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: AFK users will now be kicked. Before the kick a window will popup to
+      mark that they're not AFK.
+    type: Add
+  id: 208341
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: RD's teleporter can no longer be used to create portals in different
+      grids by placing both portals in the same grid then spliting the grid.
+    type: Fix
+  id: 208342
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard, bringing over work from our friends at WizDen
+  changes:
+  - message: Cows, pigs and goats can eat just about anything again.
+    type: Fix
+  id: 208343
+  time: '2026-12-27T15:40:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
 Order: -1
 
