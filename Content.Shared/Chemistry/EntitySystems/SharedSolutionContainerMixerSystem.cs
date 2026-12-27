@@ -42,6 +42,11 @@ public abstract partial class SharedSolutionContainerMixerSystem : EntitySystem
 
     private void OnRemoveAttempt(Entity<SolutionContainerMixerComponent> ent, ref ContainerIsRemovingAttemptEvent args)
     {
+        // Far Horizons start - We need to avoid preventing the beaker from being removed if prediction rollback is what's causing the removal.
+        if (_timing.ApplyingState)
+            return;
+        // Far Horizons end
+
         if (args.Container.ID == ent.Comp.ContainerId && ent.Comp.Mixing)
             args.Cancel();
     }
