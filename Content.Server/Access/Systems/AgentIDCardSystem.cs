@@ -17,7 +17,8 @@ using Content.Shared.UserInterface;
 using Content.Shared.VoiceMask;
 using Robust.Server.GameObjects;
 using Content.Shared._CD.NanoChat; // CD
-using Content.Shared.Silicons.Borgs.Components; //Far Horizons
+using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared._FarHorizons.Factions;
 
 namespace Content.Server.Access.Systems
 {
@@ -31,6 +32,7 @@ namespace Content.Server.Access.Systems
         [Dependency] private LockSystem _lock = default!;
         [Dependency] private SharedJobStatusSystem _jobStatus = default!;
         [Dependency] private SharedNanoChatSystem _nanoChat = default!; // CD
+        [Dependency] private ISharedFactionManager _factionManager = default!; //FH
 
         public override void Initialize()
         {
@@ -53,8 +55,14 @@ namespace Content.Server.Access.Systems
 
             ProtoMan.Resolve(args.Args.ChameleonOutfit.Job, out var jobProto);
 
-            var jobIcon = args.Args.ChameleonOutfit.Icon ?? jobProto?.Icon;
-            var jobName = args.Args.ChameleonOutfit.Name ?? jobProto?.Name ?? "";
+            //FH-Start
+            FactionJobAssignmentPrototype? factionJob = null;
+            if (args.Args.ChameleonOutfit.Faction is { } faction && args.Args.ChameleonOutfit.Job is { } job)
+                factionJob = _factionManager.GetJobAssignment((faction, job));
+
+            var jobIcon = args.Args.ChameleonOutfit.Icon ?? factionJob?.Override?.Icon ?? jobProto?.Icon;
+            var jobName = args.Args.ChameleonOutfit.Name ?? factionJob?.Override?.Name ?? jobProto?.Name ?? "";
+            //FH-End
 
             if (jobIcon != null)
                 _cardSystem.TryChangeJobIcon(ent, ProtoMan.Index(jobIcon.Value), idCardComp);

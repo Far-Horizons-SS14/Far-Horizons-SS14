@@ -1043,3 +1043,36 @@
     sprite: _FarHorizons/Clothing/Belt/NeoSol/emt.rsi
   - type: Clothing
     sprite: _FarHorizons/Clothing/Belt/NeoSol/emt.rsi
+
+#region Others
+- type: entity
+  parent: [ClothingBeltStorageBase, BaseChameleon]
+  id: ClothingBeltChameleon
+  name: Leather Waist Bag
+  description: A leather waist bag meant for carrying small items.
+  suffix: Chameleon
+  components:
+    - type: Tag
+      tags: []
+    - type: Sprite
+      sprite: Clothing/Belt/waistbag_leather.rsi
+    - type: Clothing
+      sprite: Clothing/Belt/waistbag_leather.rsi
+      slots:
+        - rig
+        - belt
+    - type: ChameleonClothing
+      slot: [belt]
+      default: ClothingBeltStorageWaistbag
+      requireTag: Belt
+    - type: UserInterface
+      interfaces:
+        enum.StorageUiKey.Key:
+          type: StorageBoundUserInterface
+        enum.ChameleonUiKey.Key:
+          type: ChameleonBoundUserInterface
+    - type: Storage
+      grid:
+      - 0,0,3,1
+    - type: Item
+      size: Large
