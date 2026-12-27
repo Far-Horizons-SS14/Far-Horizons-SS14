@@ -22,9 +22,6 @@ public sealed partial class FlashImmunitySystem : EntitySystem
 
         SubscribeLocalEvent<LocalPlayerAttachedEvent>(OnPlayerAttached);
 
-        SubscribeLocalEvent<NightVisionComponent, ComponentStartup>(OnVisionChanged);
-        SubscribeLocalEvent<NightVisionComponent, ComponentRemove>(OnVisionChanged); //this should use shutdown, but something else is already using it.....
-
         SubscribeLocalEvent<ThermalVisionComponent, ComponentStartup>(OnVisionChanged);
         SubscribeLocalEvent<ThermalVisionComponent, ComponentRemove>(OnVisionChanged); //this should use shutdown, but something else is already using it.....
 

@@ -18,6 +18,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
 namespace Content.Server._FarHorizons.Salvage;
@@ -41,8 +42,8 @@ public abstract partial class BaseSalvageMissionObjectiveHandler
     protected IPrototypeManager ProtoMan => 
         Initialized ? _protoManager! : throw _uninitializedException;
 
-    private System.Random? _random;
-    protected System.Random Rand => 
+    private IRobustRandom? _random;
+    protected IRobustRandom Rand => 
         Initialized ? _random! : throw _uninitializedException;
 
     private SalvageMissionObjectivePrototype? _objective;
@@ -73,7 +74,7 @@ public abstract partial class BaseSalvageMissionObjectiveHandler
         ISawmill sawmill,
         IEntityManager entMan, 
         IPrototypeManager protoMan, 
-        System.Random random, 
+        IRobustRandom random, 
         SalvageMissionObjectivePrototype objective, 
         AnchorableSystem anchorable, 
         SharedMapSystem mapSys, 
@@ -113,7 +114,7 @@ public abstract partial class BaseSalvageMissionObjectiveHandler
         ISawmill sawmill,
         IEntityManager entMan, 
         IPrototypeManager protoMan, 
-        System.Random random, 
+        IRobustRandom random, 
         SalvageMissionObjectivePrototype objective, 
         AnchorableSystem anchorable, 
         SharedMapSystem mapSys, 

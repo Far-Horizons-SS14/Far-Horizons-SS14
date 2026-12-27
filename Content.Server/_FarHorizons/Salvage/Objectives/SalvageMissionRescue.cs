@@ -93,7 +93,7 @@ public sealed partial class SalvageMissionRescue : BaseSalvageMissionObjectiveHa
             var damage = RandomDamage(ProtoMan, Rand, 100, 200, 4);
             var body = SpawnRandomBody(ProtoMan, EntMan, Rand, pos, visualBody, profile, metadata, state, damageable, factions, stationSpawning, inventory, selectedFaction, true, damage, true);
 
-            if (Rand.Prob(0.4))
+            if (Rand.Prob(0.4f))
             {
                 var gasMaskEnt = EntMan.SpawnAtPosition(GasMask, pos);
                 if (!inventory.TryEquip(body, gasMaskEnt, MaskSlot, force: true))
@@ -111,7 +111,7 @@ public sealed partial class SalvageMissionRescue : BaseSalvageMissionObjectiveHa
     public static EntityUid SpawnRandomBody(
         IPrototypeManager ProtoMan,
         IEntityManager EntMan,
-        Random Rand,
+        IRobustRandom Rand,
         EntityCoordinates pos, 
         VisualBodySystem visualBody,
         HumanoidProfileSystem profile,
@@ -176,7 +176,7 @@ public sealed partial class SalvageMissionRescue : BaseSalvageMissionObjectiveHa
         return ent;
     }
 
-    public static DamageSpecifier RandomDamage(IPrototypeManager ProtoMan, Random Rand, int minDamage, int maxDamage, int maxDamageTypes)
+    public static DamageSpecifier RandomDamage(IPrototypeManager ProtoMan, IRobustRandom Rand, int minDamage, int maxDamage, int maxDamageTypes)
     {
         var damageTypes = ProtoMan.EnumeratePrototypes<DamageTypePrototype>().ToList();
 

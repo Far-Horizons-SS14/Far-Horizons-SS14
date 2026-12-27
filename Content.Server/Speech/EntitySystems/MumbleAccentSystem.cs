@@ -5,7 +5,6 @@ using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server.Speech.EntitySystems;
 
@@ -13,7 +12,6 @@ public sealed partial class MumbleAccentSystem : EntitySystem
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private ReplacementAccentSystem _replacement = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
 
     public override void Initialize()
     {
@@ -33,7 +31,7 @@ public sealed partial class MumbleAccentSystem : EntitySystem
             // play a muffled version of the vocal emote
             args.Handled = _chat.TryPlayEmoteSound(
                 ent.Owner,
-                _prototype.Index(sounds),
+                ProtoMan.Index(sounds),
                 args.Emote,
                 ent.Comp.EmoteAudioParams);
         }

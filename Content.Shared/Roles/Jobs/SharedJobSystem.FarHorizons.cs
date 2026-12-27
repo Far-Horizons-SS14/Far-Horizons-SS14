@@ -13,6 +13,6 @@ public abstract partial class SharedJobSystem
             _roles.MindHasRole<JobRoleComponent>(mindId.Value, out var role) ? role.Value.Comp1.FactionPrototype : null;
 
     public FactionPrototype? MindGetFaction(EntityUid? mindId) =>
-        _prototypes.TryIndex(MindGetFactionId(mindId), out var faction) ? faction : null;
+        ProtoMan.TryIndex(MindGetFactionId(mindId), out var faction) ? faction : null;
 
 }

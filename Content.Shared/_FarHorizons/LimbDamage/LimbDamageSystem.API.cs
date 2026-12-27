@@ -102,7 +102,7 @@ public partial class LimbDamageSystem
 
         for (var i = 0; i < weights.Length; i++)
         {
-            var weight = Min + (random.NextSingle() * (Max - Min));
+            var weight = Min + ((float)random.NextDouble() * (Max - Min));
             weights[i] = weight;
             totalWeight += weight;
         }

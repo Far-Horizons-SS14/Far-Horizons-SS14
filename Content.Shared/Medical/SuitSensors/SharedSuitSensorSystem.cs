@@ -41,7 +41,6 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interactionSystem = default!;
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedIdCardSystem _idCardSystem = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -400,12 +399,12 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
                 // Far Horizons start
                 var dptAssignment = _factions.ListFactionDepartments().Where(p => p.Department == department && p.Faction == card.Comp.Faction).FirstOrDefault();
                 if (dptAssignment == null)
-                    userJobDepartments.Add(Loc.GetString(_proto.Index(department).Name));
+                    userJobDepartments.Add(Loc.GetString(ProtoMan.Index(department).Name));
                 else
                 {
                     var departmentName = Loc.GetString(dptAssignment.NameOverride != null && dptAssignment.NameOverride != "" ? 
                                                        dptAssignment.NameOverride : 
-                                                       _proto.Index(department).Name);
+                                                       ProtoMan.Index(department).Name);
                     userJobDepartments.Add(departmentName);
                 }
                 // Far Horizons end
@@ -470,7 +469,7 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
         {
             status.ShowDisease = carrier.ActiveDiseases.Any(x =>
             {
-                var stages = _proto.Index(x.Key.Vector).Timers;
+                var stages = ProtoMan.Index(x.Key.Vector).Timers;
                 var maxStage = stages.Count;
 
                 if(x.Key.Stealth.HasFlag(DiseaseStealthFlags.Hidden) && x.Value.Stage < maxStage/2)

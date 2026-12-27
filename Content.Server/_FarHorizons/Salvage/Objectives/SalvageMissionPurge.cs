@@ -16,7 +16,7 @@ namespace Content.Server._FarHorizons.Salvage.Objectives;
 public sealed partial class SalvageMissionPurge : BaseSalvageMissionObjectiveHandler
 {
     private readonly List<EntProtoId> _purgeTargets = ["FolderSalvageMissionObjective"];
-    private readonly double _inPocketChance = 0.3;
+    private readonly float _inPocketChance = 0.3f;
     static readonly List<string> _pocketSlots = ["pocket1", "pocket2"];
     static readonly List<EntProtoId> _stuffProtos = ["Pen", "LuxuryPen", "Lighter", "CheapLighter", "FlippoLighter", "CigPackBlue", "CigPackRed", "CigPackBlack", "Cigar", "CigarGold"];
 

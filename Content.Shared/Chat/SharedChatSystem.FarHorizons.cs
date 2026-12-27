@@ -12,7 +12,7 @@ public abstract partial class SharedChatSystem
 
     private void CacheRadios()
     {
-        _keyCodes = _prototypeManager.EnumeratePrototypes<RadioChannelPrototype>()
+        _keyCodes = ProtoMan.EnumeratePrototypes<RadioChannelPrototype>()
             .GroupBy(r => r.KeyCode)
             .ToFrozenDictionary(
                 group => group.Key,
@@ -21,7 +21,7 @@ public abstract partial class SharedChatSystem
 
     private RadioChannelPrototype? GetBestMatchingChannel(EntityUid source,
         List<ProtoId<RadioChannelPrototype>> channels, string oldOutput, out string newOutput) =>
-        GetBestMatchingChannel(source, channels.Select(c => _prototypeManager.Index(c)).ToList(), oldOutput,
+        GetBestMatchingChannel(source, channels.Select(c => ProtoMan.Index(c)).ToList(), oldOutput,
             out newOutput);
 
     private RadioChannelPrototype? GetBestMatchingChannel(EntityUid source, List<RadioChannelPrototype> channels, string oldOutput, out string newOutput)

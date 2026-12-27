@@ -16,7 +16,6 @@ namespace Content.Server.Implants;
 
 public sealed partial class ChameleonControllerSystem : SharedChameleonControllerSystem
 {
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedStationSpawningSystem _stationSpawningSystem = default!;
     [Dependency] private ChameleonClothingSystem _chameleonClothingSystem = default!;
@@ -44,7 +43,7 @@ public sealed partial class ChameleonControllerSystem : SharedChameleonControlle
     /// </summary>
     private void ChangeChameleonClothingToOutfit(EntityUid user, ProtoId<ChameleonOutfitPrototype> outfit)
     {
-        var outfitPrototype = _proto.Index(outfit);
+        var outfitPrototype = ProtoMan.Index(outfit);
 
         //FH-Start
         FactionJobAssignmentPrototype? factionJobPrototype = null;
@@ -52,8 +51,8 @@ public sealed partial class ChameleonControllerSystem : SharedChameleonControlle
             _factionManager.TryGetJobAssignment((faction, job), out factionJobPrototype);
         //FH-End
         
-        _proto.Resolve(outfitPrototype.Job, out var jobPrototype);
-        _proto.Resolve(outfitPrototype.StartingGear, out var startingGearPrototype);
+        ProtoMan.Resolve(outfitPrototype.Job, out var jobPrototype);
+        ProtoMan.Resolve(outfitPrototype.StartingGear, out var startingGearPrototype);
 
         GetJobEquipmentInformation(factionJobPrototype, jobPrototype, user, out var customRoleLoadout, out var defaultRoleLoadout, out var jobStartingGearPrototype); //FH-Edit
 
@@ -82,7 +81,7 @@ public sealed partial class ChameleonControllerSystem : SharedChameleonControlle
         defaultRoleLoadout = null;
         jobStartingGearPrototype = null;
 
-        _proto.Resolve(factionJobPrototype?.Override?.StartingGear ?? jobPrototype?.StartingGear, out jobStartingGearPrototype); //FH-Edit
+        ProtoMan.Resolve(factionJobPrototype?.Override?.StartingGear ?? jobPrototype?.StartingGear, out jobStartingGearPrototype); //FH-Edit
 
         //FH-Start
         string? loadoutId = null;
@@ -98,14 +97,14 @@ public sealed partial class ChameleonControllerSystem : SharedChameleonControlle
             profileComp.Profile is not { } profile)
             return;
 
-        if (!_proto.HasIndex<RoleLoadoutPrototype>(loadoutId))
+        if (!ProtoMan.HasIndex<RoleLoadoutPrototype>(loadoutId))
             return;
 
         profile.Loadouts.TryGetValue(loadoutId, out customRoleLoadout);
 
         defaultRoleLoadout = new RoleLoadout(loadoutId);
         //FH-End
-        defaultRoleLoadout.SetDefault(profile, null, _proto); // only sets the default if the player has no loadout
+        defaultRoleLoadout.SetDefault(profile, null, ProtoMan); // only sets the default if the player has no loadout
     }
 
     private void ChameleonControllerOutfitItemSelected(Entity<ChameleonClothingComponent> ent, ref InventoryRelayedEvent<ChameleonControllerOutfitSelectedEvent> args)

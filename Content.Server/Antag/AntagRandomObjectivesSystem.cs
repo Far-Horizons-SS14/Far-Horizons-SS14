@@ -34,7 +34,7 @@ public sealed partial class AntagRandomObjectivesSystem : EntitySystem
         var difficulty = 0f;
         foreach (var set in ent.Comp.Sets)
         {
-            if (!_random.Prob(set.Prob))
+            if (!_random.Prob((float)set.Prob))
                 continue;
 
             for (var pick = 0; pick < set.MaxPicks && ent.Comp.MaxDifficulty > difficulty; pick++)

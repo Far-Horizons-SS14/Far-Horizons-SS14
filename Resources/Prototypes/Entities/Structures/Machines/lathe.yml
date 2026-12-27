@@ -578,6 +578,9 @@
   - type: StealTarget
     stealGroup: MedicalTechFabCircuitboard
   - type: OreSiloClient
+  #- type: LatheAnnouncing # FH - This was already missing before we hit a conflict around it on a mergeback
+  #  channels: [Medical]
+  - type: AmbientMusicMarkerMedical
 #FH - Start
   - type: Transform
     anchored: true

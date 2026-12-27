@@ -192,13 +192,13 @@ public abstract partial class SharedGunSystem
         {
             var firstAmmo = ent.Comp.Entities[^1];
             if (TryComp(firstAmmo, out MetaDataComponent? meta) && meta.EntityPrototype?.ID != null &&
-                ProtoManager.TryIndex<EntityPrototype>(meta.EntityPrototype.ID, out var entity))
+                ProtoMan.TryIndex<EntityPrototype>(meta.EntityPrototype.ID, out var entity))
             {
                 ammoTypeName = entity.Name;
             }
         }
 
-        else if (ent.Comp.UnspawnedCount > 0 && ent.Comp.Proto != null && ProtoManager.TryIndex(ent.Comp.Proto, out EntityPrototype? proto))
+        else if (ent.Comp.UnspawnedCount > 0 && ent.Comp.Proto != null && ProtoMan.TryIndex(ent.Comp.Proto, out EntityPrototype? proto))
         {
             ammoTypeName = proto.Name;
         }

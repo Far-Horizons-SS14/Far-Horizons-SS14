@@ -14,14 +14,14 @@ public abstract partial class SharedSalvageSystem
     const string FallbackWeather = "SalvageWeatherNone";
 
     private SalvageMissionObjectivePrototype _fallbackObjectiveProto => 
-        _proto.Index<SalvageMissionObjectivePrototype>(FallbackObjective);
+        ProtoMan.Index<SalvageMissionObjectivePrototype>(FallbackObjective);
     
     private SalvageWeatherMod _fallbackWeatherProto => 
-        _proto.Index<SalvageWeatherMod>(FallbackWeather);
+        ProtoMan.Index<SalvageWeatherMod>(FallbackWeather);
 
-    public SalvageMissionObjectivePrototype GetMissionObjective(System.Random rand, ProtoId<SalvageDifficultyPrototype> difficulty, ProtoId<SalvageBiomeModPrototype> biome, ProtoId<SalvageFactionPrototype> faction, ProtoId<SalvageDungeonModPrototype> dungeon)
+    public SalvageMissionObjectivePrototype GetMissionObjective(IRobustRandom rand, ProtoId<SalvageDifficultyPrototype> difficulty, ProtoId<SalvageBiomeModPrototype> biome, ProtoId<SalvageFactionPrototype> faction, ProtoId<SalvageDungeonModPrototype> dungeon)
     {
-        var objectives = _proto.EnumeratePrototypes<SalvageMissionObjectivePrototype>()
+        var objectives = ProtoMan.EnumeratePrototypes<SalvageMissionObjectivePrototype>()
                             .Where(p => 
                                 (p.AllowedDifficulties == null || p.AllowedDifficulties.Contains(difficulty)) &&
                                 (p.AllowedBiomes == null || p.AllowedBiomes.Contains(biome)) && 
@@ -41,10 +41,10 @@ public abstract partial class SharedSalvageSystem
         return objectives[0];
     }
 
-    public SalvageWeatherMod GetWeatherMod(System.Random rand, ProtoId<SalvageDifficultyPrototype> difficulty, ProtoId<SalvageBiomeModPrototype> biome, ref float rating)
+    public SalvageWeatherMod GetWeatherMod(IRobustRandom rand, ProtoId<SalvageDifficultyPrototype> difficulty, ProtoId<SalvageBiomeModPrototype> biome, ref float rating)
     {
         var searchRating = rating;
-        var weathers = _proto.EnumeratePrototypes<SalvageWeatherMod>()
+        var weathers = ProtoMan.EnumeratePrototypes<SalvageWeatherMod>()
                              .Where(p => 
                                 (p.Difficulties == null || p.Difficulties.Contains(difficulty)) &&
                                 (p.Biomes == null || p.Biomes.Contains(biome)) &&

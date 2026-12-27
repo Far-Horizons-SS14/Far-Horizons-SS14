@@ -110,14 +110,10 @@
     stealGroup: NuclearBomb
   - type: Tag
     tags:
-    - GhostOnlyWarp
     - UnDissolvable # Starlight-edit
   - type: WarpPoint
     follow: true
     location: Nuclear bomb (NT) # Far Horizons - clearer warp points
-    blacklist:
-      tags:
-      - GhostOnlyWarp
   - type: FTLSmashImmune
 
 - type: entity

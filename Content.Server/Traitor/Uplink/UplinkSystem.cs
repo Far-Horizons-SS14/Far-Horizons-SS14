@@ -20,7 +20,6 @@ public sealed partial class UplinkSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventorySystem = default!;
     [Dependency] private SharedHandsSystem _handsSystem = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private StoreSystem _store = default!;
     [Dependency] private SharedSubdermalImplantSystem _subdermalImplant = default!;
     [Dependency] private SharedMindSystem _mind = default!;
@@ -182,7 +181,7 @@ public sealed partial class UplinkSystem : EntitySystem
     /// </summary>
     public bool TryImplantUplink(EntityUid user, EntityUid storeEntity, FixedPoint2 balance, bool giveDiscounts, EntProtoId implantProto, ProtoId<ListingPrototype> catalogProto, ProtoId<CurrencyPrototype> currency) // Far Horizons
     {
-        if (!_proto.Resolve(catalogProto, out var catalog)) // Far Horizons
+        if (!ProtoMan.Resolve(catalogProto, out var catalog)) // Far Horizons
             return false;
 
         if (!catalog.Cost.TryGetValue(currency, out var cost)) // Far Horizons

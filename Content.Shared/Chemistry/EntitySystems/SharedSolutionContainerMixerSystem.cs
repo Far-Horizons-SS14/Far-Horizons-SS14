@@ -42,6 +42,11 @@ public abstract partial class SharedSolutionContainerMixerSystem : EntitySystem
 
     private void OnRemoveAttempt(Entity<SolutionContainerMixerComponent> ent, ref ContainerIsRemovingAttemptEvent args)
     {
+        // Far Horizons start - We need to avoid preventing the beaker from being removed if prediction rollback is what's causing the removal.
+        if (_timing.ApplyingState)
+            return;
+        // Far Horizons end
+
         if (args.Container.ID == ent.Comp.ContainerId && ent.Comp.Mixing)
             args.Cancel();
     }
@@ -76,7 +81,7 @@ public abstract partial class SharedSolutionContainerMixerSystem : EntitySystem
             comp.MixingSoundEntity = _audio.PlayPvs(comp.MixingSound, entity, comp.MixingSound?.Params.WithLoop(true));
         comp.MixTimeEnd = _timing.CurTime + comp.MixDuration;
         _appearance.SetData(entity, SolutionContainerMixerVisuals.Mixing, true);
-        _powerState.SetWorkingState(entity.Owner, true);
+        _powerState.TrySetWorkingState(entity.Owner, true); // Far Horizons: dynamic power draw is optional.
         Dirty(uid, comp);
     }
 
@@ -89,7 +94,7 @@ public abstract partial class SharedSolutionContainerMixerSystem : EntitySystem
         _appearance.SetData(entity, SolutionContainerMixerVisuals.Mixing, false);
         comp.Mixing = false;
         comp.MixingSoundEntity = null;
-        _powerState.SetWorkingState(entity.Owner, false);
+        _powerState.TrySetWorkingState(entity.Owner, false); // Far Horizons: dynamic power draw is optional.
         Dirty(uid, comp);
     }
 

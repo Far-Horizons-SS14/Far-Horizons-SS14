@@ -95,15 +95,11 @@
   components:
     - type: Tag
       tags:
-        - GhostOnlyWarp
         - Document
         - Paper
     - type: WarpPoint # if someone takes the ghost role it appears twice. once as a ghost warp. once as a player but oh well.
       follow: true
       location: end of Q
-      blacklist:
-        tags:
-        - GhostOnlyWarp
     - type: GhostRole
       makeSentient: true
       name: ghost-role-information-chaospaper-name

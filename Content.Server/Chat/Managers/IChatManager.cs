@@ -50,6 +50,8 @@ namespace Content.Server.Chat.Managers
         /// <returns>False if the player has violated rate limits and should be blocked from sending further messages.</returns>
         RateLimitStatus HandleRateLimit(ICommonSession player);
 
+        string PrependFollowButtonIfAppropriate(string wrappedMessage, EntityUid source, INetChannel recipient);
+
         public string GetAdminTitle(ICommonSession player); // Far Horizons
     }
 }

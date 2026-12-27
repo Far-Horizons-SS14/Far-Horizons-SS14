@@ -1,9 +1,7 @@
 using System.Linq; // Starlight
 using Content.Shared.Access.Components;
 using Content.Shared.Roles;
-using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization;
 // Starlight begin
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Hands.Components;
@@ -15,7 +13,6 @@ namespace Content.Shared.Access.Systems
 {
     public abstract partial class SharedAccessSystem : EntitySystem
     {
-        [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private SharedContainerSystem _container = default!; // Starlight
         [Dependency] private SharedHandsSystem _hands = default!; // Starlight
         [Dependency] private ISharedFactionManager _factions = default!; // Far Horizons
@@ -33,7 +30,7 @@ namespace Content.Shared.Access.Systems
             // Add all tags in groups to the list of tags.
             foreach (var group in component.Groups.ToList()) // Starlight-edit
             {
-                if (!_prototypeManager.Resolve<AccessGroupPrototype>(group, out var proto))
+                if (!ProtoMan.Resolve<AccessGroupPrototype>(group, out var proto))
                     continue;
 
                 component.Tags.UnionWith(proto.Tags.ToList()); // Starlight-edit
@@ -98,7 +95,7 @@ namespace Content.Shared.Access.Systems
 
             foreach (var group in newGroups.ToList()) // Starlight-edit
             {
-                if (!_prototypeManager.Resolve<AccessGroupPrototype>(group, out var proto))
+                if (!ProtoMan.Resolve<AccessGroupPrototype>(group, out var proto))
                     continue;
 
                 access.Tags.UnionWith(proto.Tags.ToList()); // Starlight-edit

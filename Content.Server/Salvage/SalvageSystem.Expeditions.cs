@@ -143,7 +143,7 @@ public sealed partial class SalvageSystem
     private void GenerateMissions(SalvageExpeditionDataComponent component)
     {
         component.Missions.Clear();
-        var difficulties = _prototypeManager.GetInstances<SalvageDifficultyPrototype>();
+        var difficulties = ProtoMan.GetInstances<SalvageDifficultyPrototype>();
 
         // 🌟Starlight🌟
         var available = difficulties
@@ -179,7 +179,7 @@ public sealed partial class SalvageSystem
             EntityManager,
             _timing,
             _logManager,
-            _prototypeManager,
+            ProtoMan,
             _anchorable,
             _biome,
             _dungeon,
