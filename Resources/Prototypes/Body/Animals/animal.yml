@@ -163,7 +163,7 @@
     state: r_leg
 
 - type: entity
-  parent: OrganBase
+  parent: OrganAnimal
   id: OrganAnimalHandLeft
   name: left hand
   components:
@@ -178,7 +178,7 @@
     state: l_hand
 
 - type: entity
-  parent: OrganBase
+  parent: OrganAnimal
   id: OrganAnimalHandRight
   name: right hand
   components:
@@ -193,7 +193,7 @@
     state: r_hand
     
 - type: entity
-  parent: OrganBase
+  parent: OrganAnimal
   id: OrganAnimalEyes
   name: eyes
   components:

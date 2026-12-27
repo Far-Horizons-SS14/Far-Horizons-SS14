@@ -14,12 +14,12 @@ public sealed partial class SurgeryTargetComponent : Component
     [DataField] public SurgeryStepType SurgeryType = SurgeryStepType.Organic;
 }
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SurgeryLimbTargetComponent : Component
 {
-    [DataField] public List<ProtoId<SurgeryStepPackPrototype>> Steps = new();
-    [DataField] public List<SlotFlags> BlockingSlots = new();
-    [DataField] public SurgeryStepType SurgeryType = SurgeryStepType.Organic;
+    [DataField, AutoNetworkedField] public List<ProtoId<SurgeryStepPackPrototype>> Steps = new();
+    [DataField, AutoNetworkedField] public List<SlotFlags> BlockingSlots = new();
+    [DataField, AutoNetworkedField] public SurgeryStepType SurgeryType = SurgeryStepType.Organic;
 }
 
 [RegisterComponent, NetworkedComponent]

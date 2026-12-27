@@ -39,136 +39,246 @@
       LimbStatusEffectNecrosisEyes: Eyes
       LimbStatusEffectNecrosisTongue: Tongue
 
-# region Organic Limbs
+# region Limbs
 
 - type: entity
-  id: BaseSurgeryLimbTargetHeadOrganic
+  id: BaseSurgeryLimbTargetHead
   abstract: true
   components:
-    - type: SurgeryLimbTarget
-      blockingSlots:
-        - MASK
-        - EYES
-        - EARS
-        - HEAD
-      steps:
-        - BasicOrganicStepPack
-        - OrganicAmputationStepPack
-        - OrganicHeadOrgansPack
-        - OrganicHeadImplantsPack
-        - OrganicTendWoundPack
-        - OrganicPlasticSurgeryPack
-        - OrganicHeadNecrosisPack
+  - type: TagComponentDefaults
+    defaults:
+      Organic:
+      - type: SurgeryLimbTarget
+        blockingSlots:
+          - MASK
+          - EYES
+          - EARS
+          - HEAD
+        steps:
+          - BasicOrganicStepPack
+          - OrganicAmputationStepPack
+          - OrganicHeadOrgansPack
+          - OrganicHeadImplantsPack
+          - OrganicTendWoundPack
+          - OrganicPlasticSurgeryPack
+          - OrganicHeadNecrosisPack
+      Inorganic:
+      - type: SurgeryLimbTarget
+        surgeryType: Inorganic
+        blockingSlots:
+          - MASK
+          - EYES
+          - EARS
+          - HEAD
+        steps:
+          - BasicInorganicStepPack
+          - InorganicAmputationStepPack
+          - InorganicHeadOrgansPack
+          - InorganicHeadImplantsPack
 
 - type: entity
-  id: BaseSurgeryLimbTargetLeftArmOrganic
+  id: BaseSurgeryLimbTargetLeftArm
   abstract: true
   components:
-    - type: SurgeryLimbTarget
-      blockingSlots:
-        - INNERCLOTHING
-        - OUTERCLOTHING
-      steps:
-        - BasicOrganicStepPack
-        - OrganicAmputationStepPack
-        - OrganicLeftHandAttachmentPack
-        - OrganicTendWoundPack
-        - OrganicLimbNecrosisPack
+  - type: TagComponentDefaults
+    defaults:
+      Organic:
+      - type: SurgeryLimbTarget
+        blockingSlots:
+          - INNERCLOTHING
+          - OUTERCLOTHING
+        steps:
+          - BasicOrganicStepPack
+          - OrganicAmputationStepPack
+          - OrganicLeftHandAttachmentPack
+          - OrganicTendWoundPack
+          - OrganicLimbNecrosisPack
+      Inorganic:
+      - type: SurgeryLimbTarget
+        surgeryType: Inorganic
+        blockingSlots:
+          - INNERCLOTHING
+          - OUTERCLOTHING
+        steps:
+          - BasicInorganicStepPack
+          - InorganicAmputationStepPack
+          - InorganicLeftHandAttachmentPack
 
 - type: entity
-  id: BaseSurgeryLimbTargetRightArmOrganic
+  id: BaseSurgeryLimbTargetRightArm
   abstract: true
   components:
-    - type: SurgeryLimbTarget
-      blockingSlots:
-        - INNERCLOTHING
-        - OUTERCLOTHING
-      steps:
-        - BasicOrganicStepPack
-        - OrganicAmputationStepPack
-        - OrganicRightHandAttachmentPack
-        - OrganicTendWoundPack
-        - OrganicLimbNecrosisPack
+  - type: TagComponentDefaults
+    defaults:
+      Organic:
+      - type: SurgeryLimbTarget
+        blockingSlots:
+          - INNERCLOTHING
+          - OUTERCLOTHING
+        steps:
+          - BasicOrganicStepPack
+          - OrganicAmputationStepPack
+          - OrganicRightHandAttachmentPack
+          - OrganicTendWoundPack
+          - OrganicLimbNecrosisPack
+      Inorganic:
+      - type: SurgeryLimbTarget
+        surgeryType: Inorganic
+        blockingSlots:
+          - INNERCLOTHING
+          - OUTERCLOTHING
+        steps:
+          - BasicInorganicStepPack
+          - InorganicAmputationStepPack
+          - InorganicRightHandAttachmentPack
 
 - type: entity
-  id: BaseSurgeryLimbTargetLeftHandOrganic
+  id: BaseSurgeryLimbTargetLeftHand
   abstract: true
   components:
-    - type: SurgeryLimbTarget
-      blockingSlots: [ GLOVES ]
-      steps:
-        - BasicOrganicStepPack
-        - OrganicAmputationStepPack
-        - OrganicLeftHandImplantsPack
-        - OrganicTendWoundPack
-        - OrganicLimbNecrosisPack
+  - type: TagComponentDefaults
+    defaults:
+      Organic:
+      - type: SurgeryLimbTarget
+        blockingSlots: [ GLOVES ]
+        steps:
+          - BasicOrganicStepPack
+          - OrganicAmputationStepPack
+          - OrganicLeftHandImplantsPack
+          - OrganicTendWoundPack
+          - OrganicLimbNecrosisPack
+      Inorganic:
+      - type: SurgeryLimbTarget
+        surgeryType: Inorganic
+        blockingSlots: [ GLOVES ]
+        steps:
+          - BasicInorganicStepPack
+          - InorganicAmputationStepPack
+          - InorganicLeftHandImplantsPack
 
 - type: entity
-  id: BaseSurgeryLimbTargeRightHandOrganic
+  id: BaseSurgeryLimbTargetRightHand
   abstract: true
   components:
-    - type: SurgeryLimbTarget
-      blockingSlots: [ GLOVES ]
-      steps:
-        - BasicOrganicStepPack
-        - OrganicAmputationStepPack
-        - OrganicRightHandImplantsPack
-        - OrganicTendWoundPack
-        - OrganicLimbNecrosisPack
+  - type: TagComponentDefaults
+    defaults:
+      Organic:
+      - type: SurgeryLimbTarget
+        blockingSlots: [ GLOVES ]
+        steps:
+          - BasicOrganicStepPack
+          - OrganicAmputationStepPack
+          - OrganicRightHandImplantsPack
+          - OrganicTendWoundPack
+          - OrganicLimbNecrosisPack
+      Inorganic:
+      - type: SurgeryLimbTarget
+        surgeryType: Inorganic
+        blockingSlots: [ GLOVES ]
+        steps:
+          - BasicInorganicStepPack
+          - InorganicAmputationStepPack
+          - InorganicRightHandImplantsPack
 
 - type: entity
-  id: BaseSurgeryLimbTargetLeftLegOrganic
+  id: BaseSurgeryLimbTargetLeftLeg
   abstract: true
   components:
-    - type: SurgeryLimbTarget
-      blockingSlots:
-        - INNERCLOTHING
-        - OUTERCLOTHING
-      steps:
-        - BasicOrganicStepPack
-        - OrganicAmputationStepPack
-        - OrganicLeftFootAttachmentPack
-        - OrganicTendWoundPack
-        - OrganicLimbNecrosisPack
+  - type: TagComponentDefaults
+    defaults:
+      Organic:
+      - type: SurgeryLimbTarget
+        blockingSlots:
+          - INNERCLOTHING
+          - OUTERCLOTHING
+        steps:
+          - BasicOrganicStepPack
+          - OrganicAmputationStepPack
+          - OrganicLeftFootAttachmentPack
+          - OrganicTendWoundPack
+          - OrganicLimbNecrosisPack
+      Inorganic:
+      - type: SurgeryLimbTarget
+        surgeryType: Inorganic
+        blockingSlots:
+          - INNERCLOTHING
+          - OUTERCLOTHING
+        steps:
+          - BasicInorganicStepPack
+          - InorganicAmputationStepPack
+          - InorganicLeftFootAttachmentPack
 
 - type: entity
-  id: BaseSurgeryLimbTargetRightLegOrganic
+  id: BaseSurgeryLimbTargetRightLeg
   abstract: true
   components:
-    - type: SurgeryLimbTarget
-      blockingSlots:
-        - INNERCLOTHING
-        - OUTERCLOTHING
-      steps:
-        - BasicOrganicStepPack
-        - OrganicAmputationStepPack
-        - OrganicRightFootAttachmentPack
-        - OrganicTendWoundPack
-        - OrganicLimbNecrosisPack
+  - type: TagComponentDefaults
+    defaults:
+      Organic:
+      - type: SurgeryLimbTarget
+        blockingSlots:
+          - INNERCLOTHING
+          - OUTERCLOTHING
+        steps:
+          - BasicOrganicStepPack
+          - OrganicAmputationStepPack
+          - OrganicRightFootAttachmentPack
+          - OrganicTendWoundPack
+          - OrganicLimbNecrosisPack
+      Inorganic:
+      - type: SurgeryLimbTarget
+        surgeryType: Inorganic
+        blockingSlots:
+          - INNERCLOTHING
+          - OUTERCLOTHING
+        steps:
+          - BasicInorganicStepPack
+          - InorganicAmputationStepPack
+          - InorganicRightFootAttachmentPack
 
 - type: entity
-  id: BaseSurgeryLimbTargetLeftFootOrganic
+  id: BaseSurgeryLimbTargetLeftFoot
   abstract: true
   components:
-    - type: SurgeryLimbTarget
-      blockingSlots: [ FEET ]
-      steps:
-        - BasicOrganicStepPack
-        - OrganicAmputationStepPack
-        - OrganicTendWoundPack
-        - OrganicLimbNecrosisPack
+  - type: TagComponentDefaults
+    defaults:
+      Organic:
+      - type: SurgeryLimbTarget
+        blockingSlots: [ FEET ]
+        steps:
+          - BasicOrganicStepPack
+          - OrganicAmputationStepPack
+          - OrganicTendWoundPack
+          - OrganicLimbNecrosisPack
+      Inorganic:
+      - type: SurgeryLimbTarget
+        surgeryType: Inorganic
+        blockingSlots: [ FEET ]
+        steps:
+          - BasicInorganicStepPack
+          - InorganicAmputationStepPack
 
 - type: entity
-  id: BaseSurgeryLimbTargetRightFootOrganic
+  id: BaseSurgeryLimbTargetRightFoot
   abstract: true
   components:
-    - type: SurgeryLimbTarget
-      blockingSlots: [ FEET ]
-      steps:
-        - BasicOrganicStepPack
-        - OrganicAmputationStepPack
-        - OrganicTendWoundPack
-        - OrganicLimbNecrosisPack
+  - type: TagComponentDefaults
+    defaults:
+      Organic:
+      - type: SurgeryLimbTarget
+        blockingSlots: [ FEET ]
+        steps:
+          - BasicOrganicStepPack
+          - OrganicAmputationStepPack
+          - OrganicTendWoundPack
+          - OrganicLimbNecrosisPack
+      Inorganic:
+      - type: SurgeryLimbTarget
+        surgeryType: Inorganic
+        blockingSlots: [ FEET ]
+        steps:
+          - BasicInorganicStepPack
+          - InorganicAmputationStepPack
 
 # region Slime
 
@@ -435,124 +545,3 @@
       - BasicInorganicStepPack
       - InorganicTorsoOrgansPack
       - InorganicTorsoLimbAttachmentPack
-
-# region Inorganic Limbs
-
-- type: entity
-  id: BaseSurgeryLimbTargetHeadInorganic
-  abstract: true
-  components:
-    - type: SurgeryLimbTarget
-      surgeryType: Inorganic
-      blockingSlots:
-        - MASK
-        - EYES
-        - EARS
-        - HEAD
-      steps:
-        - BasicInorganicStepPack
-        - InorganicAmputationStepPack
-        - InorganicHeadOrgansPack
-        - InorganicHeadImplantsPack
-
-- type: entity
-  id: BaseSurgeryLimbTargetLeftArmInorganic
-  abstract: true
-  components:
-    - type: SurgeryLimbTarget
-      surgeryType: Inorganic
-      blockingSlots:
-        - INNERCLOTHING
-        - OUTERCLOTHING
-      steps:
-        - BasicInorganicStepPack
-        - InorganicAmputationStepPack
-        - InorganicLeftHandAttachmentPack
-
-- type: entity
-  id: BaseSurgeryLimbTargetRightArmInorganic
-  abstract: true
-  components:
-    - type: SurgeryLimbTarget
-      surgeryType: Inorganic
-      blockingSlots:
-        - INNERCLOTHING
-        - OUTERCLOTHING
-      steps:
-        - BasicInorganicStepPack
-        - InorganicAmputationStepPack
-        - InorganicRightHandAttachmentPack
-
-- type: entity
-  id: BaseSurgeryLimbTargetLeftHandInorganic
-  abstract: true
-  components:
-    - type: SurgeryLimbTarget
-      surgeryType: Inorganic
-      blockingSlots: [ GLOVES ]
-      steps:
-        - BasicInorganicStepPack
-        - InorganicAmputationStepPack
-        - InorganicLeftHandImplantsPack
-
-- type: entity
-  id: BaseSurgeryLimbTargeRightHandInorganic
-  abstract: true
-  components:
-    - type: SurgeryLimbTarget
-      surgeryType: Inorganic
-      blockingSlots: [ GLOVES ]
-      steps:
-        - BasicInorganicStepPack
-        - InorganicAmputationStepPack
-        - InorganicRightHandImplantsPack
-
-- type: entity
-  id: BaseSurgeryLimbTargetLeftLegInorganic
-  abstract: true
-  components:
-    - type: SurgeryLimbTarget
-      surgeryType: Inorganic
-      blockingSlots:
-        - INNERCLOTHING
-        - OUTERCLOTHING
-      steps:
-        - BasicInorganicStepPack
-        - InorganicAmputationStepPack
-        - InorganicLeftFootAttachmentPack
-
-- type: entity
-  id: BaseSurgeryLimbTargetRightLegInorganic
-  abstract: true
-  components:
-    - type: SurgeryLimbTarget
-      surgeryType: Inorganic
-      blockingSlots:
-        - INNERCLOTHING
-        - OUTERCLOTHING
-      steps:
-        - BasicInorganicStepPack
-        - InorganicAmputationStepPack
-        - InorganicRightFootAttachmentPack
-
-- type: entity
-  id: BaseSurgeryLimbTargetLeftFootInorganic
-  abstract: true
-  components:
-    - type: SurgeryLimbTarget
-      surgeryType: Inorganic
-      blockingSlots: [ FEET ]
-      steps:
-        - BasicInorganicStepPack
-        - InorganicAmputationStepPack
-
-- type: entity
-  id: BaseSurgeryLimbTargetRightFootInorganic
-  abstract: true
-  components:
-    - type: SurgeryLimbTarget
-      surgeryType: Inorganic
-      blockingSlots: [ FEET ]
-      steps:
-        - BasicInorganicStepPack
-        - InorganicAmputationStepPack

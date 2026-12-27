@@ -25,40 +25,6 @@
   - type: Sprite
     overrideDir: South # No rotating limbs!
     enableOverrideDir: true
-
-- type: entity
-  id: OrganEdible
-  abstract: true
-  parent: [BaseItem, SolutionOrganEdibleFood]
-  components:
-  - type: Edible
-  - type: Extractable
-    juiceSolution:
-      reagents:
-      - ReagentId: Fat
-        Quantity: 10
-      - ReagentId: Blood
-        Quantity: 20
-    grindableSolutionName: food
-  - type: FlavorProfile
-    flavors:
-      - people
-  - type: Tag
-    tags:
-      - Meat
-      - Organic
-
-- type: entity
-  parent: SolutionFood
-  id: SolutionOrganEdibleFood
-  abstract: true
-  components:
-  - type: Solution
-    solution:
-      maxVol: 5
-      reagents:
-      - ReagentId: UncookedAnimalProteins
-        Quantity: 5
   # Far Horizons end
 
 - type: entity
@@ -80,11 +46,12 @@
     tags:
     - Raw
     - Meat
+    - Organic # FH
 
 - type: entity
   parent: OrganBase # Far Horizons - OrganBaseOrganic -> OrganBase
   id: OrganBaseTorso
-  name: Torso #FarHorizons Capitalization
+  name: torso
   abstract: true
   components:
   - type: Organ
@@ -113,9 +80,9 @@
 
 #FarHorizons Start
 - type: entity
-  parent: [ DamageableLimbBase, OrganBase, BaseSurgeryLimbTargetHeadOrganic]
-  id: OrganBaseHeadNonVitalNonEdible #Far Horizons
-  name: Head 
+  parent: [ DamageableLimbBase, OrganBase, BaseSurgeryLimbTargetHead ]
+  id: OrganBaseHeadNonVital #Far Horizons
+  name: head
   abstract: true
   components:
   - type: Organ
@@ -138,8 +105,8 @@
       - SnoutCover
       - HeadSide
       - HeadTop
-      - FaceCover 
-      - FaceCoverCover 
+      - FaceCover
+      - FaceCoverCover
   - type: HeadOrgan
   - type: OrganWithInventorySlots
     slots:
@@ -171,21 +138,7 @@
     layer: "enum.HumanoidVisualLayers.Head"
 
 - type: entity
-  parent: OrganBaseHeadNonVitalNonEdible
-  id: OrganBaseHeadVitalNonEdible
-  abstract: true
-  components:
-  - type: VitalOrgan
-  - type: DamageableLimb
-    bodyDamageFactor: 1.0 # 100% damage transfer for vital heads
-
-- type: entity
-  parent: [ OrganBaseHeadNonVitalNonEdible, OrganEdible ]
-  id: OrganBaseHeadNonVitalEdible
-  abstract: true
-
-- type: entity
-  parent: OrganBaseHeadNonVitalEdible
+  parent: OrganBaseHeadNonVital
   id: OrganBaseHead
   abstract: true
   components:
@@ -195,9 +148,9 @@
   # Far Horizons end
 
 - type: entity
-  parent: [ DamageableLimbBase, OrganBase, BaseSurgeryLimbTargetLeftArmOrganic ] # Far Horizons
-  id: OrganBaseArmLeftNonEdible #Far Horizons
-  name: Left Arm #FarHorizons Capitalization
+  parent: [ DamageableLimbBase, OrganBase, BaseSurgeryLimbTargetLeftArm ] # Far Horizons
+  id: OrganBaseArmLeft
+  name: left arm
   abstract: true
   components:
   - type: Organ
@@ -239,17 +192,12 @@
             - !type:LimbConditionSpecificDamage
               damageType: Blunt
               damageAmount: 150
-
-- type: entity
-  parent: [OrganBaseArmLeftNonEdible, OrganEdible]
-  id: OrganBaseArmLeft
-  abstract: true
   # Far Horizons end
 
 - type: entity
-  parent: [ DamageableLimbBase, OrganBase, BaseSurgeryLimbTargetRightArmOrganic ] # Far Horizons
-  id: OrganBaseArmRightNonEdible #Far Horizons
-  name: Right Arm #FarHorizons Capitalization
+  parent: [ DamageableLimbBase, OrganBase, BaseSurgeryLimbTargetRightArm ] # Far Horizons
+  id: OrganBaseArmRight
+  name: right arm
   abstract: true
   components:
   - type: Organ
@@ -291,17 +239,12 @@
             - !type:LimbConditionSpecificDamage
               damageType: Blunt
               damageAmount: 150
-
-- type: entity
-  parent: [OrganBaseArmRightNonEdible, OrganEdible]
-  id: OrganBaseArmRight
-  abstract: true
   # Far Horizons end
 
 - type: entity
-  parent: [ DamageableLimbBaseNoVisuals, OrganBase, BaseSurgeryLimbTargetLeftHandOrganic ] # Far Horizons
-  id: OrganBaseHandLeftNonEdible #Far Horizons
-  name: Left Hand #FarHorizons Capitalization
+  parent: [ DamageableLimbBaseNoVisuals, OrganBase, BaseSurgeryLimbTargetLeftHand ] # Far Horizons
+  id: OrganBaseHandLeft
+  name: left hand
   abstract: true
   components:
   - type: Organ
@@ -354,17 +297,12 @@
             - !type:LimbConditionSpecificDamage
               damageType: Blunt
               damageAmount: 50
-
-- type: entity
-  parent: [OrganBaseHandLeftNonEdible, OrganEdible]
-  id: OrganBaseHandLeft
-  abstract: true
   # Far Horizons end
 
 - type: entity
-  parent: [ DamageableLimbBaseNoVisuals, OrganBase, BaseSurgeryLimbTargeRightHandOrganic ] # Far Horizons
-  id: OrganBaseHandRightNonEdible #Far Horizons
-  name: Right Hand #FarHorizons Capitalization
+  parent: [ DamageableLimbBaseNoVisuals, OrganBase, BaseSurgeryLimbTargetRightHand ] # Far Horizons
+  id: OrganBaseHandRight
+  name: right hand
   abstract: true
   components:
   - type: Organ
@@ -417,17 +355,12 @@
             - !type:LimbConditionSpecificDamage
               damageType: Blunt
               damageAmount: 50
-
-- type: entity
-  parent: [OrganBaseHandRightNonEdible, OrganEdible]
-  id: OrganBaseHandRight
-  abstract: true
   # Far Horizons end
 
 - type: entity
-  parent: [ DamageableLimbBase, OrganBase, BaseSurgeryLimbTargetLeftLegOrganic ] # Far Horizons
-  id: OrganBaseLegLeftNonEdible #Far Horizons
-  name: Left Leg #FarHorizons Capitalization
+  parent: [ DamageableLimbBase, OrganBase, BaseSurgeryLimbTargetLeftLeg ] # Far Horizons
+  id: OrganBaseLegLeft
+  name: left leg
   abstract: true
   components:
   - type: Organ
@@ -470,17 +403,12 @@
             - !type:LimbConditionSpecificDamage
               damageType: Blunt
               damageAmount: 150
-
-- type: entity
-  parent: [OrganBaseLegLeftNonEdible, OrganEdible]
-  id: OrganBaseLegLeft
-  abstract: true
   # Far Horizons end
 
 - type: entity
-  parent: [ DamageableLimbBase, OrganBase, BaseSurgeryLimbTargetRightLegOrganic ] # Far Horizons
-  id: OrganBaseLegRightNonEdible #Far Horizons
-  name: Right Leg #FarHorizons Capitalization
+  parent: [ DamageableLimbBase, OrganBase, BaseSurgeryLimbTargetRightLeg ] # Far Horizons
+  id: OrganBaseLegRight
+  name: right leg
   abstract: true
   components:
   - type: Organ
@@ -523,17 +451,12 @@
             - !type:LimbConditionSpecificDamage
               damageType: Blunt
               damageAmount: 150
-
-- type: entity
-  parent: [OrganBaseLegRightNonEdible, OrganEdible]
-  id: OrganBaseLegRight
-  abstract: true
   # Far Horizons end
 
 - type: entity
-  parent: [ DamageableLimbBaseNoVisuals, OrganBase, BaseSurgeryLimbTargetLeftFootOrganic ] # Far Horizons
-  id: OrganBaseFootLeftNonEdible #Far Horizons
-  name: Left Foot #FarHorizons Capitalization
+  parent: [ DamageableLimbBaseNoVisuals, OrganBase, BaseSurgeryLimbTargetLeftFoot ] # Far Horizons
+  id: OrganBaseFootLeft
+  name: left foot
   abstract: true
   components:
   - type: Organ
@@ -582,17 +505,12 @@
             - !type:LimbConditionSpecificDamage
               damageType: Blunt
               damageAmount: 50
-
-- type: entity
-  parent: [OrganBaseFootLeftNonEdible, OrganEdible]
-  id: OrganBaseFootLeft
-  abstract: true
   # Far Horizons end
 
 - type: entity
-  parent: [ DamageableLimbBaseNoVisuals, OrganBase, BaseSurgeryLimbTargetRightFootOrganic ] # Far Horizons
-  id: OrganBaseFootRightNonEdible
-  name: Right Foot #FarHorizons Capitalization
+  parent: [ DamageableLimbBaseNoVisuals, OrganBase, BaseSurgeryLimbTargetRightFoot ] # Far Horizons
+  id: OrganBaseFootRight
+  name: right foot
   abstract: true
   components:
   - type: Organ
@@ -641,17 +559,12 @@
             - !type:LimbConditionSpecificDamage
               damageType: Blunt
               damageAmount: 50
-
-- type: entity
-  parent: [OrganBaseFootRightNonEdible, OrganEdible]
-  id: OrganBaseFootRight
-  abstract: true
   # Far Horizons end
 
 - type: entity
-  parent: OrganEdible #FH
+  parent: OrganBase
   id: OrganBaseBrain
-  name: Brain #FarHorizons Capitalization
+  name: brain
   abstract: true
   components:
   - type: GibbableOrgan
@@ -684,9 +597,9 @@
   - type: VitalOrgan # Far Horizons - deal damage to body when removed (by any means)
 
 - type: entity
-  parent: OrganEdible #FH
+  parent: OrganBase
   id: OrganBaseEyes
-  name: Eyes #FarHorizons Capitalization
+  name: eyes
   abstract: true
   components:
   - type: GibbableOrgan
@@ -717,9 +630,9 @@
       - Eyes
 
 - type: entity
-  parent: OrganEdible #FH
+  parent: OrganBase
   id: OrganBaseTongue
-  name: Tongue #FarHorizons Capitalization
+  name: tongue
   abstract: true
   components:
   - type: GibbableOrgan
@@ -739,9 +652,9 @@
     - state: tongue
 
 - type: entity
-  parent: OrganEdible #FH
+  parent: OrganBase
   id: OrganBaseAppendix
-  name: Appendix #FarHorizons Capitalization
+  name: appendix
   abstract: true
   components:
   - type: GibbableOrgan
@@ -759,9 +672,9 @@
     - state: appendix
 
 - type: entity
-  parent: OrganEdible #FH
+  parent: OrganBase
   id: OrganBaseEars
-  name: Ears #FarHorizons Capitalization
+  name: ears
   abstract: true
   components:
   - type: GibbableOrgan
@@ -773,9 +686,9 @@
     - state: ears
 
 - type: entity
-  parent: OrganEdible #FH
+  parent: OrganBase
   id: OrganBaseLungs
-  name: Lungs #FarHorizons Capitalization
+  name: lungs
   abstract: true
   components:
   - type: GibbableOrgan
@@ -815,9 +728,9 @@
       canReact: false
 
 - type: entity
-  parent: OrganEdible #FH
+  parent: OrganBase
   id: OrganBaseHeart
-  name: Heart #FarHorizons Capitalization
+  name: heart
   abstract: true
   components:
   - type: GibbableOrgan
@@ -842,9 +755,9 @@
     killDelay: 30s # Far Horizons
 
 - type: entity
-  parent: OrganEdible #FH
+  parent: OrganBase
   id: OrganBaseStomach
-  name: Stomach #FarHorizons Capitalization
+  name: stomach
   abstract: true
   components:
   - type: GibbableOrgan
@@ -884,9 +797,9 @@
       maxVol: 150 # 1.25 liters which is average for a human
 
 - type: entity
-  parent: OrganEdible #FH
+  parent: OrganBase
   id: OrganBaseLiver
-  name: Liver #FarHorizons Capitalization
+  name: liver
   abstract: true
   components:
   - type: GibbableOrgan
@@ -910,9 +823,9 @@
     stages: [ Metabolites ]
 
 - type: entity
-  parent: OrganEdible #FH
+  parent: OrganBase
   id: OrganBaseKidneys
-  name: Kidneys #FarHorizons Capitalization
+  name: kidneys
   abstract: true
   components:
   - type: GibbableOrgan

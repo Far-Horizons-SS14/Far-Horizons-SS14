@@ -48,7 +48,7 @@
 
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargetRightArmInorganic, OrganBaseArmRightNonEdible, OrganCyberExternal ]
+  parent: [ OrganBaseArmRight, OrganCyberExternal ]
   id: OrganCyberArmRight
   abstract: true
   name: Right Cyber Arm
@@ -89,7 +89,7 @@
           type: CyberLimbSystemItemsRadial
           
 - type: entity
-  parent: [ BaseSurgeryLimbTargetLeftArmInorganic, OrganBaseArmLeftNonEdible, OrganCyberExternal ]
+  parent: [ OrganBaseArmLeft, OrganCyberExternal ]
   id: OrganCyberArmLeft
   abstract: true
   name: Left Cyber Arm
@@ -130,7 +130,7 @@
           type: CyberLimbSystemItemsRadial
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargeRightHandInorganic, OrganBaseHandRightNonEdible, OrganCyberExternal ]
+  parent: [ OrganBaseHandRight, OrganCyberExternal ]
   id: OrganCyberHandRight
   abstract: true
   name: Right Cyber Hand
@@ -167,7 +167,7 @@
         - Inorganic
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargetLeftHandInorganic, OrganBaseHandLeftNonEdible, OrganCyberExternal ]
+  parent: [ OrganBaseHandLeft, OrganCyberExternal ]
   id: OrganCyberHandLeft
   abstract: true
   name: Left Cyber Hand
@@ -204,7 +204,7 @@
         - Inorganic
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargetRightLegInorganic, OrganBaseLegRightNonEdible, OrganCyberExternal ]
+  parent: [ OrganBaseLegRight, OrganCyberExternal ]
   id: OrganCyberLegRight
   abstract: true
   name: Right Cyber Leg
@@ -244,7 +244,7 @@
         - Inorganic
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargetLeftLegInorganic, OrganBaseLegLeftNonEdible, OrganCyberExternal ]
+  parent: [ OrganBaseLegLeft, OrganCyberExternal ]
   id: OrganCyberLegLeft
   abstract: true
   name: Left Cyber Leg
@@ -284,7 +284,7 @@
         - Inorganic
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargetRightFootInorganic, OrganBaseFootRightNonEdible, OrganCyberExternal ]
+  parent: [ OrganBaseFootRight, OrganCyberExternal ]
   id: OrganCyberFootRight
   abstract: true
   name: Right Cyber Foot
@@ -324,7 +324,7 @@
         - Inorganic
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargetLeftFootInorganic, OrganBaseFootLeftNonEdible, OrganCyberExternal ]
+  parent: [ OrganBaseFootLeft, OrganCyberExternal ]
   id: OrganCyberFootLeft
   abstract: true
   name: Left Cyber Foot
