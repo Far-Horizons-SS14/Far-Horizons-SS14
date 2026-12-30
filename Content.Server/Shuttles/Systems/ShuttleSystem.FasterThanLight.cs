@@ -5,6 +5,7 @@ using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Station.Events;
 using Content.Shared.Body;
+using Content.Server._FarHorizons.FollowEntityAcrossMaps;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Parallax;
@@ -657,6 +658,15 @@ public sealed partial class ShuttleSystem
         {
             if (!TryComp(childUid, out TransformComponent? childXform))
                 continue;
+
+            // Far Horizons start - Entity followers may travel with their target, even if NoFTL
+            if (TryComp<FollowEntityAcrossMapsComponent>(childUid, out var follow) &&
+                TryComp(follow.Target, out TransformComponent? targetXform) &&
+                targetXform.GridUid == grid.Owner)
+            {
+                continue;
+            }
+            // Far Horizons end
 
             // If we're not parented directly to the grid the matrix may be wrong.
             var relative = _physics.GetRelativePhysicsTransform(childUid.Owner, (grid.Owner, grid.Comp));
