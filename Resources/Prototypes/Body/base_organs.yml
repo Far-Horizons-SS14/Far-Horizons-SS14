@@ -605,7 +605,7 @@
   - type: GibbableOrgan
   - type: VisionOrgan # Far Horizons
   - type: DetachedOrganVisualsExcluded
-  - type: OrganDamage
+  - type: OrganDamage # Far Horizons
     damage:
       types:
         Poison: 10
@@ -636,8 +636,8 @@
   abstract: true
   components:
   - type: GibbableOrgan
-  - type: OrganTongue
-  - type: OrganDamage
+  - type: OrganTongue # Far Horizons
+  - type: OrganDamage # Far Horizons
     damage:
       types:
         Poison: 10
@@ -658,7 +658,7 @@
   abstract: true
   components:
   - type: GibbableOrgan
-  - type: OrganDamage
+  - type: OrganDamage # Far Horizons
     damage:
       types:
         Poison: 50
@@ -678,7 +678,7 @@
   abstract: true
   components:
   - type: GibbableOrgan
-  - type: OrganDamage
+  - type: OrganDamage # Far Horizons
   - type: Organ
     category: Ears
   - type: Sprite
@@ -692,7 +692,7 @@
   abstract: true
   components:
   - type: GibbableOrgan
-  - type: OrganDamage
+  - type: OrganDamage # Far Horizons
     damage:
       types:
         Asphyxiation: 130
@@ -734,8 +734,8 @@
   abstract: true
   components:
   - type: GibbableOrgan
-  - type: OrganHeart
-  - type: OrganDamage
+  - type: OrganHeart # Far Horizons
+  - type: OrganDamage # Far Horizons
     damage:
       types:
         Shock: 130
@@ -761,7 +761,7 @@
   abstract: true
   components:
   - type: GibbableOrgan
-  - type: OrganDamage
+  - type: OrganDamage # Far Horizons
     damage:
       types:
         Poison: 130
@@ -803,7 +803,7 @@
   abstract: true
   components:
   - type: GibbableOrgan
-  - type: OrganDamage
+  - type: OrganDamage # Far Horizons
     damage:
       types:
         Poison: 110
@@ -829,7 +829,7 @@
   abstract: true
   components:
   - type: GibbableOrgan
-  - type: OrganDamage
+  - type: OrganDamage # Far Horizons
     damage:
       types:
         Poison: 10
