@@ -1,4 +1,5 @@
 using Content.Server.Actions;
+using Content.Server._FarHorizons.FollowEntityAcrossMaps;
 using Content.Server.Station.Systems;
 using Content.Shared.Eye;
 using Content.Shared.Movement.Components;
@@ -32,6 +33,8 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedVirtualItemSystem _virtualItem = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private FollowEntityAcrossMapsSystem _followAcrossMaps = default!; // FH
+    [Dependency] private SharedTransformSystem _transform = default!; // FH
 
     public override void Initialize()
     {
@@ -99,10 +102,21 @@ public sealed partial class RemoteEyeSystem : SharedRemoteEyeSystem
 
     private void OnBeaconChosenBuiMsg(Entity<RemoteEyeConsoleComponent> ent, ref BeaconChosenBuiMsg args)
     {
+        // Far Horizons start - get the transform for the beacon, check that it's on a grid
+        var beacon = _entityManager.GetEntity(args.Beacon.NetEnt);
+        var beaconXform = Transform(beacon);
+        if (beaconXform.GridUid is not {} grid)
+        {
+            Log.Warning($"Remote eye destination {ToPrettyString(beacon)} is not on a grid.");
+            return;
+        }
+        // Far Horizons end
+
         CameraExit(args.Actor);
 
-        var beacon = _entityManager.GetEntity(args.Beacon.NetEnt);
-        var eye = SpawnAtPosition(ent.Comp.RemoteEntityProto, Transform(beacon).Coordinates);
+        var coordinates = _transform.ToCoordinates(grid, _transform.GetMapCoordinates(beacon, beaconXform)); // Far Horizons - get the beacon's grid-local coordinates so we can set the eye's FTL reset follow offset to that
+        var eye = SpawnAtPosition(ent.Comp.RemoteEntityProto, coordinates);
+        _followAcrossMaps.SetTarget(eye, grid, coordinates.Position); // Far Horizons - follow the targeted grid when it FTLs
         ent.Comp.RemoteEntity = eye;
 
         var remoteEyeActor = EnsureComp<RemoteEyeActorComponent>(args.Actor);

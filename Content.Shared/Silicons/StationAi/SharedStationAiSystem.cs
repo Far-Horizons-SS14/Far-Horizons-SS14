@@ -543,7 +543,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         }
     }
 
-    protected bool SetupEye(Entity<StationAiCoreComponent> ent, EntityCoordinates? coords = null)
+    protected virtual bool SetupEye(Entity<StationAiCoreComponent> ent, EntityCoordinates? coords = null) // Far Horizons - made virtual so we can override it server-side
     {
         if (_net.IsClient)
             return false;
