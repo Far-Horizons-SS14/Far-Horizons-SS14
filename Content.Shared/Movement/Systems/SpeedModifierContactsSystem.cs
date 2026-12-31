@@ -164,6 +164,11 @@ public sealed partial class SpeedModifierContactsSystem : EntitySystem
     /// <param name="uid">The entity to be added.</param>
     public void AddModifiedEntity(EntityUid uid)
     {
+        // Far Horizons start - if we don't do this, the EnsureComp will try to restart a shutting-down component leading to a debug assert.
+        if (TerminatingOrDeleted(uid))
+            return;
+        // Far Horizons end
+
         if (!HasComp<MovementSpeedModifierComponent>(uid))
             return;
 
