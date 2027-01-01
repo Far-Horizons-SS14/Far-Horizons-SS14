@@ -20,7 +20,7 @@
     maxInfections: 5
 
 - type: entity
-  parent: BaseLambdaRule
+  parent: [ BaseAntagGhostRoleRule, BaseLambdaRule ]
   id: LambdaLoneOpsSpawn
   components:
   - type: StationEvent
@@ -41,7 +41,7 @@
   # Yes, it is stupid
   - type: RuleGrids
   - type: LoadMapRule
-    gridPath: /Maps/_FarHorizons/Shuttles/ShuttleEvent/KillerTamashi-Striker.yml # TODO: replace with blue shuttle
+    gridPath: /Maps/_FarHorizons/Shuttles/ShuttleEvent/PW-Dining.yml
   - type: DynamicRuleCost
     cost: 75
 

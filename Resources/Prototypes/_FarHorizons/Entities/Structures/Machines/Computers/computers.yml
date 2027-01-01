@@ -463,6 +463,45 @@
     board: CommsComputerCircuitboardNS
 
 - type: entity
+  parent: ComputerComms
+  id: ConsortiumComputerComms
+  name: consortium communications computer
+  suffix: Consortium
+  description: A computer capable of remotely hacking into the station's communications systems. Using this to make an announcement will alert the station to your presence.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: comm_syndie
+    - map: ["computerLayerKeys"]
+      state: syndie_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: AccessReader
+    access: [[ "LambdaOperative" ]]
+  - type: CommunicationsConsole
+    title: comms-console-announcement-title-lambda
+    color: "#0000ff"
+    canShuttle: false
+    global: true #announce to everyone they're about to fuck shit up
+    announceSentBy: false # The title already says who they are.
+    sound: /Audio/Announcements/war.ogg
+  - type: Computer
+    board: ConsortiumCommsComputerCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 4.0
+    color: "#f71713"
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      pai_slot: !type:ContainerSlot
+
+- type: entity
   parent: ComputerFundingAllocation
   id: ComputerFundingAllocationNS
   suffix: NS

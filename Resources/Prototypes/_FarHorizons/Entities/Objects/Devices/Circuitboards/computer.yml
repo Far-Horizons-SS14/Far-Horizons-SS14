@@ -78,6 +78,17 @@
       prototype: ComputerCommsNS
 
 - type: entity
+  parent: [ BaseComputerCircuitboard, BaseSyndicateContraband ]
+  id: ConsortiumCommsComputerCircuitboard
+  name: consortium communications computer board
+  description: A computer printed circuit board for a consortium communications console.
+  components:
+  - type: Sprite
+    state: cpu_syndicate
+  - type: ComputerBoard
+    prototype: ConsortiumComputerComms
+
+- type: entity
   parent: [ BaseComputerCircuitboard, BaseCommandContraband ]
   id: EngineeringCommsComputerCircuitboardNS
   name: engineering communications console board
