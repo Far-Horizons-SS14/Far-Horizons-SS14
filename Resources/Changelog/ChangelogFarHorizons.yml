@@ -25741,5 +25741,73 @@ Entries:
   id: 208343
   time: '2026-12-27T15:40:16.000000+00:00'
   url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2083
+- author: Penguinwizzard
+  changes:
+  - message: Fixed a crash in debug builds where landing on someone with an FTLing
+      ship kills them, which modifies how fast they can run.
+    type: Fix
+  id: 208800
+  time: '2026-12-31T16:14:40.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2088
+- author: Penguinwizzard
+  changes:
+  - message: FTLing with an AI core now takes along the corresponding AI eye properly.
+    type: Fix
+  id: 208700
+  time: '2026-12-31T16:23:43.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2087
+- author: Penguinwizzard
+  changes:
+  - message: The AI eye now gets re-created automatically if deleted.
+    type: Fix
+  id: 208701
+  time: '2026-12-31T16:23:43.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2087
+- author: Penguinwizzard
+  changes:
+  - message: Master chairs and netrunner tub remote eyes now also follow their target
+      grid across FTL jumps.
+    type: Fix
+  id: 208702
+  time: '2026-12-31T16:23:43.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2087
+- author: Penguinwizzard
+  changes:
+  - message: Fixed a couple of niche control-mapping issues that could occur related
+      to map changes for AI and remote eyes.
+    type: Fix
+  id: 208703
+  time: '2026-12-31T16:23:43.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2087
+- author: Penguinwizzard
+  changes:
+  - message: Pick up security fixes in RobustToolbox from the WizDen team.
+    type: Fix
+  id: 209100
+  time: '2027-01-01T08:50:54.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2091
+- author: Penguinwizzard
+  changes:
+  - message: A number of implants and IPC organs are no longer organic and cannot
+      be eaten; conversely, a number of monkey and kobold organs now are organic and
+      can be eaten. In general things should behave more predictably.
+    type: Fix
+  id: 208500
+  time: '2027-01-01T08:52:49.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2085
+- author: Penguinwizzard
+  changes:
+  - message: Added a consortium lone operative shuttle.
+    type: Add
+  id: 208900
+  time: '2027-01-01T17:46:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2089
+- author: Penguinwizzard
+  changes:
+  - message: Enabled consortium lone operative event.
+    type: Add
+  id: 208901
+  time: '2027-01-01T17:46:16.000000+00:00'
+  url: https://github.com/Far-Horizons-SS14/Far-Horizons-SS14/pull/2089
 Order: -1
 
