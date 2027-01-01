@@ -195,6 +195,9 @@
       reagents:
       - ReagentId: Oil
         Quantity: 10
+  - type: Tag
+    tags:
+      - Inorganic
 
 - type: entity
   parent: OrganIPC
@@ -239,7 +242,7 @@
       - Inorganic
 
 - type: entity
-  parent: [ DamageableLimbVisualsIPC, BaseSurgeryLimbTargetHeadInorganic, OrganBaseHeadNonVitalNonEdible, OrganIPCExternal ]
+  parent: [ DamageableLimbVisualsIPC, OrganBaseHeadNonVital, OrganIPCExternal ]
   id: OrganIPCHead
   components:
   - type: Sprite
@@ -249,9 +252,6 @@
     data:
       sprite: _FarHorizons/Mobs/Species/IPC/blank.rsi
       state: blank
-  - type: Tag
-    tags:
-      - Inorganic
   - type: LimbDamageEffect
     effects:
       - effect: !type:LimbEffectDetach
@@ -269,7 +269,7 @@
               damageAmount: 2000 # +500 over base
 
 - type: entity
-  parent: [ DamageableLimbVisualsIPC, BaseSurgeryLimbTargetLeftArmInorganic, OrganBaseArmLeftNonEdible, OrganIPCExternal ]
+  parent: [ DamageableLimbVisualsIPC, OrganBaseArmLeft, OrganIPCExternal ]
   id: OrganIPCArmLeft
   components:
   - type: OrganEmpTarget
@@ -296,12 +296,9 @@
             - !type:LimbConditionSpecificDamage
               damageType: Heat
               damageAmount: 750 # + 250 over base
-  - type: Tag
-    tags:
-      - Inorganic
 
 - type: entity
-  parent: [ DamageableLimbVisualsIPC, BaseSurgeryLimbTargetRightArmInorganic, OrganBaseArmRightNonEdible, OrganIPCExternal ]
+  parent: [ DamageableLimbVisualsIPC, OrganBaseArmRight, OrganIPCExternal ]
   id: OrganIPCArmRight
   components:
   - type: OrganEmpTarget
@@ -328,12 +325,9 @@
             - !type:LimbConditionSpecificDamage
               damageType: Heat
               damageAmount: 750 # + 250 over base
-  - type: Tag
-    tags:
-      - Inorganic
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargetLeftHandInorganic, OrganBaseHandLeftNonEdible, OrganIPCExternal ]
+  parent: [ OrganBaseHandLeft, OrganIPCExternal ]
   id: OrganIPCHandLeft
   components:
   - type: OrganEmpTarget
@@ -360,12 +354,9 @@
             - !type:LimbConditionSpecificDamage
               damageType: Heat
               damageAmount: 500 # +200 over base
-  - type: Tag
-    tags:
-      - Inorganic
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargeRightHandInorganic, OrganBaseHandRightNonEdible, OrganIPCExternal ]
+  parent: [ OrganBaseHandRight, OrganIPCExternal ]
   id: OrganIPCHandRight
   components:
   - type: OrganEmpTarget
@@ -392,12 +383,9 @@
             - !type:LimbConditionSpecificDamage
               damageType: Heat
               damageAmount: 500 # +200 over base
-  - type: Tag
-    tags:
-      - Inorganic
 
 - type: entity
-  parent: [ DamageableLimbVisualsIPC, BaseSurgeryLimbTargetLeftLegInorganic, OrganBaseLegLeftNonEdible, OrganIPCExternal ]
+  parent: [ DamageableLimbVisualsIPC, OrganBaseLegLeft, OrganIPCExternal ]
   id: OrganIPCLegLeft
   components:
   - type: OrganEmpTarget
@@ -427,12 +415,9 @@
             - !type:LimbConditionSpecificDamage
               damageType: Heat
               damageAmount: 750 # + 250 over base
-  - type: Tag
-    tags:
-      - Inorganic
 
 - type: entity
-  parent: [ DamageableLimbVisualsIPC, BaseSurgeryLimbTargetRightLegInorganic, OrganBaseLegRightNonEdible, OrganIPCExternal ]
+  parent: [ DamageableLimbVisualsIPC, OrganBaseLegRight, OrganIPCExternal ]
   id: OrganIPCLegRight
   components:
   - type: OrganEmpTarget
@@ -462,12 +447,9 @@
             - !type:LimbConditionSpecificDamage
               damageType: Heat
               damageAmount: 750 # + 250 over base
-  - type: Tag
-    tags:
-      - Inorganic
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargetLeftFootInorganic, OrganBaseFootLeftNonEdible, OrganIPCExternal ]
+  parent: [ OrganBaseFootLeft, OrganIPCExternal ]
   id: OrganIPCFootLeft
   components:
   - type: OrganEmpTarget
@@ -497,12 +479,9 @@
             - !type:LimbConditionSpecificDamage
               damageType: Heat
               damageAmount: 500 # +200 over base
-  - type: Tag
-    tags:
-      - Inorganic
 
 - type: entity
-  parent: [ BaseSurgeryLimbTargetRightFootInorganic, OrganBaseFootRightNonEdible, OrganIPCExternal ]
+  parent: [ OrganBaseFootRight, OrganIPCExternal ]
   id: OrganIPCFootRight
   components:
   - type: OrganEmpTarget
@@ -532,9 +511,6 @@
             - !type:LimbConditionSpecificDamage
               damageType: Heat
               damageAmount: 500 # +200 over base
-  - type: Tag
-    tags:
-      - Inorganic
 
 # Organs
 
@@ -558,29 +534,18 @@
       6:
         additionalEffects:
           StatusEffectBlindness: 2.0
-  - type: Tag
-    tags:
-      - Inorganic
 
 - type: entity
   parent: [ OrganBaseTongue, OrganIPCInternal ]
   id: OrganIPCTongue
   name: Vocal Modulator
   description: "A vocal modulator, typically used for lying."
-  components:
-  - type: Tag
-    tags:
-      - Inorganic
 
 - type: entity
   parent: [ OrganBaseEars, OrganIPCInternal ]
   id: OrganIPCEars
   name: Robotic Ears
   description: "Process audio at the same quality of station-side cyborgs"
-  components:
-  - type: Tag
-    tags:
-      - Inorganic
 
 - type: entity
   parent: [ OrganBaseHeart, OrganIPCInternal ]
@@ -590,6 +555,3 @@
   components:
   - type: Metabolizer
     maxReagents: 0
-  - type: Tag
-    tags:
-      - Inorganic

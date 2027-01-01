@@ -292,10 +292,6 @@
   id: OrganVox
   abstract: true
   suffix: Vox
-  components:
-  - type: Tag
-    tags:
-      - Organic
 
 - type: entity
   id: OrganVoxMetabolizer
@@ -348,7 +344,7 @@
   id: OrganVoxTorso
 
 - type: entity
-  parent: [ DamageableLimbVisualsVox, OrganBaseHead, OrganVoxExternal ]
+  parent: [ DamageableLimbVisualsVox, OrganBaseHead, OrganVoxExternal ] # Far Horizons edit - DamageableLimbVisualsVox
   id: OrganVoxHead
   components:
   - type: VisualOrganMarkings
@@ -367,11 +363,11 @@
             state: hair
 
 - type: entity
-  parent: [ DamageableLimbVisualsVox, OrganBaseArmLeft, OrganVoxExternal ]
+  parent: [ DamageableLimbVisualsVox, OrganBaseArmLeft, OrganVoxExternal ] # Far Horizons edit - DamageableLimbVisualsVox
   id: OrganVoxArmLeft
 
 - type: entity
-  parent: [ DamageableLimbVisualsVox, OrganBaseArmRight, OrganVoxExternal ]
+  parent: [ DamageableLimbVisualsVox, OrganBaseArmRight, OrganVoxExternal ] # Far Horizons edit - DamageableLimbVisualsVox
   id: OrganVoxArmRight
 
 - type: entity
@@ -383,11 +379,11 @@
   id: OrganVoxHandRight
 
 - type: entity
-  parent: [ DamageableLimbVisualsVox, OrganBaseLegLeft, OrganVoxExternal ]
+  parent: [ DamageableLimbVisualsVox, OrganBaseLegLeft, OrganVoxExternal ] # Far Horizons edit - DamageableLimbVisualsVox
   id: OrganVoxLegLeft
 
 - type: entity
-  parent: [ DamageableLimbVisualsVox, OrganBaseLegRight, OrganVoxExternal ]
+  parent: [ DamageableLimbVisualsVox, OrganBaseLegRight, OrganVoxExternal ] # Far Horizons edit - DamageableLimbVisualsVox
   id: OrganVoxLegRight
 
 - type: entity
@@ -421,10 +417,10 @@
 - type: entity
   parent: [ OrganBaseLungs, OrganVoxInternal, OrganVoxMetabolizer ]
   id: OrganVoxLungs
+  #Starlight start - Make vox lungs work as a gas tank
   components:
   - type: Lung
     alert: LowNitrogen
-  #Starlight start - Make vox lungs work as a gas tank
   - type: Item
     size: Normal # Increased due to it becoming a gas tank, needs to be rebalanced for that
     heldPrefix: lungs
@@ -457,6 +453,7 @@
   - type: Tag
     tags:
     - GasTank
+    - Organic #FH
     #Starlight end
   - type: AtmosDevice #FH
     requireAnchored: false

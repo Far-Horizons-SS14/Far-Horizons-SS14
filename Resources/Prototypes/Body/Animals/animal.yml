@@ -10,10 +10,6 @@
   id: OrganAnimal
   abstract: true
   suffix: Animal
-  components:
-  - type: Tag
-    tags:
-      - Organic
 
 - type: entity
   parent: OrganAnimal
@@ -91,7 +87,7 @@
       HandLeft: OrganAnimalHandLeft
       HandRight: OrganAnimalHandRight
       LegLeft: OrganAnimalLegLeft
-      LegRight: OrganAnimalLegRight  
+      LegRight: OrganAnimalLegRight
   - type: Blindable
   - type: DarkenedVision
   - type: VisionOrganRequiredForVision
@@ -163,7 +159,7 @@
     state: r_leg
 
 - type: entity
-  parent: OrganBase
+  parent: OrganAnimal
   id: OrganAnimalHandLeft
   name: left hand
   components:
@@ -178,7 +174,7 @@
     state: l_hand
 
 - type: entity
-  parent: OrganBase
+  parent: OrganAnimal
   id: OrganAnimalHandRight
   name: right hand
   components:
@@ -191,14 +187,14 @@
   - type: Sprite
     sprite: Mobs/Species/Human/parts.rsi
     state: r_hand
-    
+
 - type: entity
-  parent: OrganBase
+  parent: OrganAnimal
   id: OrganAnimalEyes
   name: eyes
   components:
   - type: GibbableOrgan
-  - type: VisionOrgan 
+  - type: VisionOrgan
   - type: DetachedOrganVisualsExcluded
   - type: OrganDamage
     damage:

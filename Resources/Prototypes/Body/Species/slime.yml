@@ -212,7 +212,7 @@
   - type: SolutionScanner # starlight
   - type: Wagging # starlight
   # FarHorizons Start
-  - type: Tag  
+  - type: Tag
     tags:
       - CanPilot
       - FootstepSound
@@ -262,9 +262,6 @@
   suffix: slime person
   components:
   - type: ReattacheableLimb #FarHorizons
-  - type: Tag
-    tags:
-      - Organic
 
 - type: entity
   id: OrganSlimePersonMetabolizer
@@ -312,7 +309,7 @@
   id: OrganSlimePersonTorso
 
 - type: entity
-  parent: [ DamageableLimbVisualsSlime, OrganBaseHeadSexed, BaseSurgeryLimbTargetHeadSlime, OrganBaseHeadNonVitalEdible, OrganSlimePersonExternal ] #FarHorizons
+  parent: [ DamageableLimbVisualsSlime, OrganBaseHeadSexed, BaseSurgeryLimbTargetHeadSlime, OrganBaseHeadNonVital, OrganSlimePersonExternal ] #FarHorizons
   id: OrganSlimePersonHead
 
 - type: entity
